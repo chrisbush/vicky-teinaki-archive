@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Responsible interaction design — Vicky Teinaki</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --color-bg: #ffffff;
+  --color-text: #1a1a1a;
+  --color-secondary: #6b7280;
+  --color-border: #e5e7eb;
+  --color-accent: #4b6285;
+  --color-surface: #f9fafb;
+  --color-tag-blog: #dbeafe;
+  --color-tag-blog-text: #1e40af;
+  --color-tag-news: #fce7f3;
+  --color-tag-news-text: #9d174d;
+  --font-sans: 'Mulish', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
+  --content-width: 720px;
+  --wide-width: 1040px;
+  --radius: 6px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  line-height: 1.75;
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Header ── */
+.site-header {
+  border-bottom: 1px solid var(--color-border);
+  padding: 0 24px;
+  position: sticky;
+  top: 0;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(8px);
+  z-index: 100;
+}
+.site-header-inner {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  gap: 24px;
+}
+.site-title {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-text);
+  text-decoration: none;
+  letter-spacing: -0.015em;
+  flex-shrink: 0;
+}
+.site-title:hover { color: var(--color-accent); }
+
+.site-nav {
+  display: flex;
+  gap: 1.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.site-nav a {
+  color: var(--color-secondary);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.site-nav a:hover, .site-nav a.active { color: var(--color-text); }
+
+/* ── Tag pills ── */
+.tag {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 3px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.tag-blog    { background: var(--color-tag-blog);  color: var(--color-tag-blog-text); }
+.tag-newsletter { background: var(--color-tag-news); color: var(--color-tag-news-text); }
+
+/* ── Back link ── */
+.back-wrap {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 20px 24px 0;
+}
+.back-link {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--color-secondary);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.back-link:hover { color: var(--color-text); }
+
+/* ── Featured image ── */
+.featured-image {
+  max-width: var(--wide-width);
+  margin: 32px auto 0;
+  padding: 0 24px;
+}
+.featured-image img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  display: block;
+}
+
+/* ── Article page ── */
+.article-wrap {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 48px 24px 96px;
+}
+.article-header { margin-bottom: 48px; }
+.article-tag-row { margin-bottom: 14px; }
+.article-title {
+  font-family: var(--font-sans);
+  font-size: clamp(1.9rem, 5vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  margin-bottom: 18px;
+  color: var(--color-text);
+}
+.article-meta {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--color-secondary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.article-meta a {
+  color: var(--color-accent);
+  text-decoration: none;
+  font-size: 0.8rem;
+}
+.article-meta a:hover { text-decoration: underline; }
+
+/* ── Content ── */
+.article-content {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+.article-content > * + * { margin-top: 1.4em; }
+
+.article-content h1,
+.article-content h2,
+.article-content h3,
+.article-content h4,
+.article-content h5,
+.article-content h6 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin-top: 2.2em;
+  margin-bottom: 0.4em;
+  color: var(--color-text);
+}
+.article-content h2 { font-size: 1.5rem; }
+.article-content h3 { font-size: 1.25rem; }
+.article-content h4 { font-size: 1.1rem; }
+
+.article-content a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+}
+.article-content a:hover { color: var(--color-text); }
+
+.article-content blockquote {
+  border-left: 3px solid var(--color-border);
+  padding: 0.25em 0 0.25em 1.25em;
+  color: var(--color-secondary);
+  font-style: italic;
+}
+.article-content blockquote p { margin-top: 0; }
+
+.article-content ul, .article-content ol { padding-left: 1.6em; }
+.article-content li + li { margin-top: 0.35em; }
+
+.article-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  display: block;
+  margin: 1.5em auto;
+}
+.article-content figure { margin: 2em 0; }
+.article-content figcaption {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  text-align: center;
+  margin-top: 0.5em;
+}
+.article-content code {
+  font-family: ui-monospace, 'Courier New', monospace;
+  font-size: 0.875em;
+  background: var(--color-surface);
+  padding: 0.15em 0.4em;
+  border-radius: 3px;
+}
+.article-content pre {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  padding: 1.25rem;
+  border-radius: var(--radius);
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.article-content pre code { background: none; padding: 0; }
+.article-content hr {
+  border: none;
+  border-top: 1px solid var(--color-border);
+  margin: 2.5em 0;
+}
+.article-content table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  font-family: var(--font-sans);
+}
+.article-content th, .article-content td {
+  border: 1px solid var(--color-border);
+  padding: 8px 12px;
+  text-align: left;
+}
+.article-content th { background: var(--color-surface); font-weight: 600; }
+
+/* ── Index hero ── */
+.index-hero {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: 56px 24px 48px;
+  text-align: center;
+}
+.index-hero-name {
+  font-family: var(--font-sans);
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin-bottom: 10px;
+}
+.index-hero-sub {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  color: var(--color-secondary);
+  max-width: 560px;
+  margin: 0 auto 20px;
+  line-height: 1.5;
+}
+.index-hero-counts {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--color-secondary);
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+.index-hero-link {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--color-accent);
+  text-decoration: none;
+}
+.index-hero-link:hover { text-decoration: underline; }
+
+/* ── Filter bar ── */
+.filter-bar {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 20px 24px 0;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-family: var(--font-sans);
+  flex-wrap: wrap;
+}
+.filter-btn {
+  padding: 5px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  background: none;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-secondary);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.filter-btn:hover { border-color: var(--color-accent); color: var(--color-accent); }
+.filter-btn.active { background: var(--color-text); color: #fff; border-color: var(--color-text); }
+
+/* ── Index list ── */
+.index-main {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 40px 24px 96px;
+}
+.year-section { margin-bottom: 48px; }
+.year-section[hidden] { display: none; }
+.year-heading {
+  font-family: var(--font-sans);
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--color-text);
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.year-count {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--color-secondary);
+}
+.post-list { list-style: none; }
+.post-item {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: baseline;
+  gap: 12px 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.post-item:last-child { border-bottom: none; }
+.post-title {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  min-width: 0;
+}
+.post-title a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+.post-title a:hover {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.post-date {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  white-space: nowrap;
+}
+
+/* ── About page ── */
+.about-wrap {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 56px 24px 96px;
+}
+.about-wrap h1 {
+  font-family: var(--font-sans);
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin-bottom: 32px;
+  line-height: 1.2;
+}
+.about-content {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+.about-content > * + * { margin-top: 1.4em; }
+.about-content a { color: var(--color-accent); }
+.about-content a:hover { text-decoration: underline; }
+.about-content p:last-child { font-style: italic; color: var(--color-secondary); }
+
+/* ── Footer ── */
+.site-footer {
+  border-top: 1px solid var(--color-border);
+  padding: 28px 24px;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+}
+.site-footer a { color: var(--color-secondary); }
+.site-footer a:hover { color: var(--color-text); }
+
+/* ── Embedded content notice ── */
+.embed-notice {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  font-style: italic;
+  padding: 8px 12px;
+  border: 1px dashed var(--color-border);
+  border-radius: 4px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+  .site-nav { gap: 1rem; font-size: 0.8rem; }
+  .post-item {
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+  }
+  .post-date { grid-row: 2; grid-column: 1; }
+  .post-item .tag { grid-row: 1; grid-column: 2; }
+}
+
+/* ── Skip link (accessibility) ── */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.skip-link:focus {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  padding: 10px 18px;
+  background: var(--color-text);
+  color: #fff;
+  border-radius: var(--radius);
+  z-index: 9999;
+  text-decoration: none;
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-title" href="../index.html">Vicky Teinaki</a>
+    <nav class="site-nav" aria-label="Site navigation">
+      <a href="../index.html">All posts</a>
+      <a href="../about-vicky.html">About Vicky</a>
+      <a href="../about.html">About this archive</a>
+    </nav>
+  </div>
+</header>
+<div class="back-wrap">
+  <a class="back-link" href="../index.html">&#8592; All posts</a>
+</div>
+
+<div class="featured-image"><img src="../images/1b32a32dfe3419.png" alt="" loading="lazy"></div>
+<main id="main-content" class="article-wrap">
+  <header class="article-header">
+    <div class="article-tag-row"><span class="tag tag-blog">Blog</span></div>
+    <h1 class="article-title">Responsible interaction design</h1>
+    <div class="article-meta">
+      <time>26 September 2023</time>
+      <span>&middot;</span>
+      <a href="https://www.vickyteinaki.com/blog/responsible-interaction-design/" target="_blank" rel="noopener">View original &#8599;</a>
+    </div>
+  </header>
+  <div class="article-content">
+<div class="single-content gh-content gh-canvas">
+<p><em>This is adapated from a talk given at NUX Newcastle on 21 September 2023.</em></p><p>26 September is <a href="https://www.ixdd.org/?ref=vickyteinaki.com">World Interaction Design Day</a>. </p><p>First up, interaction design is IXD with an X. (ID was already taken by either industrial design or interior design, depending on your design alliances). </p><p>And it's been around for a while. </p><p>The two main organisations promoting interaction design are the <a href="https://www.interaction-design.org/?ref=vickyteinaki.com">Interaction Design Foundation</a> and the <a href="ixda.org">Interaction Design Association (IXDA)</a>.</p><p>I signed up for the IXDA mailing list back in October 2007 (mainly as I had a gmail account even back then and so never cleared it out—yes, I know, I should do a purge as it's bad for the environment). Going through some old posts was a wonderful time capsule of what people cared about at the time, with posts including:</p><ul><li>'why has micro-blogging become so popular' (December 2007) - mentioning not only Twitter but also Pownce and Jaiku</li><li>'why haven't video calls taken off' (June 2008) - cos Nokia says it makes you look ugly</li><li>and my favourite 'touchscreen interfaces - hype?' (September 2008)</li></ul><p>However, aside from snarking about the mistakes of the time, it did point out some challenges that would become even more apparent in later years. A 2008 post 'US News thinks we have potential' linked to an article that mentioned "usability/user experience specialist" with extra research and engineering silos…</p><p>I've certainly noticed that the mid-late 00s seemed to be the high point of interaction design. When I look at my bookshelf for interaction design books, the ones I have include: </p><ul><li><a href="https://mitpress.mit.edu/9780262134743/designing-interactions/?ref=vickyteinaki.com"><em>Designing Interactions</em></a> (2007, only ever one edition though there was a later Designing Media)</li><li><a href="https://www.oreilly.com/library/view/designing-for-interaction/9780321679406/?ref=vickyteinaki.com"><em>Designing for Interaction</em></a> (2 editions—2006, 2009)</li><li>and <a href="https://www.wiley.com/en-us/Interaction+Design%3A+Beyond+Human+Computer+Interaction%2C+6th+Edition-p-9781119901099?ref=vickyteinaki.com"><em>Interaction Design: Beyond Human Computer Interaction</em></a> (which is now in its 6th edition, so the only one that has stayed in press)</li></ul><p>More recently, someone quipped that these days interaction design is the ‘red squirrel’ of user-centred design—the lovely endemic profession overrun by the ‘grey squirrels’ of newer entrant professions such as user experience design, service design, content design, and, more recently, product design. (To which I see you my 2005 bachelor in product design when product design still meant industrial design in a commercial context!) </p><img alt="Red squirrel with interaction design, grey squirrel with content design, user research, and product design" class="kg-image" height="405" loading="lazy" sizes="(min-width: 720px) 720px" src="../images/d9bf5f8c904f78.jpeg" width="720"/><p>That said, I think that information architecture would also like a word, as that profession has been forgotten about more than interaction design—though that’s a story for another day.</p><img alt="Meme of kids in pool where recruiters are going after UX design, product design, service design, content design and user research. Interaction design is drowning and information architecture is a skeleton underwater" class="kg-image" height="658" loading="lazy" src="../images/1c880e734e0e74.png" width="468"/><p>Still, I love interaction design. I love the niche of understanding the material of digital interactions and finding ways to help people do things through understanding that material. </p><p>However, as someone who notices newer generations of interaction designers coming up and learning the craft, I have noticed a few themes (which I am also going to tie to the World Interaction Design Day themes of ethics, equity and responsibility).</p><h2 id="responsible-interaction-design">Responsible interaction design<br/></h2><p>I suggest that responsible interaction design means doing 3 things:</p><ol><li>Contextualising history </li><li>Considering power dynamics</li><li>Acting (or not) with intention</li></ol><h2 id="contextualising-history">Contextualising history</h2><p>All design should consider context.</p><p>Not only is <a href="https://www.gov.uk/guidance/government-design-principles?ref=vickyteinaki.com#understand-context">'consider context' a UK government design principle</a>, but also was one of the principles of good design from famed industrial designer and architect Eero Saarinen “Always design a thing by considering it in its next larger context—a chair in a room, a room in a house, a house in an environment, environment in a city plan.” (<a href="https://content.time.com/time/subscriber/article/0,33009,891296-3,00.html)?ref=vickyteinaki.com">Time 1956</a>, quoting as something he learned from his father Eliel so also older ).</p><p>However, we also need to dig into the history of why things are the way that they are.</p><p>There’s an axiom known as <a href="https://fs.blog/chestertons-fence/?ref=vickyteinaki.com">Chesterton’s Fence</a> that states that you should only take something down (the said fence) when you understand why it was put up in the first place. </p><p>I wrote about this in a blog post <a href="https://uxdesign.cc/looking-backward-to-look-forward-d8437f5a68dd?ref=vickyteinaki.com">looking backwards to look forward</a>, specifically how some services make more sense when understanding the conditions that the policy was created in, be it what was considered normal at the time (see the <a href="https://www.gov.uk/industrial-injuries-disablement-benefit?ref=vickyteinaki.com">Industrial Injuries Disablement Benefit</a>, whose percentage of disablement is in line with its creation back in 1948), or even what organisation the policy lived in at the time (I suspect that the <a href="https://childmaintenanceservice.direct.gov.uk/onlinerevive/public/landing-screen?ref=vickyteinaki.com">Child Maintenance Service's just-before-GOV.UK look</a> is related to it switching to the Department for Work and Pensions in 2012—just before services had to be branded as GOV.UK). This is <a href="https://en.wikipedia.org/wiki/Conway's_law?ref=vickyteinaki.com">Conway's Law</a>, that organisations IT structures reflect the organisational structure. Marianne Belotti's <a href="https://www.penguinrandomhouse.com/books/667571/kill-it-with-fire-by-marianne-bellotti/?ref=vickyteinaki.com"><em>Kill It With Fire</em></a> talks about how Conways Law relates to IT systems. When it comes to unpicking decisions over time, the best example I have about this is <a href="https://www.recodingamerica.us/concepts?ref=vickyteinaki.com">Jennifer Pahlka's <em>Recoding America</em></a>, which has a whole chapter on service archaeology.</p><p>I think about this a lot in relation to interaction design patterns. Many interaction patterns can be traced to one person or at least one company—for example, the <a href="https://www.wired.com/story/technology-unintended-consequences/?ref=vickyteinaki.com">infinite scroll was created by Aza Raskin</a> in 2006 for Humanized Reader, the <a href="https://en.wikipedia.org/wiki/Pull-to-refresh?ref=vickyteinaki.com">pull- to-refresh action by former Apple developer Loren Brichter</a> in 2008 for the app Tweetie (RIP Tweetie), and the <a href="https://en.wikipedia.org/wiki/Hamburger_button?ref=vickyteinaki.com">hamburger menu icon by Norm Cox</a> back in 1981 for Xerox Starr and then used in Windows 2.0. However at least 2 of these 3 interactions are considered varying levels of problematic today. (Pull-to-refresh is in my opinion still lovely, again, RIP Tweetie).</p><p>People may do a pattern because it really seems like a good idea that can then scale. </p><p>However, they may also may do it:</p><ul><li>to solve a niche problem which should only be used more widely with caution - </li><li>because it seemed like a good idea at the time but now it isn't (unintended consequences)</li></ul><p>A couple of design patterns that I know of in my government work are:</p><ul><li><a href="https://design-system.service.gov.uk/components/accordion/?ref=vickyteinaki.com">accordions</a> (used a lot but often used badly)</li><li>cards - not a pattern but often <a href="https://www.tempertemper.net/portfolio/efficient-simple-and-usable-govuk-dashboard-pages?ref=vickyteinaki.com">overdesigned and then made more minimal</a></li></ul><p>By understanding context, it can also then serve as a lever for understanding whether something can actually be changed. For example the Government Digital service (GDS) changed patterns such as:</p><ul><li><a href="https://designnotes.blog.gov.uk/2014/07/07/do-less-problems-as-shared-spaces/?ref=vickyteinaki.com">progress indicators (actually done by the Department for Work and Pensions)</a></li><li><a href="https://gds.blog.gov.uk/2013/06/18/retiring-our-icons/?ref=vickyteinaki.com">icons</a> - they are slowly bringing images back again but still <a href="https://insidegovuk.blog.gov.uk/2023/08/10/making-it-easier-to-add-images-on-gov-uk/?ref=vickyteinaki.com">changing from using alt text on images on GOV.UK and just using the descriptions in plain text</a>.</li><li><a href="https://designnotes.blog.gov.uk/2016/11/28/removing-the-external-link-icon-from-gov-uk/?ref=vickyteinaki.com">using external link icons</a></li><li>showing current pages on breadcrumbs</li></ul><p>just to name a few. </p><p>In fact, one of the most memorable changes I think is how GOV.UK used to let people answer forms. For any that have seen the 2019 film <em>I, Daniel Blake</em>, there’s a scene where he tries to fill in a form using a GOV.UK pattern of revealing extra questions on the page, he misses some questions, the form then times out and he doesn’t get his benefit. The film I believe does play the situation for dramatic effect, though it did perhaps show why by the time of the film's release GDS had in fact not used this pattern for years, having rolled out <a href="https://designnotes.blog.gov.uk/2015/07/03/one-thing-per-page/?ref=vickyteinaki.com">‘one thing per page’</a> in 2015.</p><p>So in turn, being responsible means finding ways to talk about what is done and why. This is easier in government—there are <a href="https://www.thecatalyst.org.uk/resource-articles/weeknotes?ref=vickyteinaki.com">weeknotes</a> and blog posts and <a href="https://dfedigital.blog.gov.uk/2020/09/01/design-history/?ref=vickyteinaki.com">design histories</a>—but is possible even in the private sector. Talking about the context and history helps others build on your work intentionally.</p><p>I use the phrase ‘dig’ deliberately. A 1970s Swedish book about researching your job <a href="https://www.amazon.co.uk/Dig-Where-You-Stand-Research-ebook/dp/B0B44RRY31/ref=tmm_kin_swatch_0?_encoding=UTF8&amp;qid=&amp;sr=&amp;ref=vickyteinaki.com"><em>Dig Where You Stand</em></a> has finally been translated into English. It uses the example of a cement factory—where asbestos production went from a recommended one to a carcinogenic one, and is a reminder to workers that history is dictated by those that write it—and also that what is hidden can be rewritten.</p><p>To this end, it's also important to acknowledge others. For all that GDS (or at least some people from GDS) have been accused of clearing history of anything that happened before them, they did actually do a <a href="https://gds.blog.gov.uk/2011/05/09/shoulders-of-giants/?ref=vickyteinaki.com">blog post of the good work happening in other departments</a>. This is good role modelling, acknowledge the work of others. </p><p>Responsible interaction design needs to contextualise history so as to:</p><ul><li>Reuse with care</li><li>Watch for when the conditions for ‘best practice’ change</li><li>Add to the context </li></ul><p> Which leads me on to…</p><h2 id="considering-power-dynamics">Considering power dynamics<br/></h2><p>Interaction design—and more generally user-centred design—has a relationship with the end-users which is sometimes under=examined. There's a lot of talk about co-design which isn't and so on. I'm not focusing on this area so much, but there is a great (if dense) book on <a href="https://designjustice.mitpress.mit.edu/?ref=vickyteinaki.com"><em>Design Justice</em></a> which is well worth looking into. I will warn you that the book is dense—I went through it in a bookclub where we did a chapter a week—but worth it. Also relevant is <a href="https://healthvoices.org.au/issues/nov-2021/but-is-it-co-design-and-if-it-is-so-what/?ref=vickyteinaki.com">KA McKercher's quiz But Is It Co-Design?</a></p><p>What I am interested in is what it means to do interaction design as part of a team. These days, particular in agile delivery teams, interaction design works as part of a group of other specialists—developers, quality assurance testers, user researchers, content designers, business analysts—all reporting to a product manager or other key decision maker. </p><p>And this means that there is a lot of power running around.</p><p>A few years ago I wrote about the potential for <a href="https://uxdesign.cc/the-ux-designer-and-copywriter-anti-pattern-6fe88da3224a?ref=vickyteinaki.com">power imbalance between a content designer and interaction designer that can turn it into a UX designer and copywriter</a>. </p><p>However, more recently I was introduced to the concept of the <a href="https://www.powercube.net/?ref=vickyteinaki.com">power cube</a>, which I think better contextualises this (and other) power imbalances.</p><img alt="Power cube with 3 dimensions: levels (global, national, local), spaces (closed, invited, claimed/create) and forms (visible, hidden, invisible)" class="kg-image" height="414" loading="lazy" src="../images/af68df2ed9aee6.jpg" width="663"/><p>The cube has some elements that are worth unpacking relating to the content designer and interaction designer example:</p><ul><li>forms of power - visible is known role power, hidden informal power, and invisible power that which is available but not used. For a team, a product manager might have visible power, but an interaction designer have hidden power and a content designer invisible power</li><li>spaces - this can be places such as meetings and being invited to them, and even control over changing things. To this end, I think about not only meetings but even prototypes and who can change them.</li></ul><p>This sort of thing can be tricky to be able to unpick. One useful and slightly less high risk activity I’ve used in communities of practice and also can be done with teams is one to help people understand roles, by asking 3 questions:</p><ol><li>What do you like about your role?</li><li>What do people get wrong about your role?</li><li>What can other roles do to help you do the best in your role?</li></ol><p>Aside from roles, there are other dimensions to consider such as intersectionality. <a href="https://academic.oup.com/cdj/article-abstract/55/2/375/5531439?login=false&amp;ref=vickyteinaki.com"><em>Introducing Intersectionality</em></a> is a good start for considering this. </p><p>In practice, I'd also recommend <a href="https://www.amazon.co.uk/Hack-Your-Bureaucracy-Things-Matter/dp/030682776X?ref=vickyteinaki.com"><em>Hack Your Bureaucracy</em></a> by Marina Nitze and Paul Sinai as a practical guide to considering organisational structures.</p><p>Responsible interaction design needs to consider power dynamics so that the best people and roles contribute to the work, not just those that hold power .</p><h2 id="acting-or-not-with-intention">Acting (or not) with intention</h2><p>All of this can be enough to force designers to freeze in inaction. </p><p>The things is, design is a bit of a rollercoaster. I like <a href="https://www.vickyteinaki.com/blog/explaining-the-creative-rollercoaster/">the model that Nick Udall created about creativity being like this</a> and shown below:</p><img alt="Onboarding - it's all in the preparation, slowing down, accelerating into the unknown, holding creative tension, finding and following the flow, illumination, elegant execution" class="kg-image" height="474" loading="lazy" src="../images/dec6012b395110.jpg" width="941"/><p>However, sometimes designers get stuck in the middle and are unable to progress. And I'm aware that my tips about history and power could make things even worse. </p><p>To this end, I think that it's important to remember that our work is about navigating the tension between:</p><ul><li>building the right thing</li><li>building it right</li><li>building it quickly</li></ul><p>Design hypotheses help manage this, as do frameworks to help make decisions about said hypotheses. The best model that I’ve seen for this is the <a href="https://jeffgothelf.com/blog/the-hypothesis-prioritization-canvas/?ref=vickyteinaki.com">lean UX ‘hypothesis prioritisation’ framework</a> (or a similar <a href="https://uxdesign.cc/a-matrix-for-prioritizing-user-research-e2f76386c879?ref=vickyteinaki.com">research vs design one</a>). I've also seen more rigorous models such as <a href="https://roadmunk.com/guides/rice-score-prioritization-framework-product-management/?ref=vickyteinaki.com">RICE</a>.</p><p>The frameworks are a reminder that we need to channel our energies and look for opportunities to just get things out and learn when they are unlikely to cause massive issues.</p><p>I think that all of the frameworks also can be distilled to 3 questions:</p><ol><li>Is this controlled enough to not cause harm?</li><li>How confident are we that it won’t cause harm?</li><li>If we’re wrong in our confidence, will we immediately know when we’re wrong and be able to turn it off?</li></ol><p>If all three are yes, then it may be OK to ship and measure (focus on the measure) rather than waste effort specifically testing it. </p><p>For example:</p><ul><li>Changing some terms and conditions that are already working well—ship and measure</li><li>Trying out completely reworded questions that have important consequences—ideally usability test, or at least do an A/B test on them</li></ul><p>However, sometimes it's important to actually do less (another government design principle) and focus energy on other things. <a href="https://www.spydergrrl.com/2020/05/ux-theatre-poster.html?ref=vickyteinaki.com">Tanya Snook coined the phrase of UX theatre</a> and it's a reminder that sometimes being involved is actually worse than not being involved at all.</p><p>To this end, there's a different set of questions:</p><ol><li>Is this a bad idea?</li><li>Will IXD (and wider design) have to pretend it is a good idea?</li><li>Are there other ideas IXD could better add value to?</li></ol><p>All yes: get out of the way</p><p>Responsible interaction design knows when to advocate for the value of design work, when to let things emerge, and when to step away.</p><h2 id="being-responsible-can-still-be-cool-and-fun">Being responsible can still be cool and fun</h2><p>My fun quip about being responsible is from a Dylan Moran comedy show I attended a few years back. It was a work in progress show so he needed a timekeeper. I put my hand up. “You! look responsible…" to my look of horror (I was in my 20s!) "…in a cool, fun kinda way”.</p><p>Being responsible isn’t being boring or being a blocker, it’s about using experience to avoid knowable mistakes or biases. </p><h2 id="book-list">Book list</h2><p>Yes, I know this isn't proper MLA or other citation format…</p><ul><li><a href="https://mitpress.mit.edu/9780262134743/designing-interactions/?ref=vickyteinaki.com"><em>Designing Interactions</em></a><em>, </em>Bill Moggridge (RIP)</li><li><a href="https://www.oreilly.com/library/view/designing-for-interaction/9780321679406/?ref=vickyteinaki.com"><em>Designing for Interaction</em></a><em>, </em>2nd edition, Dan Saffer</li><li><a href="https://www.wiley.com/en-us/Interaction+Design%3A+Beyond+Human+Computer+Interaction%2C+6th+Edition-p-9781119901099?ref=vickyteinaki.com"><em>Interaction Design: Beyond Human Computer Interaction</em></a><em>, 6th edition, J</em>enny Preece, Helen Sharp, Yvonne Rogers </li><li> <a href="https://www.penguinrandomhouse.com/books/667571/kill-it-with-fire-by-marianne-bellotti/?ref=vickyteinaki.com"><em>Kill It With Fire</em></a><em>, </em>Marianne Belotti </li><li><a href="https://www.recodingamerica.us/concepts?ref=vickyteinaki.com"><em>Recoding America</em></a>, Jennifer Pahlka</li><li><a href="https://repeaterbooks.com/product/dig-where-you-stand/?ref=vickyteinaki.com"><em>Dig Where You Stand: How to Research A Job</em></a>,  Sven Lindqvist, Andrew Flinn and Astrid von Rosen (translators)</li><li><a href="https://designjustice.mitpress.mit.edu/?ref=vickyteinaki.com"><em>Design Justice</em></a>, Sasha Costanza-Chook</li><li><a href="https://www.amazon.co.uk/Hack-Your-Bureaucracy-Things-Matter/dp/030682776X?ref=vickyteinaki.com"><em>Hack Your Bureaucracy</em></a> by Marina Nitze and Paul Sinai</li><li><a href="https://www.amazon.co.uk/Riding-Creative-Rollercoaster-Creativity-Productivity/dp/0749472138?ref=vickyteinaki.com"><em>Riding the Creative Rollercoaster</em></a> by Nick Udall</li><li><a href="https://www.oreilly.com/library/view/lean-ux-2nd/9781491953594/?ref=vickyteinaki.com"><em>Lean UX (2nd edition)</em></a> by Jeff Gothelf and Jeff Seiden</li></ul><p>Bonus mentions:</p><ul><li><a href="https://cydharrell.com/book/?ref=vickyteinaki.com"><em>The Civic Technologist's Practice Guide</em></a> by Cyd Harrell</li><li><a href="https://www.bispublishers.com/designing-within-public-organizations.html?ref=vickyteinaki.com">Designing With/In Public Organisations</a> by André Schaminée </li><li><a href="https://www.beyondstickynotes.com/tellmemore?ref=vickyteinaki.com"><em>Beyond Sticky Notes</em></a>, KA McKercher </li><li>Speaking of rewriting history: <a href="https://womenofixd.com/?ref=vickyteinaki.com">The Women of Interaction Design</a> book in progress</li><li>And the <a href="https://www.theatlantic.com/technology/archive/2017/12/agile-manifesto-a-history/547715/?ref=vickyteinaki.com">story of the agile manifesto as recounted in The Atlantic</a></li></ul>
+</div>
+  </div>
+</main>
+<footer class="site-footer">
+  <p>Archived from <a href="https://www.vickyteinaki.com" target="_blank" rel="noopener">vickyteinaki.com</a>
+  &mdash; all writing by Vicky Teinaki</p>
+</footer>
+<script async src="https://scripts.withcabin.com/hello.js"></script>
+</body>
+</html>

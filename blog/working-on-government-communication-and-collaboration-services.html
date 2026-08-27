@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Working on government communication and collaboration services — Vicky Teinaki</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --color-bg: #ffffff;
+  --color-text: #1a1a1a;
+  --color-secondary: #6b7280;
+  --color-border: #e5e7eb;
+  --color-accent: #4b6285;
+  --color-surface: #f9fafb;
+  --color-tag-blog: #dbeafe;
+  --color-tag-blog-text: #1e40af;
+  --color-tag-news: #fce7f3;
+  --color-tag-news-text: #9d174d;
+  --font-sans: 'Mulish', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
+  --content-width: 720px;
+  --wide-width: 1040px;
+  --radius: 6px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  line-height: 1.75;
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Header ── */
+.site-header {
+  border-bottom: 1px solid var(--color-border);
+  padding: 0 24px;
+  position: sticky;
+  top: 0;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(8px);
+  z-index: 100;
+}
+.site-header-inner {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  gap: 24px;
+}
+.site-title {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-text);
+  text-decoration: none;
+  letter-spacing: -0.015em;
+  flex-shrink: 0;
+}
+.site-title:hover { color: var(--color-accent); }
+
+.site-nav {
+  display: flex;
+  gap: 1.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.site-nav a {
+  color: var(--color-secondary);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.site-nav a:hover, .site-nav a.active { color: var(--color-text); }
+
+/* ── Tag pills ── */
+.tag {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 3px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.tag-blog    { background: var(--color-tag-blog);  color: var(--color-tag-blog-text); }
+.tag-newsletter { background: var(--color-tag-news); color: var(--color-tag-news-text); }
+
+/* ── Back link ── */
+.back-wrap {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 20px 24px 0;
+}
+.back-link {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--color-secondary);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.back-link:hover { color: var(--color-text); }
+
+/* ── Featured image ── */
+.featured-image {
+  max-width: var(--wide-width);
+  margin: 32px auto 0;
+  padding: 0 24px;
+}
+.featured-image img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  display: block;
+}
+
+/* ── Article page ── */
+.article-wrap {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 48px 24px 96px;
+}
+.article-header { margin-bottom: 48px; }
+.article-tag-row { margin-bottom: 14px; }
+.article-title {
+  font-family: var(--font-sans);
+  font-size: clamp(1.9rem, 5vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  margin-bottom: 18px;
+  color: var(--color-text);
+}
+.article-meta {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--color-secondary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.article-meta a {
+  color: var(--color-accent);
+  text-decoration: none;
+  font-size: 0.8rem;
+}
+.article-meta a:hover { text-decoration: underline; }
+
+/* ── Content ── */
+.article-content {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+.article-content > * + * { margin-top: 1.4em; }
+
+.article-content h1,
+.article-content h2,
+.article-content h3,
+.article-content h4,
+.article-content h5,
+.article-content h6 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin-top: 2.2em;
+  margin-bottom: 0.4em;
+  color: var(--color-text);
+}
+.article-content h2 { font-size: 1.5rem; }
+.article-content h3 { font-size: 1.25rem; }
+.article-content h4 { font-size: 1.1rem; }
+
+.article-content a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+}
+.article-content a:hover { color: var(--color-text); }
+
+.article-content blockquote {
+  border-left: 3px solid var(--color-border);
+  padding: 0.25em 0 0.25em 1.25em;
+  color: var(--color-secondary);
+  font-style: italic;
+}
+.article-content blockquote p { margin-top: 0; }
+
+.article-content ul, .article-content ol { padding-left: 1.6em; }
+.article-content li + li { margin-top: 0.35em; }
+
+.article-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  display: block;
+  margin: 1.5em auto;
+}
+.article-content figure { margin: 2em 0; }
+.article-content figcaption {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  text-align: center;
+  margin-top: 0.5em;
+}
+.article-content code {
+  font-family: ui-monospace, 'Courier New', monospace;
+  font-size: 0.875em;
+  background: var(--color-surface);
+  padding: 0.15em 0.4em;
+  border-radius: 3px;
+}
+.article-content pre {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  padding: 1.25rem;
+  border-radius: var(--radius);
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.article-content pre code { background: none; padding: 0; }
+.article-content hr {
+  border: none;
+  border-top: 1px solid var(--color-border);
+  margin: 2.5em 0;
+}
+.article-content table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  font-family: var(--font-sans);
+}
+.article-content th, .article-content td {
+  border: 1px solid var(--color-border);
+  padding: 8px 12px;
+  text-align: left;
+}
+.article-content th { background: var(--color-surface); font-weight: 600; }
+
+/* ── Index hero ── */
+.index-hero {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: 56px 24px 48px;
+  text-align: center;
+}
+.index-hero-name {
+  font-family: var(--font-sans);
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin-bottom: 10px;
+}
+.index-hero-sub {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  color: var(--color-secondary);
+  max-width: 560px;
+  margin: 0 auto 20px;
+  line-height: 1.5;
+}
+.index-hero-counts {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--color-secondary);
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+.index-hero-link {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--color-accent);
+  text-decoration: none;
+}
+.index-hero-link:hover { text-decoration: underline; }
+
+/* ── Filter bar ── */
+.filter-bar {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 20px 24px 0;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-family: var(--font-sans);
+  flex-wrap: wrap;
+}
+.filter-btn {
+  padding: 5px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  background: none;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-secondary);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.filter-btn:hover { border-color: var(--color-accent); color: var(--color-accent); }
+.filter-btn.active { background: var(--color-text); color: #fff; border-color: var(--color-text); }
+
+/* ── Index list ── */
+.index-main {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 40px 24px 96px;
+}
+.year-section { margin-bottom: 48px; }
+.year-section[hidden] { display: none; }
+.year-heading {
+  font-family: var(--font-sans);
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--color-text);
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.year-count {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--color-secondary);
+}
+.post-list { list-style: none; }
+.post-item {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: baseline;
+  gap: 12px 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.post-item:last-child { border-bottom: none; }
+.post-title {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  min-width: 0;
+}
+.post-title a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+.post-title a:hover {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.post-date {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  white-space: nowrap;
+}
+
+/* ── About page ── */
+.about-wrap {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 56px 24px 96px;
+}
+.about-wrap h1 {
+  font-family: var(--font-sans);
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin-bottom: 32px;
+  line-height: 1.2;
+}
+.about-content {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+.about-content > * + * { margin-top: 1.4em; }
+.about-content a { color: var(--color-accent); }
+.about-content a:hover { text-decoration: underline; }
+.about-content p:last-child { font-style: italic; color: var(--color-secondary); }
+
+/* ── Footer ── */
+.site-footer {
+  border-top: 1px solid var(--color-border);
+  padding: 28px 24px;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+}
+.site-footer a { color: var(--color-secondary); }
+.site-footer a:hover { color: var(--color-text); }
+
+/* ── Embedded content notice ── */
+.embed-notice {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  font-style: italic;
+  padding: 8px 12px;
+  border: 1px dashed var(--color-border);
+  border-radius: 4px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+  .site-nav { gap: 1rem; font-size: 0.8rem; }
+  .post-item {
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+  }
+  .post-date { grid-row: 2; grid-column: 1; }
+  .post-item .tag { grid-row: 1; grid-column: 2; }
+}
+
+/* ── Skip link (accessibility) ── */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.skip-link:focus {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  padding: 10px 18px;
+  background: var(--color-text);
+  color: #fff;
+  border-radius: var(--radius);
+  z-index: 9999;
+  text-decoration: none;
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-title" href="../index.html">Vicky Teinaki</a>
+    <nav class="site-nav" aria-label="Site navigation">
+      <a href="../index.html">All posts</a>
+      <a href="../about-vicky.html">About Vicky</a>
+      <a href="../about.html">About this archive</a>
+    </nav>
+  </div>
+</header>
+<div class="back-wrap">
+  <a class="back-link" href="../index.html">&#8592; All posts</a>
+</div>
+
+<div class="featured-image"><img src="../images/4dd50457282310.jpeg" alt="" loading="lazy"></div>
+<main id="main-content" class="article-wrap">
+  <header class="article-header">
+    <div class="article-tag-row"><span class="tag tag-blog">Blog</span></div>
+    <h1 class="article-title">Working on government communication and collaboration services</h1>
+    <div class="article-meta">
+      <time>29 September 2019</time>
+      <span>&middot;</span>
+      <a href="https://www.vickyteinaki.com/blog/working-on-government-communication-and-collaboration-services/" target="_blank" rel="noopener">View original &#8599;</a>
+    </div>
+  </header>
+  <div class="article-content">
+<div class="single-content gh-content gh-canvas">
+<!--kg-card-begin: html-->
+<p>I’ve spent 4 months working on internal Collaboration and Communication Services (C&amp;CS) at the Department of Work and Pensions (DWP). These are services that are internal facing and generally bought consumer-off-the-shelf. These include the intranet, chat and video conferencing services, and document management systems.</p>
+<p>It’s been a learning opportunity for me since:</p>
+<ul><li>it was my introduction to a new department after working in tax for nearly 4 years. DWP has a lot of citizen-facing staff, the tax department doesn’t.</li><li>In my previous department I’d had little visibility of their internal systems so also came into this area from a position of ignorance. </li><li>as someone who has lived in the UK for less than a decade (for most of which I wasn’t entitled to benefits let alone claim them), I also didn’t have any domain knowledge of the UK benefits system. </li><li>my role was undefined as I joined a new cross-cutting C&amp;CS UX team of a product owner and performance analyst. There was also a user experience squad based in Manchester, but their remit was more broad than ours. The C&amp;CS cross-cutting UX team had an opportunity to look at the C&amp;CS suite in more detail.</li></ul>
+<h2><span id="what-i-worked-on-and-what-i-learned">What I worked on and what I learned</span></h2>
+<h3><span id="experience-prototypes-for-a-front-door-process">Experience prototypes for a front-door process</span></h3>
+<p>The crosscutting UX product owner had a hypothesis that people asking for C&amp;CS products often weren’t asking for the best product since they didn’t know what was available. To start to investigate this we created a service prototype for a front-door process with the core of a conversation.</p><!--kg-card-end: html--><img alt="" class="kg-image" height="1214" loading="lazy" sizes="(min-width: 720px) 720px" src="../images/05b7f0b1fd4463.png" width="1246"/><figcaption>Iterations as we went</figcaption><img alt="" class="kg-image" height="992" loading="lazy" sizes="(min-width: 720px) 720px" src="../images/0f3144416b92f2.png" width="1296"/><figcaption>High level example of the report</figcaption><p>Things I learned from this were:</p><ul><li><strong>prototyping processes is interesting! </strong>As an interaction designer, I’d never started with something with a conversation at the core as we did with the front-door process. Beginning by orchestrating a conversation and then building the structure around it is a very different dynamic, faster and more natural.</li><li><strong>advising people is as much about telling people what you don’t recommend as what you do.</strong> I took my report format and other artefacts to the cross-government design critique day in Newcastle. The designers commented on the value of spelling out why a particular product that might seem to be a good fit wasn’t.</li><li><strong>in the absence of visibility of what’s available, colleagues use existing systems to breaking point</strong>. As a designer, I always have respect for people’s resourcefulness. However, part of the process is giving people the tools to understand that they have better options available. Which leads me to…</li></ul><h3 id="artefacts-to-make-the-ecosystem-more-visible">Artefacts to make the ecosystem more visible</h3><p>We investigated ways to show what C&amp;CS products are in-flight, from assessing to sunset. We created a dirty ‘product matrix’ from an Excel spreadsheet, and used this to investigate categorisation and overlaps. In future this sort of artifact could be something used as part of the front-door process.</p><p>Things I learned from this were:</p><ul><li><strong>making the thing is as important as having the thing. </strong>This is a paraphrase from Sophie Dennis quote about strategy that “making the map is as important as having the map”. Making the product matrix enabled discussions about what tools did what, and how they fit with each other make duplication and gaps clearer. My prototype may disappear or becoming something completely different. However, having it as a conversation piece has been hugely useful.</li><li><strong>sometimes making a thing is the best way to find out that another thing already exists.</strong> As part of making the product matrix and asking around, I found an HTML tech radar for technical architects which did a similar thing. However, it was very out of date and no one knew about it. It was only through further investigation that I found out who could update it. It may be when the tech radar is up to date that the product matrix has no purpose. However, as most of my team didn’t know about it, it was only the process of making something similar that helped me find it.</li></ul><h3 id="vision-stories">Vision stories</h3><p>We pitched stories to directorate leaders on what video would look like in DWP. This was so that they could discuss ways that they could use the functionality in their directorates. It was fun to create! By luck, I’d just come back from <a href="https://portoillustrationschool.com/?ref=vickyteinaki.com">an illustration course</a> where <a href="http://www.andredaloba.com/?ref=vickyteinaki.com">an illustrator</a> had shown his techniques for quickly creating editorial illustrations, so I was well poised to create a lot of pictures.</p><img alt="Storyboard illustrations on Affinity Designer for iPad " class="kg-image" height="2004" loading="lazy" sizes="(min-width: 720px) 720px" src="../images/270babc4296cf0.png" width="1400"/><figcaption>Work in progress for the storyboards. This was done on Affinity Designer for iPad. (iPad my own)</figcaption><p>Things I learned from this were:</p><ul><li><strong>90% of the work of storytelling is storyboarding. </strong>We did sessions with the relevant product owners to understand what functional and non-functional features they wanted to show. This was important as often it was just as important to show governance and processes as it was proposed features. We initially did this in person but also found that Microsoft Planner (it’s like Trello) also helped us map out the stories and stages. After that, doing the illustrations were easy.</li><li><strong>well-researched, relatable, and everyday stories open up the space for further discussions</strong>. As many of the product owners were long-time civil servants, they were able to suggest relevant stories related to the products. We wanted scenarios that enabled conversations, so chose uncontroversial ones:  conferences, a technical outage, and an important pre-recorded video. We then fact checked the scenarios with appropriate people so we understood the behind-the-scenes processes. This meant that our stories were sufficiently plausible to not be distracting. It worked well: the directors were able to see what the value was and then overlay their knowledge to come up with their own use cases.</li><li><strong>telling a story about multiple products is like doing a music video for a band – make sure the lead singer doesn’t take all the screen time.</strong> I always remember a behind the scenes for the Backstreet Boys’ Backstreet’s Back. When the director was asked what he’d do different, he said: “I should have put in way more Howie”. Juggling different products in a single story is difficult. As mentioned earlier, it was just as important to show governance and supporting products (such as the intranet) as it was to show cool new features.</li></ul><h3 id="performance-metrics-and-ux">Performance metrics and UX</h3><p>I also had the opportunity to give input on both UX metrics and the UX of metrics. The cross-cutting UX performance analyst led this work. It also included input from the Digital Workplace User Experience Testing team.</p><p>Things I learned from this were:</p><ul><li><strong>metrics can be a bridge. </strong>The performance analyst was in the process of creating unified dashboards. He was using this to start creating unified measures of success. He’s also identified this as an opportunity to identify problems that surfaced in one product but might actually be related to others. He’d also realised that by considering user experience data metrics, the User Experience Testing team could start to gather data that could inform their wider work. This data (and even the process of making the data such as surveys) could also feed into usability testing sessions.</li></ul><h3 id="working-on-a-microsoft-teams-discovery-and-alpha">Working on a Microsoft Teams discovery and alpha</h3><p>I collaborated with a discovery Microsoft Teams team (yes, that’s confusing). I contributed from a design perspective as they investigated if and how to roll it out to the department.</p><p>Things I learned from this were:</p><ul><li><strong>the enterprise UX space knows a lot of the challenges for rolling out to colleagues. </strong>Microsoft Teams has a lot of support material, including personas (the link to them is on<a href="https://teamworktools.azurewebsites.net/tft/index.html?ref=vickyteinaki.com"> page 6 of the Teams adoption flipbook</a>), and pillars for adoption success (shown below and taken from the<a href="https://kressmark.blogspot.com/2018/11/ignite-2018-brk3141-designing-your-path.html?ref=vickyteinaki.com"> Kressmark blog</a>).</li></ul><img alt="" class="kg-image" loading="lazy" src="../images/7d96cc1a62e398.jpg"/><figcaption>The Teams recommendations for a successful adoption</figcaption><ul><li><strong>knowing the government service standard helps early conversations. </strong>The team had already started conversations with other government departments. They’d advised against doing a tech-led rollout as they did and instead focusing on user journeys and adoption. This ties in well with the service standard alpha and private beta phases. For me, knowing the service standard has meant that I’ve asked early about  onboarding and support. I then started conversations with the appropriate teams as to how to prototype this. We’ve also built in testing the alpha service with people with access needs to make sure that people aren’t left behind.</li><li><strong>well-framed design thinking sessions with users are useful for illuminating both detail and difference.</strong> We were fortunate that the Digital Workplace UXE team had a design thinking workshop expert from Microsoft. We were able to use his time to facilitate user workshops in Manchester to understand their as-is and to-be scenarios. I’ve been nervous in the past about the tendency for these types of workshops to turn into focus groups. However, by working closely with the facilitator we were able to unpack a lot of details. What’s more, the workshop format let other relevant people from the Digital Workplace to the stories first hand.</li><li><strong>a designer’s role in a consumer-off-the-shelf product is about journeys and prototyping wraparound materials.</strong> From interrogating the invite email to setting up a support team based on best practices, to understanding what guidance should go where (in the product, on the intranet, service desk knowledge base and so on), there is a lot of design work, even if there are existing vendor materials (and there a lot to start from!). A prototyping mindset of trying to start with minimal materials and hypotheses and developing these in alpha also encourages a considered approach.</li><li><strong>product rollout for government internal users has to acknowledge organisational memory.</strong> There are a lot of stories of past mistakes – people not being able to use kit with their team because one person can’t use their accessibility software on it, products being delivered far later than promised, training that people don’t do because it gets in the way of the job. Add to this the fear of being audited, losing data, or someone actually not being that good with computers, and there’s a very real chance that a new product is seen as traumatic rather than helpful. This was one of the most powerful things we were able to get from the workshops. By asking, ‘what could stop this product being a success here’ we captured a lot of these concerns.</li></ul><h3 id="general-thoughts">General thoughts</h3><p>Some of the things I learned from this experience were:</p><ul><li><strong>there are always materials to make prototypes.</strong> Even with a locked-down Surface Pro, I made prototypes using intranet forms, excel spreadsheets, and Word documents. The prototyping mindset – make a thing, test, and learn – doesn’t need design kit to do it. One of the biggest wins I think we had as a team was demonstrating that these types of experiments were possible.</li><li><strong>the difference between a service designer and an interaction designer is not just the level of focus, but the means of making. </strong>I’ve toyed with the idea in the past of switching from interaction design to service design. However, service designers make primarily through coordinating and talking – co-design, education, facilitation. While they do make visual artefacts such as maps, these are generally secondary. Interaction designers are the opposite. They primarily make individually or with a small team – sketches, prototypes, flows. As much as I can do service design, I love the meditative state of coding and drawing alone</li><li><strong>any sufficiently large government organisation resembles a company after several acquisitions. </strong>The last place I worked at was a digital agency that was acquired by Capita. The systems (Slack, Google Suite and so on) immediately became ‘shadow IT’ in the Capita world of Microsoft. If we were using the Capita VPN we couldn’t access our Google email or Slack! After doing some research into DWP on Wikipedia, I now understand that the department has we see today is a combination of merged delivery agencies brought together. (Disclaimer: I was going to map out the history for this article but it’s sufficiently complicated that it’s a task in itself!) Its digital division was also previously contracted out so able to have far more relaxed software restrictions. These separate worlds aren’t easy to bridge but finding ways to do so are key . (Jared Spool’s talk to DWP interaction designers on Security UX has a lot of good principles about this, namely in relation to security perimeters). This will also be the first step to better knowledge sharing with other departments.</li><li><strong>there is absolutely a place for service design around consumer-off-the-shelf-products. </strong>It’s great that the C&amp;CS team has recognised the value of cross-cutting UX. There are many opportunities to use service design tools such as service mapping, experience prototyping and envisioning to create considered experiences across the different product ecosystems, both within the C&amp;CS but also back up to the wider Digital Workplace.</li></ul><h2 id="what-i-ll-take-back-to-working-on-a-citizen-facing-service">What I’ll take back to working on a citizen-facing service</h2><p>The things I’m going to take with me going back to working on citizen-facing services is:</p><h3 id="prototype-support-processes-and-materials">Prototype support processes and materials</h3><p>This could be intranet materials, service desk articles, video courses or digital champions. We’re asked in the service standard to test the support model. Now that I know more about how the processes work, there’s an opportunity to improve these too. I’ll look to engage with the appropriate teams from late discovery. And based on the C&amp;CS front-door process, I’ll investigate if there are ways to to prototype processes before turning them into artifacts.</p><h3 id="investigate-opportunities-to-change-internal-processes-alongside-changing-digital-services">Investigate opportunities to change internal processes alongside changing digital services</h3><p>A new digital service could be a lever to review knowledge management processes.</p><p>A new service might be a time to:</p><ul><li>move internal files out of shared folders and into SharePoint</li><li>review service desk guidance</li><li>push for intranet guidance to be on the service desk or even GOV.UK.</li></ul><p>It might not always be appropriate. But it’s worth a look, especially if colleagues aren’t aware of new products. In particular, I’d look at design thinking workshops with appropriate users to understand these processes.</p><h3 id="more-understanding-of-the-challenges-for-colleagues-who-aren-t-issued-macbooks-as-part-of-their-job">More understanding of the challenges for colleagues who aren’t issued MacBooks as part of their job</h3><p>I didn’t get much of a chance to see these people in the previous department I worked for. This has given me a better understanding of the challenges they face.<br/></p>
+</div>
+  </div>
+</main>
+<footer class="site-footer">
+  <p>Archived from <a href="https://www.vickyteinaki.com" target="_blank" rel="noopener">vickyteinaki.com</a>
+  &mdash; all writing by Vicky Teinaki</p>
+</footer>
+<script async src="https://scripts.withcabin.com/hello.js"></script>
+</body>
+</html>

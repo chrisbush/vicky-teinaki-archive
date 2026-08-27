@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Multilingual, Multidisciplinary: Drupal Northeast, GDS — Vicky Teinaki</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --color-bg: #ffffff;
+  --color-text: #1a1a1a;
+  --color-secondary: #6b7280;
+  --color-border: #e5e7eb;
+  --color-accent: #4b6285;
+  --color-surface: #f9fafb;
+  --color-tag-blog: #dbeafe;
+  --color-tag-blog-text: #1e40af;
+  --color-tag-news: #fce7f3;
+  --color-tag-news-text: #9d174d;
+  --font-sans: 'Mulish', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
+  --content-width: 720px;
+  --wide-width: 1040px;
+  --radius: 6px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  line-height: 1.75;
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Header ── */
+.site-header {
+  border-bottom: 1px solid var(--color-border);
+  padding: 0 24px;
+  position: sticky;
+  top: 0;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(8px);
+  z-index: 100;
+}
+.site-header-inner {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  gap: 24px;
+}
+.site-title {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-text);
+  text-decoration: none;
+  letter-spacing: -0.015em;
+  flex-shrink: 0;
+}
+.site-title:hover { color: var(--color-accent); }
+
+.site-nav {
+  display: flex;
+  gap: 1.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.site-nav a {
+  color: var(--color-secondary);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.site-nav a:hover, .site-nav a.active { color: var(--color-text); }
+
+/* ── Tag pills ── */
+.tag {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 3px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.tag-blog    { background: var(--color-tag-blog);  color: var(--color-tag-blog-text); }
+.tag-newsletter { background: var(--color-tag-news); color: var(--color-tag-news-text); }
+
+/* ── Back link ── */
+.back-wrap {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 20px 24px 0;
+}
+.back-link {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--color-secondary);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.back-link:hover { color: var(--color-text); }
+
+/* ── Featured image ── */
+.featured-image {
+  max-width: var(--wide-width);
+  margin: 32px auto 0;
+  padding: 0 24px;
+}
+.featured-image img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  display: block;
+}
+
+/* ── Article page ── */
+.article-wrap {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 48px 24px 96px;
+}
+.article-header { margin-bottom: 48px; }
+.article-tag-row { margin-bottom: 14px; }
+.article-title {
+  font-family: var(--font-sans);
+  font-size: clamp(1.9rem, 5vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  margin-bottom: 18px;
+  color: var(--color-text);
+}
+.article-meta {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--color-secondary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.article-meta a {
+  color: var(--color-accent);
+  text-decoration: none;
+  font-size: 0.8rem;
+}
+.article-meta a:hover { text-decoration: underline; }
+
+/* ── Content ── */
+.article-content {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+.article-content > * + * { margin-top: 1.4em; }
+
+.article-content h1,
+.article-content h2,
+.article-content h3,
+.article-content h4,
+.article-content h5,
+.article-content h6 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin-top: 2.2em;
+  margin-bottom: 0.4em;
+  color: var(--color-text);
+}
+.article-content h2 { font-size: 1.5rem; }
+.article-content h3 { font-size: 1.25rem; }
+.article-content h4 { font-size: 1.1rem; }
+
+.article-content a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+}
+.article-content a:hover { color: var(--color-text); }
+
+.article-content blockquote {
+  border-left: 3px solid var(--color-border);
+  padding: 0.25em 0 0.25em 1.25em;
+  color: var(--color-secondary);
+  font-style: italic;
+}
+.article-content blockquote p { margin-top: 0; }
+
+.article-content ul, .article-content ol { padding-left: 1.6em; }
+.article-content li + li { margin-top: 0.35em; }
+
+.article-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  display: block;
+  margin: 1.5em auto;
+}
+.article-content figure { margin: 2em 0; }
+.article-content figcaption {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  text-align: center;
+  margin-top: 0.5em;
+}
+.article-content code {
+  font-family: ui-monospace, 'Courier New', monospace;
+  font-size: 0.875em;
+  background: var(--color-surface);
+  padding: 0.15em 0.4em;
+  border-radius: 3px;
+}
+.article-content pre {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  padding: 1.25rem;
+  border-radius: var(--radius);
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.article-content pre code { background: none; padding: 0; }
+.article-content hr {
+  border: none;
+  border-top: 1px solid var(--color-border);
+  margin: 2.5em 0;
+}
+.article-content table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  font-family: var(--font-sans);
+}
+.article-content th, .article-content td {
+  border: 1px solid var(--color-border);
+  padding: 8px 12px;
+  text-align: left;
+}
+.article-content th { background: var(--color-surface); font-weight: 600; }
+
+/* ── Index hero ── */
+.index-hero {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: 56px 24px 48px;
+  text-align: center;
+}
+.index-hero-name {
+  font-family: var(--font-sans);
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin-bottom: 10px;
+}
+.index-hero-sub {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  color: var(--color-secondary);
+  max-width: 560px;
+  margin: 0 auto 20px;
+  line-height: 1.5;
+}
+.index-hero-counts {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--color-secondary);
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+.index-hero-link {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--color-accent);
+  text-decoration: none;
+}
+.index-hero-link:hover { text-decoration: underline; }
+
+/* ── Filter bar ── */
+.filter-bar {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 20px 24px 0;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-family: var(--font-sans);
+  flex-wrap: wrap;
+}
+.filter-btn {
+  padding: 5px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  background: none;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-secondary);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.filter-btn:hover { border-color: var(--color-accent); color: var(--color-accent); }
+.filter-btn.active { background: var(--color-text); color: #fff; border-color: var(--color-text); }
+
+/* ── Index list ── */
+.index-main {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 40px 24px 96px;
+}
+.year-section { margin-bottom: 48px; }
+.year-section[hidden] { display: none; }
+.year-heading {
+  font-family: var(--font-sans);
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--color-text);
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.year-count {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--color-secondary);
+}
+.post-list { list-style: none; }
+.post-item {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: baseline;
+  gap: 12px 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.post-item:last-child { border-bottom: none; }
+.post-title {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  min-width: 0;
+}
+.post-title a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+.post-title a:hover {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.post-date {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  white-space: nowrap;
+}
+
+/* ── About page ── */
+.about-wrap {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 56px 24px 96px;
+}
+.about-wrap h1 {
+  font-family: var(--font-sans);
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin-bottom: 32px;
+  line-height: 1.2;
+}
+.about-content {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+.about-content > * + * { margin-top: 1.4em; }
+.about-content a { color: var(--color-accent); }
+.about-content a:hover { text-decoration: underline; }
+.about-content p:last-child { font-style: italic; color: var(--color-secondary); }
+
+/* ── Footer ── */
+.site-footer {
+  border-top: 1px solid var(--color-border);
+  padding: 28px 24px;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+}
+.site-footer a { color: var(--color-secondary); }
+.site-footer a:hover { color: var(--color-text); }
+
+/* ── Embedded content notice ── */
+.embed-notice {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  font-style: italic;
+  padding: 8px 12px;
+  border: 1px dashed var(--color-border);
+  border-radius: 4px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+  .site-nav { gap: 1rem; font-size: 0.8rem; }
+  .post-item {
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+  }
+  .post-date { grid-row: 2; grid-column: 1; }
+  .post-item .tag { grid-row: 1; grid-column: 2; }
+}
+
+/* ── Skip link (accessibility) ── */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.skip-link:focus {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  padding: 10px 18px;
+  background: var(--color-text);
+  color: #fff;
+  border-radius: var(--radius);
+  z-index: 9999;
+  text-decoration: none;
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-title" href="../index.html">Vicky Teinaki</a>
+    <nav class="site-nav" aria-label="Site navigation">
+      <a href="../index.html">All posts</a>
+      <a href="../about-vicky.html">About Vicky</a>
+      <a href="../about.html">About this archive</a>
+    </nav>
+  </div>
+</header>
+<div class="back-wrap">
+  <a class="back-link" href="../index.html">&#8592; All posts</a>
+</div>
+
+<div class="featured-image"><img src="../images/4dd50457282310.jpeg" alt="" loading="lazy"></div>
+<main id="main-content" class="article-wrap">
+  <header class="article-header">
+    <div class="article-tag-row"><span class="tag tag-blog">Blog</span></div>
+    <h1 class="article-title">Multilingual, Multidisciplinary: Drupal Northeast, GDS</h1>
+    <div class="article-meta">
+      <time>27 February 2014</time>
+      <span>&middot;</span>
+      <a href="https://www.vickyteinaki.com/blog/multilingual-multidisciplinary-drupal-northeast-gds/" target="_blank" rel="noopener">View original &#8599;</a>
+    </div>
+  </header>
+  <div class="article-content">
+<div class="single-content gh-content gh-canvas">
+<!--kg-card-begin: html--><p>You know it’s a good night for the tech industry when you have to skip out of one event right as it ends to go to another! Tonight was both the monthly <a href="http://drupalnortheast.org.uk/?ref=vickyteinaki.com">Drupal Northeast Meetup</a>, and a <a href="http://lanyrd.com/2014/meet-digital-government-folk/?ref=vickyteinaki.com">more informal meetup of the Google Digital Services folk</a> (who’ve been in town interviewing for the new Newcastle Digital Centre that’s going to be based out of Longbenton of all places).</p>
+<h2>Drupal North East: Multilingual Sites</h2>
+<p>This month, <a href="http://twitter.com/adshill?ref=vickyteinaki.com">Adam Hill</a> did a live demo of setting up a multilingual site.</p>
+<p>His overall comments on structuring a multilingual site would make a content strategist proud:</p>
+<blockquote><p>“Don’t build a multi-lingual site in English and add extra languages, start building the infrastructure for the two [or more] languages from the start”.</p></blockquote>
+<p>Part of the reason this is important is because of URL paths (if you set up the site well, they can exist clearly separate of each other) and partly because it means you can plan out how to input the translations without having to battle the admin in the different languages!</p>
+<p>Into the more nitty-gritty Drupal stuff.</p>
+<p>First of all: decide the source language for your site *at the start*. You can’t change it half-way through without causing a load of trouble (something which Hill’s team learnt the hard way when doing projects).</p>
+<p>According to Hill, there are two elements of Drupal translation:</p>
+<ol>
+<li>content translation</li>
+<li>string translation (backend, strings, also blocks etc)</li>
+</ol>
+<p>While the former is the crux of your important information, the latter is also key for making the experience of using a site truly multi-lingual. It’s also a bit trickier at times since it delves into Drupal core: if you’re lucky, your other languages will have language translations ready to  upload from drupal.org, if not … you’ll be working with someone who knows the language to figure out the appropriate translated UI words.</p>
+<p>Hill showed that you do need a number of modules to make internationalisation play nice:</p>
+<ul>
+<li>In core you want Content Translate and Localisation.</li>
+<li><a href="https://drupal.org/project/i18n?ref=vickyteinaki.com">Internationalization (i8n)</a> requires Variable to work, but as Hill showed, this is useful in its own right as it allows you to set up whether various elements such at the  language slogans and front pages have different language language options (e.g. /fr, /ar ) .Other useful ones include 404s.</li>
+<li><a href="https://drupal.org/project/i18nviews?ref=vickyteinaki.com">Internationalization Views</a> (only in dev, views generally got a lot better for v3 but this ties up loose ends) is necessary if you’re working with views, though Hill did warn that it doesn’t always quite do what you’d expect, so use with care.</li>
+<li>Beyond this, menu translation, field translation, translation redirect, path translation, translation redirect, translation sets, and taxonomy translation are all self-explanatory and useful. Block translate (and context module) is also particularly helpful for controlling blocks.</li>
+</ul>
+<p>In terms of setting up and implementing a multilingual site, Hill had the following tips:</p>
+<ul>
+<li>detect language by path and folders (subdomains can be quirky). Auto-sniffing by browser is to be avoided, and while there are add-ons like IP sniffing, they have high overhead.</li>
+<li>Good practices when theming and creating modules should set you up well for multi-lingual. There are some quirks to do with themes for rtl languages (namely that you’ll have to redo all your floats and padding) but since the text itself automatically switches, it’s not as big an issue as you’d think it would be.  Similarly,  anything in modules/system should be wrapped in a ‘t’ as it opens it up to be translated for translation if need be.</li>
+<li>Hill has found the best way to manage menus is to just create separate ones that show up per language. This also applies for blocks.</li>
+<li>If you’re dealing with a multi-author site or have images that share across languages (make sure these don’t have text embedded in them!) the synchronise translation feature can be helpful in mapping over content that should stay the same such as publish date, author name and images.</li>
+</ul>
+<p>Only at the very end did he sneakily point out the very nice trilingual (including Arabic!) site <a href="http://www.annalindhfoundation.org/?ref=vickyteinaki.com">annalindhfoundation.org</a> that his company recently released.</p>
+<!--kg-card-end: html--><img alt="" class="kg-image" height="538" loading="lazy" sizes="(min-width: 720px) 720px" src="../images/277547df8a6e02.png" width="1024"/><figcaption><em><em>Anna Linh: English site</em></em></figcaption><img alt="" class="kg-image" height="536" loading="lazy" sizes="(min-width: 720px) 720px" src="../images/09a22d2b3de57a.png" width="1024"/><figcaption><em><em>…and the French version (not the more verbose text)</em></em></figcaption><img alt="" class="kg-image" height="537" loading="lazy" sizes="(min-width: 720px) 720px" src="../images/b08c19918b877f.png" width="1024"/><figcaption><em><em>And the Arabic version as well as being rtl is visually sparse due to the compact language.</em></em></figcaption><!--kg-card-begin: markdown--><p>Some of the things his team learnt from the site was the issues of character density: as it turns out, French is more verbose than English (causing issues with labels), while Arabic as well as being right-to-left is also a far more compact language, thus making the designs look extremely sparse in comparison.</p>
+<p>Also, random fact of the day: Hill found out that if you want to use Arabic characters in Photoshop, you have to but the Middle Eastern edition!</p>
+<h2>GDS Meetup</h2>
+<p>After that it was straight over to Brewdog to see who of the digital set were mingling with digital government peeps. From the brief chat I got to have with some of the GDS team (who’d all bravely come up from London and had apparently been surveying the Toon from a nearby hotel when not conducting interviews for the new centre) it sounds as if there’s going to be some interesting things going on in terms of cross-disciplinary teams. In unrelated matters, I got my hands on a complimentary copy of Design Transitions thanks to Emma Jefferies, which also had a surreal moment when one of the GDS people realised they were in one of the photos in the book!</p><!--kg-card-end: markdown-->
+</div>
+  </div>
+</main>
+<footer class="site-footer">
+  <p>Archived from <a href="https://www.vickyteinaki.com" target="_blank" rel="noopener">vickyteinaki.com</a>
+  &mdash; all writing by Vicky Teinaki</p>
+</footer>
+<script async src="https://scripts.withcabin.com/hello.js"></script>
+</body>
+</html>

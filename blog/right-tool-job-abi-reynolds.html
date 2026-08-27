@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Right Tool for the Job, Abi Reynolds — Vicky Teinaki</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --color-bg: #ffffff;
+  --color-text: #1a1a1a;
+  --color-secondary: #6b7280;
+  --color-border: #e5e7eb;
+  --color-accent: #4b6285;
+  --color-surface: #f9fafb;
+  --color-tag-blog: #dbeafe;
+  --color-tag-blog-text: #1e40af;
+  --color-tag-news: #fce7f3;
+  --color-tag-news-text: #9d174d;
+  --font-sans: 'Mulish', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
+  --content-width: 720px;
+  --wide-width: 1040px;
+  --radius: 6px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  line-height: 1.75;
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Header ── */
+.site-header {
+  border-bottom: 1px solid var(--color-border);
+  padding: 0 24px;
+  position: sticky;
+  top: 0;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(8px);
+  z-index: 100;
+}
+.site-header-inner {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  gap: 24px;
+}
+.site-title {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-text);
+  text-decoration: none;
+  letter-spacing: -0.015em;
+  flex-shrink: 0;
+}
+.site-title:hover { color: var(--color-accent); }
+
+.site-nav {
+  display: flex;
+  gap: 1.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.site-nav a {
+  color: var(--color-secondary);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.site-nav a:hover, .site-nav a.active { color: var(--color-text); }
+
+/* ── Tag pills ── */
+.tag {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 3px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.tag-blog    { background: var(--color-tag-blog);  color: var(--color-tag-blog-text); }
+.tag-newsletter { background: var(--color-tag-news); color: var(--color-tag-news-text); }
+
+/* ── Back link ── */
+.back-wrap {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 20px 24px 0;
+}
+.back-link {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--color-secondary);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.back-link:hover { color: var(--color-text); }
+
+/* ── Featured image ── */
+.featured-image {
+  max-width: var(--wide-width);
+  margin: 32px auto 0;
+  padding: 0 24px;
+}
+.featured-image img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  display: block;
+}
+
+/* ── Article page ── */
+.article-wrap {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 48px 24px 96px;
+}
+.article-header { margin-bottom: 48px; }
+.article-tag-row { margin-bottom: 14px; }
+.article-title {
+  font-family: var(--font-sans);
+  font-size: clamp(1.9rem, 5vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  margin-bottom: 18px;
+  color: var(--color-text);
+}
+.article-meta {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--color-secondary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.article-meta a {
+  color: var(--color-accent);
+  text-decoration: none;
+  font-size: 0.8rem;
+}
+.article-meta a:hover { text-decoration: underline; }
+
+/* ── Content ── */
+.article-content {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+.article-content > * + * { margin-top: 1.4em; }
+
+.article-content h1,
+.article-content h2,
+.article-content h3,
+.article-content h4,
+.article-content h5,
+.article-content h6 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin-top: 2.2em;
+  margin-bottom: 0.4em;
+  color: var(--color-text);
+}
+.article-content h2 { font-size: 1.5rem; }
+.article-content h3 { font-size: 1.25rem; }
+.article-content h4 { font-size: 1.1rem; }
+
+.article-content a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+}
+.article-content a:hover { color: var(--color-text); }
+
+.article-content blockquote {
+  border-left: 3px solid var(--color-border);
+  padding: 0.25em 0 0.25em 1.25em;
+  color: var(--color-secondary);
+  font-style: italic;
+}
+.article-content blockquote p { margin-top: 0; }
+
+.article-content ul, .article-content ol { padding-left: 1.6em; }
+.article-content li + li { margin-top: 0.35em; }
+
+.article-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  display: block;
+  margin: 1.5em auto;
+}
+.article-content figure { margin: 2em 0; }
+.article-content figcaption {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  text-align: center;
+  margin-top: 0.5em;
+}
+.article-content code {
+  font-family: ui-monospace, 'Courier New', monospace;
+  font-size: 0.875em;
+  background: var(--color-surface);
+  padding: 0.15em 0.4em;
+  border-radius: 3px;
+}
+.article-content pre {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  padding: 1.25rem;
+  border-radius: var(--radius);
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.article-content pre code { background: none; padding: 0; }
+.article-content hr {
+  border: none;
+  border-top: 1px solid var(--color-border);
+  margin: 2.5em 0;
+}
+.article-content table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  font-family: var(--font-sans);
+}
+.article-content th, .article-content td {
+  border: 1px solid var(--color-border);
+  padding: 8px 12px;
+  text-align: left;
+}
+.article-content th { background: var(--color-surface); font-weight: 600; }
+
+/* ── Index hero ── */
+.index-hero {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: 56px 24px 48px;
+  text-align: center;
+}
+.index-hero-name {
+  font-family: var(--font-sans);
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin-bottom: 10px;
+}
+.index-hero-sub {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  color: var(--color-secondary);
+  max-width: 560px;
+  margin: 0 auto 20px;
+  line-height: 1.5;
+}
+.index-hero-counts {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--color-secondary);
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+.index-hero-link {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--color-accent);
+  text-decoration: none;
+}
+.index-hero-link:hover { text-decoration: underline; }
+
+/* ── Filter bar ── */
+.filter-bar {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 20px 24px 0;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-family: var(--font-sans);
+  flex-wrap: wrap;
+}
+.filter-btn {
+  padding: 5px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  background: none;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-secondary);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.filter-btn:hover { border-color: var(--color-accent); color: var(--color-accent); }
+.filter-btn.active { background: var(--color-text); color: #fff; border-color: var(--color-text); }
+
+/* ── Index list ── */
+.index-main {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 40px 24px 96px;
+}
+.year-section { margin-bottom: 48px; }
+.year-section[hidden] { display: none; }
+.year-heading {
+  font-family: var(--font-sans);
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--color-text);
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.year-count {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--color-secondary);
+}
+.post-list { list-style: none; }
+.post-item {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: baseline;
+  gap: 12px 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.post-item:last-child { border-bottom: none; }
+.post-title {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  min-width: 0;
+}
+.post-title a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+.post-title a:hover {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.post-date {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  white-space: nowrap;
+}
+
+/* ── About page ── */
+.about-wrap {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 56px 24px 96px;
+}
+.about-wrap h1 {
+  font-family: var(--font-sans);
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin-bottom: 32px;
+  line-height: 1.2;
+}
+.about-content {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+.about-content > * + * { margin-top: 1.4em; }
+.about-content a { color: var(--color-accent); }
+.about-content a:hover { text-decoration: underline; }
+.about-content p:last-child { font-style: italic; color: var(--color-secondary); }
+
+/* ── Footer ── */
+.site-footer {
+  border-top: 1px solid var(--color-border);
+  padding: 28px 24px;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+}
+.site-footer a { color: var(--color-secondary); }
+.site-footer a:hover { color: var(--color-text); }
+
+/* ── Embedded content notice ── */
+.embed-notice {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  font-style: italic;
+  padding: 8px 12px;
+  border: 1px dashed var(--color-border);
+  border-radius: 4px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+  .site-nav { gap: 1rem; font-size: 0.8rem; }
+  .post-item {
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+  }
+  .post-date { grid-row: 2; grid-column: 1; }
+  .post-item .tag { grid-row: 1; grid-column: 2; }
+}
+
+/* ── Skip link (accessibility) ── */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.skip-link:focus {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  padding: 10px 18px;
+  background: var(--color-text);
+  color: #fff;
+  border-radius: var(--radius);
+  z-index: 9999;
+  text-decoration: none;
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-title" href="../index.html">Vicky Teinaki</a>
+    <nav class="site-nav" aria-label="Site navigation">
+      <a href="../index.html">All posts</a>
+      <a href="../about-vicky.html">About Vicky</a>
+      <a href="../about.html">About this archive</a>
+    </nav>
+  </div>
+</header>
+<div class="back-wrap">
+  <a class="back-link" href="../index.html">&#8592; All posts</a>
+</div>
+
+<div class="featured-image"><img src="../images/4dd50457282310.jpeg" alt="" loading="lazy"></div>
+<main id="main-content" class="article-wrap">
+  <header class="article-header">
+    <div class="article-tag-row"><span class="tag tag-blog">Blog</span></div>
+    <h1 class="article-title">The Right Tool for the Job, Abi Reynolds</h1>
+    <div class="article-meta">
+      <time>21 June 2014</time>
+      <span>&middot;</span>
+      <a href="https://www.vickyteinaki.com/blog/right-tool-job-abi-reynolds/" target="_blank" rel="noopener">View original &#8599;</a>
+    </div>
+  </header>
+  <div class="article-content">
+<div class="single-content gh-content gh-canvas">
+<!--kg-card-begin: html--><p><em style="color: #666666;">I’m sharing notes from <a href="http://uxscotland.net/?ref=vickyteinaki.com">UX Scotland 2014</a>, which took place in Edinburgh Thursday and Friday this week.</em></p>
+<p><a href="http://twitter.com/abijreynolds?ref=vickyteinaki.com">Abi Reynolds</a> (Irish, but “go England as I got them in the workplace sweepstakes!”) presented to a packed room on design methodologies, methods, and case studies based on her experience at Irish/UK betting company <a href="http://paddypower.com/?ref=vickyteinaki.com">Paddy Power</a>.</p>
+<p>She explained that methodologies are the ‘why’ to the ‘what’ of methods. The <a href="https://developers.google.com/events/io/sessions/326483138?ref=vickyteinaki.com">Google Agile Research for Android</a> is a good reference for the angle of your research. Generally, use quantitative methods to test assumptions and qualitative methods to find out what you don’t know.</p>
+<!--kg-card-end: html--><img alt="Insides - qualitative (insights) vs quantitative (validation) and goals and attitudes (what people say) vs behaviour (what people do): in-depth interviews, focus groups, diary stuf, large n-quant study, cafe study, usability study, field visits, log analysis, eye-tracking, and a-b testing" class="kg-image" height="575" loading="lazy" sizes="(min-width: 720px) 720px" src="../images/5cef2459981668.png" width="1024"/><p>Based on examples in Paddy Power, she talked more in-depth about<strong> ethnographic research, internal UX</strong>, and<strong> research panels</strong>.</p><h2 id="ethnographic-research">Ethnographic Research</h2><p>The ethnographic research was similar to that of <a href="http://vickyteinaki.com/blog/shortening-goalposts-chris-clarke-guardian/?ref=vickyteinaki.com">Chris Clarke’s at Guardian Football</a> in that they tracking people across the course of their betting week. For Paddy Power, this was the small but significant segment that are regular betters (and are far more valuable in terms of revenue for the company) and how they relate to betting, the Paddy Power brand, and why they might switch or stay. “Getting 1% of people loyal to another brand to switch to Paddy Power is more important than at than catering to casual users”.</p><p>She used <a href="https://www.ethosapp.com/?ref=vickyteinaki.com">Ethos</a> to get t22 participants to uploads mobile stories over the course of a week.I was interested in the specifics of the recruiting and incentive process. In general she recommended outsourcing recruiting wherever possible (seconded). When it came to incentives, she staggered the rewards: £40 for showing up, £100 for doing the week long study, and a £50 extra for the best (“most meaningful, not most frequent”) entries: “they did the odds, 22 people £50 prize, and quickly realised there was a good chance they’d get it”. As it turned out, the feedback was so good—”I should have guessed that betters get really emotional about football”—that they gave several participants the bonus rather than just the one.<br/>She also pointed out that qualitative studies like these potentially general huge amounts of data, so it’s worth knowing upfront what you want to do with it: will you make a day in the life? Recommendations? Another option is to use the data to run a workshop with stakeholders.</p><h2 id="internal-ux">Internal UX</h2><p>Internal UX involved testing potential changes to the site. Their two offices had slightly different setups (video link vs good-old one-way mirror), but both allowed a third party of observers to watch testing in another room as it happened and even asked questions. Reynolds had actually found ” the important thing was designing what happens in the other room” such as other teams understanding the potential benefits of seeing user testing. Testing in the rather grand Paddy Power Buildings may have also slightly cowed some participants, but she felt that good screening from recruiters as well as lying and saying the testers weren’t involved in the design at also helped.</p><h2 id="research-panels">Research panels</h2><p>Finally, Reynolds had had a not-entirely-successful-but-still-interesting foray into research panels. Attempting to set up a study on a sub brand, they got some feedback but they didn’t have the numbers of members to enact much meaningful research.<br/>Her feedback on it was :</p><ul><li><strong>Allow enough time</strong>: they had only 3 months to collect feedback, which wasn’t enough. She’d recommend a minimum 6 month timeframe.</li><li><strong>Ensure you’ve got a large enough pool of customers.</strong> As this is passive it needs a large pool to make it work (akin to the 90/10/1 ratio, maybe?)</li><li><strong>…but make sure you can target loyal customers.</strong> Aside from the money incentive the people they got wanted to have a voice and give something back to the brand. Too high an incentive and you’ll get people just doing it for the money. (I’ve heard usability agency <a href="http://optimalusability.com/?ref=vickyteinaki.com">Optimal Usability</a> say similar thing about survey incentives).</li></ul><p>Finally, it was worth investing the tools that Reynolds uses. She uses <a href="https://www.ethosapp.com/?ref=vickyteinaki.com">Ethos</a> (as mentioned above), <a href="https://itunes.apple.com/gb/app/miituu-lite/id656628841?mt=8&amp;ref=vickyteinaki.com">miituu lite</a>,  <a href="http://whatusersdo.com/?ref=vickyteinaki.com">What Users Do</a> and <a href="http://fivesecondtest.com/?ref=vickyteinaki.com">Five Second Test</a> amongst others (as well as recommending Stephen Anderson’s ‘<a href="http://www.amazon.co.uk/Seductive-Interaction-Design-Effective-Experiences/dp/0321725522?ref=vickyteinaki.com">Designing Seductive Interactions</a>‘ as a good primer for changes). In response to an audience questions about collating qualitative and quantitative data, <a href="http://twitter.com/albertatrebla?ref=vickyteinaki.com">Alberta Soranzo</a> suggested <a href="http://dedoose.com/?ref=vickyteinaki.com">Dedoose</a> as a good option.</p><p><em>EDIT 22/6: turns out I took some numbers on better ratios Abi said literally when it was more a general statement. This has been amended to be more of an analogy than cold hard statistics. Fact-check fail.</em></p>
+</div>
+  </div>
+</main>
+<footer class="site-footer">
+  <p>Archived from <a href="https://www.vickyteinaki.com" target="_blank" rel="noopener">vickyteinaki.com</a>
+  &mdash; all writing by Vicky Teinaki</p>
+</footer>
+<script async src="https://scripts.withcabin.com/hello.js"></script>
+</body>
+</html>

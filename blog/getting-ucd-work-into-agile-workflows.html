@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Getting user-centred design work into agile planning increments — Vicky Teinaki</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --color-bg: #ffffff;
+  --color-text: #1a1a1a;
+  --color-secondary: #6b7280;
+  --color-border: #e5e7eb;
+  --color-accent: #4b6285;
+  --color-surface: #f9fafb;
+  --color-tag-blog: #dbeafe;
+  --color-tag-blog-text: #1e40af;
+  --color-tag-news: #fce7f3;
+  --color-tag-news-text: #9d174d;
+  --font-sans: 'Mulish', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
+  --content-width: 720px;
+  --wide-width: 1040px;
+  --radius: 6px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  line-height: 1.75;
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Header ── */
+.site-header {
+  border-bottom: 1px solid var(--color-border);
+  padding: 0 24px;
+  position: sticky;
+  top: 0;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(8px);
+  z-index: 100;
+}
+.site-header-inner {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  gap: 24px;
+}
+.site-title {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-text);
+  text-decoration: none;
+  letter-spacing: -0.015em;
+  flex-shrink: 0;
+}
+.site-title:hover { color: var(--color-accent); }
+
+.site-nav {
+  display: flex;
+  gap: 1.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.site-nav a {
+  color: var(--color-secondary);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.site-nav a:hover, .site-nav a.active { color: var(--color-text); }
+
+/* ── Tag pills ── */
+.tag {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 3px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.tag-blog    { background: var(--color-tag-blog);  color: var(--color-tag-blog-text); }
+.tag-newsletter { background: var(--color-tag-news); color: var(--color-tag-news-text); }
+
+/* ── Back link ── */
+.back-wrap {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 20px 24px 0;
+}
+.back-link {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--color-secondary);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.back-link:hover { color: var(--color-text); }
+
+/* ── Featured image ── */
+.featured-image {
+  max-width: var(--wide-width);
+  margin: 32px auto 0;
+  padding: 0 24px;
+}
+.featured-image img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  display: block;
+}
+
+/* ── Article page ── */
+.article-wrap {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 48px 24px 96px;
+}
+.article-header { margin-bottom: 48px; }
+.article-tag-row { margin-bottom: 14px; }
+.article-title {
+  font-family: var(--font-sans);
+  font-size: clamp(1.9rem, 5vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  margin-bottom: 18px;
+  color: var(--color-text);
+}
+.article-meta {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--color-secondary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.article-meta a {
+  color: var(--color-accent);
+  text-decoration: none;
+  font-size: 0.8rem;
+}
+.article-meta a:hover { text-decoration: underline; }
+
+/* ── Content ── */
+.article-content {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+.article-content > * + * { margin-top: 1.4em; }
+
+.article-content h1,
+.article-content h2,
+.article-content h3,
+.article-content h4,
+.article-content h5,
+.article-content h6 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin-top: 2.2em;
+  margin-bottom: 0.4em;
+  color: var(--color-text);
+}
+.article-content h2 { font-size: 1.5rem; }
+.article-content h3 { font-size: 1.25rem; }
+.article-content h4 { font-size: 1.1rem; }
+
+.article-content a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+}
+.article-content a:hover { color: var(--color-text); }
+
+.article-content blockquote {
+  border-left: 3px solid var(--color-border);
+  padding: 0.25em 0 0.25em 1.25em;
+  color: var(--color-secondary);
+  font-style: italic;
+}
+.article-content blockquote p { margin-top: 0; }
+
+.article-content ul, .article-content ol { padding-left: 1.6em; }
+.article-content li + li { margin-top: 0.35em; }
+
+.article-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  display: block;
+  margin: 1.5em auto;
+}
+.article-content figure { margin: 2em 0; }
+.article-content figcaption {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  text-align: center;
+  margin-top: 0.5em;
+}
+.article-content code {
+  font-family: ui-monospace, 'Courier New', monospace;
+  font-size: 0.875em;
+  background: var(--color-surface);
+  padding: 0.15em 0.4em;
+  border-radius: 3px;
+}
+.article-content pre {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  padding: 1.25rem;
+  border-radius: var(--radius);
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.article-content pre code { background: none; padding: 0; }
+.article-content hr {
+  border: none;
+  border-top: 1px solid var(--color-border);
+  margin: 2.5em 0;
+}
+.article-content table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  font-family: var(--font-sans);
+}
+.article-content th, .article-content td {
+  border: 1px solid var(--color-border);
+  padding: 8px 12px;
+  text-align: left;
+}
+.article-content th { background: var(--color-surface); font-weight: 600; }
+
+/* ── Index hero ── */
+.index-hero {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: 56px 24px 48px;
+  text-align: center;
+}
+.index-hero-name {
+  font-family: var(--font-sans);
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin-bottom: 10px;
+}
+.index-hero-sub {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  color: var(--color-secondary);
+  max-width: 560px;
+  margin: 0 auto 20px;
+  line-height: 1.5;
+}
+.index-hero-counts {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--color-secondary);
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+.index-hero-link {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--color-accent);
+  text-decoration: none;
+}
+.index-hero-link:hover { text-decoration: underline; }
+
+/* ── Filter bar ── */
+.filter-bar {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 20px 24px 0;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-family: var(--font-sans);
+  flex-wrap: wrap;
+}
+.filter-btn {
+  padding: 5px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  background: none;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-secondary);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.filter-btn:hover { border-color: var(--color-accent); color: var(--color-accent); }
+.filter-btn.active { background: var(--color-text); color: #fff; border-color: var(--color-text); }
+
+/* ── Index list ── */
+.index-main {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 40px 24px 96px;
+}
+.year-section { margin-bottom: 48px; }
+.year-section[hidden] { display: none; }
+.year-heading {
+  font-family: var(--font-sans);
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--color-text);
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.year-count {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--color-secondary);
+}
+.post-list { list-style: none; }
+.post-item {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: baseline;
+  gap: 12px 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.post-item:last-child { border-bottom: none; }
+.post-title {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  min-width: 0;
+}
+.post-title a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+.post-title a:hover {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.post-date {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  white-space: nowrap;
+}
+
+/* ── About page ── */
+.about-wrap {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 56px 24px 96px;
+}
+.about-wrap h1 {
+  font-family: var(--font-sans);
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin-bottom: 32px;
+  line-height: 1.2;
+}
+.about-content {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+.about-content > * + * { margin-top: 1.4em; }
+.about-content a { color: var(--color-accent); }
+.about-content a:hover { text-decoration: underline; }
+.about-content p:last-child { font-style: italic; color: var(--color-secondary); }
+
+/* ── Footer ── */
+.site-footer {
+  border-top: 1px solid var(--color-border);
+  padding: 28px 24px;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+}
+.site-footer a { color: var(--color-secondary); }
+.site-footer a:hover { color: var(--color-text); }
+
+/* ── Embedded content notice ── */
+.embed-notice {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  font-style: italic;
+  padding: 8px 12px;
+  border: 1px dashed var(--color-border);
+  border-radius: 4px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+  .site-nav { gap: 1rem; font-size: 0.8rem; }
+  .post-item {
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+  }
+  .post-date { grid-row: 2; grid-column: 1; }
+  .post-item .tag { grid-row: 1; grid-column: 2; }
+}
+
+/* ── Skip link (accessibility) ── */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.skip-link:focus {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  padding: 10px 18px;
+  background: var(--color-text);
+  color: #fff;
+  border-radius: var(--radius);
+  z-index: 9999;
+  text-decoration: none;
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-title" href="../index.html">Vicky Teinaki</a>
+    <nav class="site-nav" aria-label="Site navigation">
+      <a href="../index.html">All posts</a>
+      <a href="../about-vicky.html">About Vicky</a>
+      <a href="../about.html">About this archive</a>
+    </nav>
+  </div>
+</header>
+<div class="back-wrap">
+  <a class="back-link" href="../index.html">&#8592; All posts</a>
+</div>
+
+<div class="featured-image"><img src="../images/967bcca84b7030.jpg" alt="" loading="lazy"></div>
+<main id="main-content" class="article-wrap">
+  <header class="article-header">
+    <div class="article-tag-row"><span class="tag tag-blog">Blog</span></div>
+    <h1 class="article-title">Getting user-centred design work into agile planning increments</h1>
+    <div class="article-meta">
+      <time>21 November 2023</time>
+      <span>&middot;</span>
+      <a href="https://www.vickyteinaki.com/blog/getting-ucd-work-into-agile-workflows/" target="_blank" rel="noopener">View original &#8599;</a>
+    </div>
+  </header>
+  <div class="article-content">
+<div class="single-content gh-content gh-canvas">
+<blockquote>At the start of 2023 I wrote an article about various resources for understanding <a href="https://www.vickyteinaki.com/blog/user-centred-design-the-gov-uk-service-standard-and-agile/" rel="noreferrer">agile, user-centred design and government</a>. This follow-up is more practical.</blockquote><p>Something that I've helped many designers and researchers over the years figure out is how to get user-centred design work into JIRA, Trello, or whatever agile planning tool their delivery team use. I was lucky to get some good opportunities to figure out how to do this back when I worked at HM Revenue and Customs (HMRC)—thanks particularly to Steve Langstaff, then-consultant delivery manager and now doing great things at the Department for Work and Pensions (DWP)—and then able to consolidate some of this thinking through both Scrum Master and <a href="https://www.scrum.org/assessments/professional-scrum-user-experience-certification?ref=vickyteinaki.com" rel="noreferrer">Scrum UX</a> training at BPDTS (now part of DWP Digital). And of course, I reviewed the work of Jeff Gothelf—which not only included the Scrum UX course but also the book <a href="https://leanuxbook.com/?ref=vickyteinaki.com" rel="noreferrer">Lean UX</a> and the related <a href="https://jeffgothelf.com/blog/leanuxcanvas-v2/?ref=vickyteinaki.com" rel="noreferrer">Lean UX canvas</a>.</p><h2 id="most-kanban-boards-can-accommodate-user-centred-design-work-and-development-work">Most kanban boards can accommodate user-centred design work and development work</h2><p>I've seen some teams try and have separate UCD and delivery kanban (work in progress) boards. Scrum UX advises against it for good reason. When this happens—and I've seen this—it ends up being two mini teams that don't collaborate. Better is to have one team with <a href="https://jpattonassociates.com/dual-track-development/?ref=vickyteinaki.com" rel="noreferrer">dual tracks</a> of delivery and discovery (which means more emergent design and research) work. It then helps to have a means to differentiate and filter said types of work (we often had 'UCD' or similar as a label that could then be used to filter tickets on the board). This is no different from acknowledging that some work is for quality assurance testers or similar!</p><p>From what I've seen, the common Kanban flow of to-do, doing, review, and done is completely relatable to user-centred design work. While a team may have some slightly different language it makes sense to let key members (a product manager or similar) check off what's been worked on and either decide that it needs more work or let it be moved to done. </p><p>If your team has extra stages like to-do, doing, review, merge, done - just agree that some tickets may skip steps. Again, this isn't breaking agile.</p><h2 id="while-agile-is-about-outcomes-its-also-about-managing-workflow">While agile is about outcomes, it's also about managing workflow</h2><p>Something that I see designers and researchers get caught up on is trying to force their hypotheses into statements. </p><p>While there are some methods like design sprints that double down on testing thing, in reality this can live somewhere else. A hypothesis could take a while or even a few sprints to be proven or disproven, let that live somewhere else. </p><p>What a board is helpful for is giving an entire team visibility on what work is being done, and for a product manager to be able to make decisions on the right work being done at the right time.</p><h2 id="not-all-user-centred-design-work-is-the-same">Not all user-centred design work is the same</h2><p>One of the biggest things I remind people about is that not all user-centred design work is the same. </p><p>There are a couple of create prioritisation matrices as 2x2s:</p><ul><li>a <a href="https://jeffgothelf.com/blog/the-hypothesis-prioritization-canvas/?ref=vickyteinaki.com" rel="noreferrer">hypothesis prioritisation matrix by Jeff Gothelf</a> </li><li>and a <a href="https://www.pendo.io/pendo-blog/a-tried-and-true-framework-for-prioritizing-user-research/?ref=vickyteinaki.com" rel="noreferrer">research prioristation framework by Jennaette Fuccella</a></li></ul><p>There are 3 quadrants that I'd like to mention</p><ol><li>ship and measure (in both versions)</li><li>design (light and heavy - Fucella) or test (Gothelf)</li><li>research heavy (Fucella)</li></ol><h3 id="ship-and-measure">Ship and measure</h3><p>'Ship and measure' work is the type of work that is deemed low enough risk to users to just be put live. This could be content changes, or amending a flow that is based on a lot of existing patterns. </p><p>A rule that I'd have with a ticket like this is that the title should be clear about what it is (for example "change content on privacy page") and with clear explanations of the tasks to complete. </p><h3 id="design-light-and-heavy-or-test">Design (light and heavy) or test</h3><p>However, if something needs testing, there are a lot of discrete tasks - often with time lags that could cross sprints - that mean that it's worth splitting up the work. A process I've often followed is to split up tickets as:</p><ul><li>Plan research (led by user researcher but <a href="https://userresearch.blog.gov.uk/2014/11/26/how-hmrc-got-a-whole-team-involved-in-planning-user-research/?ref=vickyteinaki.com" rel="noreferrer">possibly done as a team</a> - sprint 1)</li><li>Recruit users (led by user researcher - sprint 1)</li><li>Do test script (led by user researcher - sprint 2)</li><li>Do prototype (led by designers - sprint 2)</li><li>Do user research (led by user researcher but with <a href="https://userresearch.blog.gov.uk/2016/09/29/dont-forget-2-hours-every-6-weeks/?ref=vickyteinaki.com" rel="noreferrer">others possibly observing</a>- sprint 2)</li><li>Analyse user research (led by user researcher, possibly even as a team activity - sprint 3)</li></ul><p>Within these tickets there will be definitions of done that include that various outputs (research plan, research script, prototype and so on).l</p><p>Splitting these up and even having a go at pointing them give the team a chance to understand if there's enough time for the UCD team to work sustainably. It also gives the rest of the team a chance to input as required, be it supporting on design work to meet technical constraints or even attend user research or watch the videos before an analysis session.</p><p>As I find these the 'bread and butter' work of UCD teams, I often create template examples of the tickets to copy and then just link them all up (connecting them via dependencies slightly breaks the 'independent' part of the <a href="https://en.wikipedia.org/wiki/INVEST_(mnemonic)?ref=vickyteinaki.com" rel="noreferrer">INVEST</a> acronym but does make it easy to track them all).</p><h3 id="research-heavy">Research heavy</h3><p>Some work is just pure user research or exploratory work. That's also fine—teams should be doing a mix of discovery and delivery work. Again, showing this as work in a team makes sure that others are aware of it and contribute. For example, it could be that so-called discovery research could actually benefit from either visual or technical concepts.</p><p>One rule of thumb I had for research or workshops: if it's more than half a day of 1 person's time, it should be a ticket. For example, a stakeholder workshop could definitely be one ticket, and depending on the complexity or importance of getting things right, maybe a few (prepare, do, analyse).</p><h2 id="your-tickets-are-your-design-briefs">Your tickets are your design briefs</h2><p>I like to imagine a lot of the tickets as design briefs, particularly the design ones. By writing what the work is supposed to be about, it not only makes sure that the designers have enough information to start, but could even help the designers get a head start on said information as part of story refinement.</p><p>A tip on an important distinction for teams: definition of done and acceptance criteria are different.</p><ul><li>Definition of done is what it means for a ticket to be done in general (this may have to vary a bit for design and research work but should generally be the same)</li><li>Acceptance criteria is what needs to have been done for this particular ticket to be done. I sometimes use these as a way to track key tasks (e.g. workshop done, journeys created in prototype, journey reviewed) </li></ul><h2 id="not-everything-has-to-go-into-the-backlog-straight-away">Not everything has to go into the backlog straight away</h2><p>Most delivery teams I worked on tried to have a 3 sprint horizon which made sense. However often more distant work was just put in the backlog. Personally, I never found this particularly helpful for UCD work. Often our work is emergent and could get broken down in different ways depending on earlier work. </p><p>To this end, I found it easier to have a more general ideas document (usually some form of document with table of contents, though other methods might work) and for the user researcher to have their own more high level and easy to change user research plan. Exactly how you do this with your team might vary, but just as a product manager will usually have different documents for feature roadmaps and so on, it's completely fine to use different things to make sense of 'far away' work.</p><h2 id="working-within-the-team-tooling-means-being-able-to-act-as-one-team">Working within the team tooling means being able to act as one team</h2><p>It can feel stifling to have to do all the story refinement, splitting tasks up and so on. I know that I definitely inwardly groaned when a business analyst insistently made sure future UCD work was captured in JIRA. However, aside from being far better than the terror of planning out months of work in a Gannt chart (I did those days and they were terrifying), it also allows for acting like a team. By having work visible, it makes it easy to ask for help on tech information during a standup, and to show in backlog refinement that there's an unrealistic amount of work. Even better, once the UCD team get into trying to point and refine tickets, the team can even start to notice when they should be more involved or insist on less work. </p><p></p>
+</div>
+  </div>
+</main>
+<footer class="site-footer">
+  <p>Archived from <a href="https://www.vickyteinaki.com" target="_blank" rel="noopener">vickyteinaki.com</a>
+  &mdash; all writing by Vicky Teinaki</p>
+</footer>
+<script async src="https://scripts.withcabin.com/hello.js"></script>
+</body>
+</html>

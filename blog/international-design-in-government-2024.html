@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>International Design in Government 2024 — Vicky Teinaki</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --color-bg: #ffffff;
+  --color-text: #1a1a1a;
+  --color-secondary: #6b7280;
+  --color-border: #e5e7eb;
+  --color-accent: #4b6285;
+  --color-surface: #f9fafb;
+  --color-tag-blog: #dbeafe;
+  --color-tag-blog-text: #1e40af;
+  --color-tag-news: #fce7f3;
+  --color-tag-news-text: #9d174d;
+  --font-sans: 'Mulish', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
+  --content-width: 720px;
+  --wide-width: 1040px;
+  --radius: 6px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  line-height: 1.75;
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Header ── */
+.site-header {
+  border-bottom: 1px solid var(--color-border);
+  padding: 0 24px;
+  position: sticky;
+  top: 0;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(8px);
+  z-index: 100;
+}
+.site-header-inner {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  gap: 24px;
+}
+.site-title {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-text);
+  text-decoration: none;
+  letter-spacing: -0.015em;
+  flex-shrink: 0;
+}
+.site-title:hover { color: var(--color-accent); }
+
+.site-nav {
+  display: flex;
+  gap: 1.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.site-nav a {
+  color: var(--color-secondary);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.site-nav a:hover, .site-nav a.active { color: var(--color-text); }
+
+/* ── Tag pills ── */
+.tag {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 3px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.tag-blog    { background: var(--color-tag-blog);  color: var(--color-tag-blog-text); }
+.tag-newsletter { background: var(--color-tag-news); color: var(--color-tag-news-text); }
+
+/* ── Back link ── */
+.back-wrap {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 20px 24px 0;
+}
+.back-link {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--color-secondary);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.back-link:hover { color: var(--color-text); }
+
+/* ── Featured image ── */
+.featured-image {
+  max-width: var(--wide-width);
+  margin: 32px auto 0;
+  padding: 0 24px;
+}
+.featured-image img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  display: block;
+}
+
+/* ── Article page ── */
+.article-wrap {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 48px 24px 96px;
+}
+.article-header { margin-bottom: 48px; }
+.article-tag-row { margin-bottom: 14px; }
+.article-title {
+  font-family: var(--font-sans);
+  font-size: clamp(1.9rem, 5vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  margin-bottom: 18px;
+  color: var(--color-text);
+}
+.article-meta {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--color-secondary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.article-meta a {
+  color: var(--color-accent);
+  text-decoration: none;
+  font-size: 0.8rem;
+}
+.article-meta a:hover { text-decoration: underline; }
+
+/* ── Content ── */
+.article-content {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+.article-content > * + * { margin-top: 1.4em; }
+
+.article-content h1,
+.article-content h2,
+.article-content h3,
+.article-content h4,
+.article-content h5,
+.article-content h6 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin-top: 2.2em;
+  margin-bottom: 0.4em;
+  color: var(--color-text);
+}
+.article-content h2 { font-size: 1.5rem; }
+.article-content h3 { font-size: 1.25rem; }
+.article-content h4 { font-size: 1.1rem; }
+
+.article-content a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+}
+.article-content a:hover { color: var(--color-text); }
+
+.article-content blockquote {
+  border-left: 3px solid var(--color-border);
+  padding: 0.25em 0 0.25em 1.25em;
+  color: var(--color-secondary);
+  font-style: italic;
+}
+.article-content blockquote p { margin-top: 0; }
+
+.article-content ul, .article-content ol { padding-left: 1.6em; }
+.article-content li + li { margin-top: 0.35em; }
+
+.article-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  display: block;
+  margin: 1.5em auto;
+}
+.article-content figure { margin: 2em 0; }
+.article-content figcaption {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  text-align: center;
+  margin-top: 0.5em;
+}
+.article-content code {
+  font-family: ui-monospace, 'Courier New', monospace;
+  font-size: 0.875em;
+  background: var(--color-surface);
+  padding: 0.15em 0.4em;
+  border-radius: 3px;
+}
+.article-content pre {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  padding: 1.25rem;
+  border-radius: var(--radius);
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.article-content pre code { background: none; padding: 0; }
+.article-content hr {
+  border: none;
+  border-top: 1px solid var(--color-border);
+  margin: 2.5em 0;
+}
+.article-content table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  font-family: var(--font-sans);
+}
+.article-content th, .article-content td {
+  border: 1px solid var(--color-border);
+  padding: 8px 12px;
+  text-align: left;
+}
+.article-content th { background: var(--color-surface); font-weight: 600; }
+
+/* ── Index hero ── */
+.index-hero {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: 56px 24px 48px;
+  text-align: center;
+}
+.index-hero-name {
+  font-family: var(--font-sans);
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin-bottom: 10px;
+}
+.index-hero-sub {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  color: var(--color-secondary);
+  max-width: 560px;
+  margin: 0 auto 20px;
+  line-height: 1.5;
+}
+.index-hero-counts {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--color-secondary);
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+.index-hero-link {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--color-accent);
+  text-decoration: none;
+}
+.index-hero-link:hover { text-decoration: underline; }
+
+/* ── Filter bar ── */
+.filter-bar {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 20px 24px 0;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-family: var(--font-sans);
+  flex-wrap: wrap;
+}
+.filter-btn {
+  padding: 5px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  background: none;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-secondary);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.filter-btn:hover { border-color: var(--color-accent); color: var(--color-accent); }
+.filter-btn.active { background: var(--color-text); color: #fff; border-color: var(--color-text); }
+
+/* ── Index list ── */
+.index-main {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 40px 24px 96px;
+}
+.year-section { margin-bottom: 48px; }
+.year-section[hidden] { display: none; }
+.year-heading {
+  font-family: var(--font-sans);
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--color-text);
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.year-count {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--color-secondary);
+}
+.post-list { list-style: none; }
+.post-item {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: baseline;
+  gap: 12px 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.post-item:last-child { border-bottom: none; }
+.post-title {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  min-width: 0;
+}
+.post-title a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+.post-title a:hover {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.post-date {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  white-space: nowrap;
+}
+
+/* ── About page ── */
+.about-wrap {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 56px 24px 96px;
+}
+.about-wrap h1 {
+  font-family: var(--font-sans);
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin-bottom: 32px;
+  line-height: 1.2;
+}
+.about-content {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+.about-content > * + * { margin-top: 1.4em; }
+.about-content a { color: var(--color-accent); }
+.about-content a:hover { text-decoration: underline; }
+.about-content p:last-child { font-style: italic; color: var(--color-secondary); }
+
+/* ── Footer ── */
+.site-footer {
+  border-top: 1px solid var(--color-border);
+  padding: 28px 24px;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+}
+.site-footer a { color: var(--color-secondary); }
+.site-footer a:hover { color: var(--color-text); }
+
+/* ── Embedded content notice ── */
+.embed-notice {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  font-style: italic;
+  padding: 8px 12px;
+  border: 1px dashed var(--color-border);
+  border-radius: 4px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+  .site-nav { gap: 1rem; font-size: 0.8rem; }
+  .post-item {
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+  }
+  .post-date { grid-row: 2; grid-column: 1; }
+  .post-item .tag { grid-row: 1; grid-column: 2; }
+}
+
+/* ── Skip link (accessibility) ── */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.skip-link:focus {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  padding: 10px 18px;
+  background: var(--color-text);
+  color: #fff;
+  border-radius: var(--radius);
+  z-index: 9999;
+  text-decoration: none;
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-title" href="../index.html">Vicky Teinaki</a>
+    <nav class="site-nav" aria-label="Site navigation">
+      <a href="../index.html">All posts</a>
+      <a href="../about-vicky.html">About Vicky</a>
+      <a href="../about.html">About this archive</a>
+    </nav>
+  </div>
+</header>
+<div class="back-wrap">
+  <a class="back-link" href="../index.html">&#8592; All posts</a>
+</div>
+
+<div class="featured-image"><img src="../images/2a97afbcd96e66.jpeg" alt="" loading="lazy"></div>
+<main id="main-content" class="article-wrap">
+  <header class="article-header">
+    <div class="article-tag-row"><span class="tag tag-blog">Blog</span></div>
+    <h1 class="article-title">International Design in Government 2024</h1>
+    <div class="article-meta">
+      <time>6 October 2024</time>
+      <span>&middot;</span>
+      <a href="https://www.vickyteinaki.com/blog/international-design-in-government-2024/" target="_blank" rel="noopener">View original &#8599;</a>
+    </div>
+  </header>
+  <div class="article-content">
+<div class="single-content gh-content gh-canvas">
+<p>This month I packed my bags and headed to Helsinki for the 5th edition of the International Design in Government conference. It had been added on to the Service Design Network (SDN) conference, much like the Edinburgh Fringe was tacked onto the Edinburgh festival, but I was only attending the government edition, as were many others. </p><p>Much like the spirit of the early Edinburgh Fringe it was also very much a 'no budget' DIY affair, with sessions happening over 2 days at a number of public venues. </p><p>The event was carefully curated not only with various tracks (case studies of change making, systems - the one I focused on the most, futures, ethics and behaviour, sustainability, design for government, and dialogues) but also to represent a variety of countries. With often 4 tracks happening at the same time, for each session I attended there were others that I wanted to clone myself to see, such was the quality of the agenda. </p><h2 id="day-1">Day 1</h2><h3 id="pushing-the-boundaries-of-design-in-government-systems-change-and-futures">Pushing the boundaries of design in government: systems change and futures</h3><p><em>Ani Leppanen and Ezi Montenegro </em></p><p>In a lovely reminder of the diversity of experiences in getting to international design community (or even the Finnish government design community <a href="https://www.linkedin.com/company/julkis-muotoilijat/?ref=vickyteinaki.com" rel="noreferrer">julkis-muotoilijat</a>) the two main organisers shared their journey to being where they are today. Ani's journey had been via policy, whereas Eze's was UX and then the hard personal experience of navigating the Swedish immigration system!</p><h3 id="the-power-of-communitycollectively-dealing-with-the-long-slog-of-government-transformation">The power of community - collectively dealing with the long slog of government transformation </h3><p><em>Kara Kane, Government Digital Service, UK, Martin Jordan, Digital Service, Germany, Viktoria Westphalen, Ministry of Justice, UK</em></p><p>I've seen Kara and Martin do <a href="https://vimeo.com/886475620?ref=vickyteinaki.com" rel="noreferrer">a version of this talk before including the elements like pace layers and tools</a>, so it was interesting to see how it develops with each iteration. </p><p>The international design in government community beginning started in 2017 with a <a href="https://designnotes.blog.gov.uk/2017/02/02/building-an-international-group-of-government-designers/?ref=vickyteinaki.com">call to action from Lou Downe</a>, and has had conferences in London, Edinburgh, Rotterdam, an online event, and 2 tied events in the Creative Bureaucracy festival. (I did a count and I attended 2 previous events and several hours of the 24-hour remote event). </p><p>A lot of designers are starting to burn out, and the talk reminded people that government is a long slog - US civic technologist <a href="https://cydharrell.wpcomstaging.com/book/?ref=vickyteinaki.com" rel="noreferrer">Cyd Harrell talks about a 50 year  baton-relay</a> and the Kara and Martin riffed on this as an ultramarathon. In this context, the idea of 'keep going' (which in fact I've seen during the half-marathon The Great North Run) isn't the right analogy as in fact it's about doing the work and being able to pass it on. </p><p>They suggest that there are four forces for making change - politics that sets the context and boundaries, the organisation that you belong to, the service that you’re working on and in, and, finally, community. Hopefully luck can help you make changes in your organisation, but otherwise the community may be able to help.</p><p>Community work is often underestimated but is:</p><ul><li>knowledge management - they are mechanisms to help with organisational memory and learning from mistakes. Examples include design histories and blogging (kudos to the Italian government for doing multi-lingual blogs)</li><li>capability building - even if things shut down, having materials mean people can keep running it internally for free</li><li>Documenting practice - create repositories for talks </li><li>Service communities - understanding an end-to-end journey</li><li>Peer reviews and service assessments - but done in a community driven way </li><li>Design system components</li><li>Culture - the things that represent a community. This can be posters (the UK Home Office’s accessibility posters have been translated into 20 languages), stickers (bringing colour, fun and joy, and helping as a conversation starter), and events like services week </li></ul><h3 id="design-for-policy-experiments-between-futures-systems-and-behaviour">Design for policy: experiments between futures, systems and behaviour</h3><p><em>David Martens, EU policy lab</em></p><p>David's talk considered the tension between design and public sector work. A former Alto University student, he joked that his personal project <a href="https://www.davidmartens.com/opensauna?ref=vickyteinaki.com" rel="noreferrer">Opensauna</a> was his "most impactful project, making people sweat". He also created a project called <a href="https://www.openexpression.support/?ref=vickyteinaki.com#/" rel="noreferrer">Open Expression Support</a> about balancing creativity and expression in public service, quoting Hungarian director Ildiko Enyedi: "doing a plan successfully is a failure for an artist, we learn from the mistakes".</p><p>He described 3 types of work he has done:</p><ul><li>design for policy. David defined design for policy as 'hands, eyes, brain' (which for me wasn't far away from the <a href="https://medium.com/design-council/design-differently-insight-from-design-at-the-heart-of-communities-c1c726ac221f?ref=vickyteinaki.com" rel="noreferrer">Design Council's 'head, heart, hand' model for design</a>). Some of his design for policy work included the usual design processes of framing ambition and priorities as well as tensions. However he then created tension cards (short term vs long term, internal vs external, resource vs demand, value-based vs transactions, ambition vs reality) to allow for more playful collaboration.</li><li>design for imagination - the <a href="https://www.futuresgarden.eu/?ref=vickyteinaki.com" rel="noreferrer">Futures Garden project</a> pioneered policy innovation through speculative design, namely through ideas being workshopped and then turned into videos (made by design agencies) to be shared both with policymakers and with the public. Meanwhile, David also created a river bot in spare time to listen and 'spend time with the river’ - doing 'serious policy making and also making songs about the river'. He felt all of these different techniques were important to engage the senses in a way that was fun and felt good ‘being exposed to weird experimental stuff always bodes them well’ </li><li>design for serious play - <a href="https://watereurope.eu/our-programmes/?ref=vickyteinaki.com" rel="noreferrer">the Water EU project</a> used a range of techniques to get different narratives about water, from personal stories about realising the importance of water, to local participatory research, national media discourse analysis, and finally a water reflections game to encourage collaboration while learning about initiatives. David created a game using <a href="https://donellameadows.org/archives/leverage-points-places-to-intervene-in-a-system/?ref=vickyteinaki.com" rel="noreferrer">Donella Meadows' leverage points</a> (originally 12 but reduced to 7 for ease of playing) to show how a small shift can produce big changes. The game was shared on the organisation intranet and played monthly to ‘keep on gaming’ - bringing in different types of data and processes, and bring what is happening on the ground closer to policymaking. </li></ul><img alt="person talking with picture of game and water reflections" class="kg-image" height="1500" loading="lazy" sizes="(min-width: 720px) 720px" src="../images/03fda6f97230bf.jpeg" width="2000"/><img alt="person presenting with examples of leverage point cards" class="kg-image" height="1500" loading="lazy" sizes="(min-width: 720px) 720px" src="../images/84a75293b55d6a.jpeg" width="2000"/><figcaption><span style="white-space: pre-wrap;">Examples of the leverage points</span></figcaption><p>He suggested that design for policy can be:</p><ul><li>the pathway between what is already known and what is not known yet </li><li>investing in things along the way (but not too much) - avoiding the risk of wanting to make a new thing rather than build on an existing one</li><li>bringing intimacy into work (but not too much) - be it organising events and workshops rather than creating a distance ‘I get lost on the internet’, but also still doing the usual work when needed</li><li>bringing beauty into work (but not too much) - it’s ok that designers make things pretty, but it’s an improvisational ‘yes, and’ rather than ‘no’</li></ul><h3 id="lord-of-the-maps-one-system-map-to-bring-them-all-for-openness-in-innovation">Lord of the Maps: one system map to bring them all for openness in innovation</h3><p><em>Judith Mühlenhoff, Collaborative Governance Lab, Germany</em></p><img alt="people in a room with 'a to b' with a person looking out saying 'um' to a world of complexity" class="kg-image" height="422" loading="lazy" sizes="(min-width: 720px) 720px" src="../images/c3f364d35c5d5b.png" width="750"/><p>This talk was a great introduction to systems mapping and a thoughtful start to the systems track of the conference. Judith started with an example of unexpected consequences where the <a href="https://kumu.io/gianwieck/kiribati-fishermen?ref=vickyteinaki.com" rel="noreferrer">Kiribati government tried to stop overfishing and it not working</a> (something not dissimilar from the famous example of the Indian government incentivising the killing of cobras).</p><p>She introduced a few different types of systems maps: </p><ul><li><a href="https://www.vickyteinaki.com/newsletter/45-sisu/" rel="noreferrer">rich picture maps</a></li><li><a href="https://www.weforum.org/publications/global-risks-report-2023/digest/?ref=vickyteinaki.com" rel="noreferrer">interconnections map </a>- start with a circle and connect the variables; or arrange around topics </li><li><a href="https://kumu.io/gianwieck/kiribati-fishermen ?ref=vickyteinaki.com" rel="noreferrer">casual loop maps</a> </li><li>gigamapping and synthesis maps - zoom in and out and can include casual maps, but with with a focus on storytelling</li><li>system dynamics map - showing all the things</li></ul><p>Judith shared examples of her work with it relating to governance in Germany using the steps frame, explore, map, select, and leverage:</p><ul><li>Frame - important to set boundaries and constraints to avoid overwhelm</li><li>Explore - desk research and interviews, compressed into personas (though didn’t really work in workshops as people wanted to use their own perspectives), identified 4 themes</li><li>Map - as a group there were challenges in workshops as different disciplines had different languages. It also can be demotivating to have to map the status quo with all of its problems. Judith started analogue processes (on a whiteboard, in books and put on screen) and then crafted the map and interviewed people to make sure that it was correct</li><li>Leverage - she looked for where positive change was already happening as ‘topics of the future' and from this created a portfolio of ideas across 5 opportunity areas and published with recommendations </li></ul><p>Quoting Donella Meadows' "The map is not the territory", she did note both that the map is a working document and difficult for people not in the process to understand, and that also sometimes people want to learn about the method of mapping as much as the outcomes .</p><p>Some references included the <a href="https://miro.com/miroverse/system-mapping-toolkit/?ref=vickyteinaki.com" rel="noreferrer">System Mapping Academy mapping toolkit in Miro</a>, <a href="https://systemic-design.org/practice/?ref=vickyteinaki.com" rel="noreferrer">Systemic Design Association resources</a>, <a href="https://acumenacademy.org/course/systems-practice/?ref=vickyteinaki.com" rel="noreferrer">Acument Academy free Systems practice course</a>,  <a href="https://www.systemsinnovation.network/spaces/13504261/page?ref=vickyteinaki.com" rel="noreferrer">Systems Innovation (SI) network</a>. </p><p>There was an interesting aside that the iceberg model can be a 'bit blamey' though in the later workshop about this topic there wasn't any followup to this provocation.</p><h3 id="what-design-maturity-looks-like-and-how-you-can-get-it">What design maturity looks like and how you can get it </h3><p><em>Susan Allen, Australian Taxation Office, Australia</em></p><p>Susan has been at the Australian Taxation Office for nearly 20 years. Over that time, where designers have been organised has changed many times (more recently service design and UX have been split into corporate and IT respectively) and also their operating mode and focus. </p><p>Design may still be in the ATO because of being able to be flexible over time and adapt to change.</p><p>Susan suggested that design maturity is about design going from a tool to being used strategically and gave these tips on gaining design maturity:</p><ol><li>Think about continuity and change in service design - they now have two levels of design, an enterprise-high level design (plain English, enterprise wide co-design of current high level current and future states and impact of moving between them - with what detailed design needs to come after); and detailed systems of things like IT where UX comes in. Benchmarking is about avoiding unintended consequences, avoiding going straight to a solution (as not all problems are technology problems!) </li><li>Don’t obsess over a design model - organisations seem to obsess over their own toolkit and designers get obsessed by it</li><li>People over process - a process can help junior designers and help explain the process to outsiders, however no one process will work, the expertise and the value of the designer is being able to devise their own approach so have developed a model instead. The community of practice enabled mastery through formal training to understand concepts and principles, then embodied understanding of practice and experience to becoming a professional. Using people's skills also meant being creative for example allowing both high level and detailed design to happen at the same time with some designers being in both teams.</li><li>Be a good partner - respect others’ expertise, meet partners where they are (empathy mapping their needs). One useful example for buy-in was changing a design workshop outline into corporate language that stakeholders valued and understood</li><li>Watch your language - jargon are useful shortcuts for language with peers, but not helpful when working across multiple teams. Meet people where they are and explain what when needed.</li><li>Governance is a design tool, get included in the organisational governance - service design is now in the ATO project management methodology ‘ what is the problem or opportunity that started you thinking about this? What would you like to be different after the project is implemented? What behaviour do you want to change? Who will be affected?’. They may not be given to people in actual checklists but can be used as meeting prompts. Design agreements are signed off by senior people, not as a defensive tool but a tool for shared understanding to make changes in a way that is not surprising and even identify gaps for future design work. ATO has help for designers to tracking work and manage it. </li><li>Infuse design thinking in the organisation -  after talking about tools like Cynefin, all ATO leadership courses now include design thinking, which was a pleasant surprise when Susan stumbled upon it!</li></ol><h3 id="wading-in-understanding-experimenting-and-leading-ecosystem-work-in-practice">Wading in: understanding, experimenting and leading ecosystem work in practice</h3><p><em>Eevi Saarikoski, Finnish Tax Administration</em></p><p>I really enjoyed Eevi's review of a 4 year tax project on real-time information, not only for the lived experience of doing it and the mistakes, but also for her generous crediting throughout of other collaborators who had helped along the way in the project. More of these please!</p><p>The work had included mapping the systems for companies. This proved complex, not only because experts weren't always aligned and there were knowledge gaps, but sometimes even what seemed like solid numbers didn't always hold up to scrutiny! The team made systems maps, interviewed experts and iterated on the maps, then created a ‘minimal viable ecosystem’  and curated 7 useful segments plotted on a 2x2 (even then still having remove some data) that was then used for later governance work.</p><p>The things they learned from doing the ecosystem mapping were:</p><ol><li>Do first, framework later - start experimenting and prove value through the work. Show what you want by doing it, lead by example and do it long enough to see if it works or not. </li><li>Facilitate, facilitate, facilitate - seems obvious but putting the extra effort in to facilitate the sessions and through this instilled the process into people that were not service designers. Eevi reiterated that "ecosystem work is a team sport" - the team had a group of different skills.</li><li>Understand just enough of the material- don’t need to be an expert with ecosystem projects (and in fact it can take 6 months even to just understand the area), but it is important to know enough to be be able to have conversations about it. If doing again would have shared vague and half baked things earlier to collaborate on.</li><li>When investing in tools, define how you’ll use them - did this the wrong way at first, didn’t specify the use of tools. Would do differently now.</li><li>One tool won’t cut it for ecosystem work and especially governance - one system map won’t change everything. The framework helps with later points of view to create ecosystem lead governance, also was a way to try and bring in qualitative data to head of ‘nicest data’ and numbers can vary so much, offers a set of lenses and isn’t perfect, also doesn’t include things that were tried that didn’t work</li><li>Learn to tolerate uncertainty - it’s a lot of messy circular discussions, and a small model is better than no model. </li></ol><h3 id="evening-dinner">Evening dinner</h3><p>With Kara Kane and Sabine Junginger</p><p>I wouldn't normally mentioning evening events but this has talks and even activities with prompts (including switching tables!). </p><img alt="" class="kg-image" height="1500" loading="lazy" sizes="(min-width: 720px) 720px" src="../images/e5cd1a9a0871d6.jpeg" width="2000"/><p>There is a good <a href="https://medium.com/julkis-muotoilijat/design-narratives-for-dinner-b94b4a49838c?ref=vickyteinaki.com" rel="noreferrer">writeup of the dinner from the organisers on Medium.</a></p><h2 id="day-2">Day 2</h2><h3 id="design-for-government-looking-back-and-forward">Design for Government: looking back and forward</h3><p><em>Nura Salsona, Marco Steinberg and Seungho Park-Lee, with Alto University</em></p><p>This session reflected on the 10 year anniversary of the Alto University Design for Government course and some of its related projects such as julkis-muotoilijat. </p><p>The group suggested that the course even happening was partly due to good timing  ‘we worked hard but the doors were open’. While <a href="https://openpolicy.blog.gov.uk/2017/09/22/designing-policy/?ref=vickyteinaki.com" rel="noreferrer">UK policy lab's canvas</a> was an important reference - architecture has been doing this for a long time, as well as other interventions such as nudges which have both their own history in behavioural science and even in government. </p><p>There are two courses in Alto doing different kinds of government work, one about policy and one about government. The <a href="https://dfg-course.aalto.fi/?ref=vickyteinaki.com">Design for Government course</a> had foundations in work in the early 2000s and 2008 Stira and Helsinki Design Lab (-2013) initiatives such as <a href="https://www.helsinkidesignlab.org/dossiers/open-kitchen?ref=vickyteinaki.com" rel="noreferrer">Open Kitchen</a>. The question of building connections between government and designers is still a work in progress. Early work was short lived, based on stakeholders and government and ‘enough oxygen to do the work’ and ‘maybe we haven’t been as upstream as we need to be'. Now, the university is looking for options to teach in real time, both in training ‘where is the school of government meeting the school of design’ and career paths. They are also thinking about what it means to be ‘passing the baton’ and longer term relationships.</p><p>Seungho initially did work in Finland before taking the models to South Korea only to find a very different environment, as South Korea civil servants are 90% generalist with regular 6 month rotations, even if not desired.  </p><h3 id="the-chaos-whisperers-reimagining-the-iceberg-model-to-map-systems-and-address-complex-challenges">The Chaos Whisperers: Reimagining the Iceberg Model to map systems and address complex challenges </h3><p><em>Diana Hidalgo, Andreea Ardelean and Jeffrey Allen, Ministry of Justice, UK</em></p><p>As someone who has had to create workshops, I can spot when people have spent a lot of time preparing a workshop. This was one of them. When I spoke to the The Ministry of Justice team after the session they said that they had done 2 pilots of this iceberg model workshop before doing it at International Design in Government, and it showed. </p><p>The workshop went through how to use <a href="https://mapthesystem.web.ox.ac.uk/article/the-university-of-cape-town?ref=vickyteinaki.com" rel="noreferrer">the iceberg model</a> to unpick complex situations and the underlying causes, in their case, <a href="https://moj.kumu.io/civil-family-and-tribunal-ecosystem?ref=vickyteinaki.com" rel="noreferrer">the civil family and tribunal system</a>. The team went through an example based on research—someone being bullied at work, losing their job and then losing their home—and showed how starting with the examples and then going subsequently deeper and finally to the impacts creates a means of making different elements visible. </p><img alt="paper documents of the iceberg systems thinking model with impact, events, patterns, structure, mental models" class="kg-image" height="1500" loading="lazy" sizes="(min-width: 720px) 720px" src="../images/40af7823514b10.jpeg" width="2000"/><p>I particularly liked the notes on how to use the iceberg: </p><ul><li>Impact: what (done last - about 'a person' ) -  f0r example a person has poor mental health</li><li>Event: what (done first - usually ‘a person’) -  for example, Jo is being bullied at work </li><li>Patterns:  what (done second - what ‘people’ experience) - for example,  people can’t make bullying stop on their own, people’s mental health affects ability to work</li><li>Structures: why (done third - also the world of ‘people’) -  for example, there is a rigid top-down management style that creates authoritarian work environments, mental health is not covered by the NHS</li><li>Mental models: why (done third - 'society') - for example, people believe that if they report bullying they will be fired</li></ul><p>The team also noted that it's hard to decide what is a structure and what is a pattern and that it's important to stay focused, for example by capturing any causal loops as scenarios to consider later.</p><p>Excitingly, the team also showed how this can be <a href="https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/933328/UFG_National_Guide_v04.00__1___1_.pdf?ref=vickyteinaki.com" rel="noreferrer">mapped with COM-B and the '5 whys' models to suggest interventions</a> (though the team were careful to note that 'coercion' as an intervention in fact meant law)</p><img alt="document of the chaos whisperers with different examples" class="kg-image" height="2667" loading="lazy" sizes="(min-width: 720px) 720px" src="../images/129d76724b4cba.jpeg" width="2000"/><figcaption><span style="white-space: pre-wrap;">A 'here's one we prepared earlier' version to show the complexities of mapping</span></figcaption><img alt="Capability - can be used for education, training, enablement; opportunity for training, restriction, environmental restructuring, modelling and enablement; and motivation for education, persuation, incentives, coercion, training, environmental restructuring, modelling or enablement " class="kg-image" height="662" loading="lazy" sizes="(min-width: 720px) 720px" src="../images/f6f1e7eb311a9d.png" width="1150"/><figcaption><span style="white-space: pre-wrap;">An example of interventions mapped to COM-B (from 'Achieving behaviour change: a guide for local authorities')</span></figcaption><p></p><p><strong>Avoid the drawer: How to make project outcomes stick through stakeholder engagement</strong></p><p><em>Jelske van de Ven, Muzus, Netherlands</em></p><p>Jekske's session was a lovely mix of case studies, group sharing and worked activity. All of the attendees initially shared an example of a project that was put in the drawer and what they learned from it, before Jelske shared some of her recent work in the Dutch government.</p><p>She had worked on a Dutch government income support programme. The question was ‘how could policymakers not only just theoretically understand the challenges but also feel the urgency, frustration, and hopes of people’</p><p>The digital agency challenged the ministry to not just commission pop up research and get a report but also: </p><ul><li>get involved by doing pop-up user research. They did this getting interview training for the team then giving them peer-practice before going to the pop-up work. The ministry found that while the stories weren’t new having a face helped them take action or see the human rather than technical systems perspective.</li><li>take part in insights synthesis sessions  - interestingly people picked out insights (quotes on stickies) they recognised, causing the bias. When people hadn’t been in sessions quotes were sometimes misinterpreted (but this can also happen with quotes in reports), however the the people who had been there corrected misinterpretation and created a larger story (a true partner creating more resilient stories fro the future). </li></ul><p>While the work was useful and has created momentum for more people to get involved, it also did initially run out of money as the project didn't budget for training people to do user research! </p><p>From this, we worked through examples of challenges that put projects in a drawer (be it resources, vulnerability, ownership, or other factors).</p><img alt="How will this project stick? use your tools!" class="kg-image" height="1500" loading="lazy" sizes="(min-width: 720px) 720px" src="../images/1216d11994ddc5.jpeg" width="2000"/>
+</div>
+  </div>
+</main>
+<footer class="site-footer">
+  <p>Archived from <a href="https://www.vickyteinaki.com" target="_blank" rel="noopener">vickyteinaki.com</a>
+  &mdash; all writing by Vicky Teinaki</p>
+</footer>
+<script async src="https://scripts.withcabin.com/hello.js"></script>
+</body>
+</html>

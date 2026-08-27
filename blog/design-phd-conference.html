@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design PhD Conference — Vicky Teinaki</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --color-bg: #ffffff;
+  --color-text: #1a1a1a;
+  --color-secondary: #6b7280;
+  --color-border: #e5e7eb;
+  --color-accent: #4b6285;
+  --color-surface: #f9fafb;
+  --color-tag-blog: #dbeafe;
+  --color-tag-blog-text: #1e40af;
+  --color-tag-news: #fce7f3;
+  --color-tag-news-text: #9d174d;
+  --font-sans: 'Mulish', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
+  --content-width: 720px;
+  --wide-width: 1040px;
+  --radius: 6px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  line-height: 1.75;
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Header ── */
+.site-header {
+  border-bottom: 1px solid var(--color-border);
+  padding: 0 24px;
+  position: sticky;
+  top: 0;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(8px);
+  z-index: 100;
+}
+.site-header-inner {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  gap: 24px;
+}
+.site-title {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-text);
+  text-decoration: none;
+  letter-spacing: -0.015em;
+  flex-shrink: 0;
+}
+.site-title:hover { color: var(--color-accent); }
+
+.site-nav {
+  display: flex;
+  gap: 1.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.site-nav a {
+  color: var(--color-secondary);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.site-nav a:hover, .site-nav a.active { color: var(--color-text); }
+
+/* ── Tag pills ── */
+.tag {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 3px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.tag-blog    { background: var(--color-tag-blog);  color: var(--color-tag-blog-text); }
+.tag-newsletter { background: var(--color-tag-news); color: var(--color-tag-news-text); }
+
+/* ── Back link ── */
+.back-wrap {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 20px 24px 0;
+}
+.back-link {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--color-secondary);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.back-link:hover { color: var(--color-text); }
+
+/* ── Featured image ── */
+.featured-image {
+  max-width: var(--wide-width);
+  margin: 32px auto 0;
+  padding: 0 24px;
+}
+.featured-image img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  display: block;
+}
+
+/* ── Article page ── */
+.article-wrap {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 48px 24px 96px;
+}
+.article-header { margin-bottom: 48px; }
+.article-tag-row { margin-bottom: 14px; }
+.article-title {
+  font-family: var(--font-sans);
+  font-size: clamp(1.9rem, 5vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  margin-bottom: 18px;
+  color: var(--color-text);
+}
+.article-meta {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--color-secondary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.article-meta a {
+  color: var(--color-accent);
+  text-decoration: none;
+  font-size: 0.8rem;
+}
+.article-meta a:hover { text-decoration: underline; }
+
+/* ── Content ── */
+.article-content {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+.article-content > * + * { margin-top: 1.4em; }
+
+.article-content h1,
+.article-content h2,
+.article-content h3,
+.article-content h4,
+.article-content h5,
+.article-content h6 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin-top: 2.2em;
+  margin-bottom: 0.4em;
+  color: var(--color-text);
+}
+.article-content h2 { font-size: 1.5rem; }
+.article-content h3 { font-size: 1.25rem; }
+.article-content h4 { font-size: 1.1rem; }
+
+.article-content a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+}
+.article-content a:hover { color: var(--color-text); }
+
+.article-content blockquote {
+  border-left: 3px solid var(--color-border);
+  padding: 0.25em 0 0.25em 1.25em;
+  color: var(--color-secondary);
+  font-style: italic;
+}
+.article-content blockquote p { margin-top: 0; }
+
+.article-content ul, .article-content ol { padding-left: 1.6em; }
+.article-content li + li { margin-top: 0.35em; }
+
+.article-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  display: block;
+  margin: 1.5em auto;
+}
+.article-content figure { margin: 2em 0; }
+.article-content figcaption {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  text-align: center;
+  margin-top: 0.5em;
+}
+.article-content code {
+  font-family: ui-monospace, 'Courier New', monospace;
+  font-size: 0.875em;
+  background: var(--color-surface);
+  padding: 0.15em 0.4em;
+  border-radius: 3px;
+}
+.article-content pre {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  padding: 1.25rem;
+  border-radius: var(--radius);
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.article-content pre code { background: none; padding: 0; }
+.article-content hr {
+  border: none;
+  border-top: 1px solid var(--color-border);
+  margin: 2.5em 0;
+}
+.article-content table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  font-family: var(--font-sans);
+}
+.article-content th, .article-content td {
+  border: 1px solid var(--color-border);
+  padding: 8px 12px;
+  text-align: left;
+}
+.article-content th { background: var(--color-surface); font-weight: 600; }
+
+/* ── Index hero ── */
+.index-hero {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: 56px 24px 48px;
+  text-align: center;
+}
+.index-hero-name {
+  font-family: var(--font-sans);
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin-bottom: 10px;
+}
+.index-hero-sub {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  color: var(--color-secondary);
+  max-width: 560px;
+  margin: 0 auto 20px;
+  line-height: 1.5;
+}
+.index-hero-counts {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--color-secondary);
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+.index-hero-link {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--color-accent);
+  text-decoration: none;
+}
+.index-hero-link:hover { text-decoration: underline; }
+
+/* ── Filter bar ── */
+.filter-bar {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 20px 24px 0;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-family: var(--font-sans);
+  flex-wrap: wrap;
+}
+.filter-btn {
+  padding: 5px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  background: none;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-secondary);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.filter-btn:hover { border-color: var(--color-accent); color: var(--color-accent); }
+.filter-btn.active { background: var(--color-text); color: #fff; border-color: var(--color-text); }
+
+/* ── Index list ── */
+.index-main {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 40px 24px 96px;
+}
+.year-section { margin-bottom: 48px; }
+.year-section[hidden] { display: none; }
+.year-heading {
+  font-family: var(--font-sans);
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--color-text);
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.year-count {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--color-secondary);
+}
+.post-list { list-style: none; }
+.post-item {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: baseline;
+  gap: 12px 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.post-item:last-child { border-bottom: none; }
+.post-title {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  min-width: 0;
+}
+.post-title a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+.post-title a:hover {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.post-date {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  white-space: nowrap;
+}
+
+/* ── About page ── */
+.about-wrap {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 56px 24px 96px;
+}
+.about-wrap h1 {
+  font-family: var(--font-sans);
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin-bottom: 32px;
+  line-height: 1.2;
+}
+.about-content {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+.about-content > * + * { margin-top: 1.4em; }
+.about-content a { color: var(--color-accent); }
+.about-content a:hover { text-decoration: underline; }
+.about-content p:last-child { font-style: italic; color: var(--color-secondary); }
+
+/* ── Footer ── */
+.site-footer {
+  border-top: 1px solid var(--color-border);
+  padding: 28px 24px;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+}
+.site-footer a { color: var(--color-secondary); }
+.site-footer a:hover { color: var(--color-text); }
+
+/* ── Embedded content notice ── */
+.embed-notice {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  font-style: italic;
+  padding: 8px 12px;
+  border: 1px dashed var(--color-border);
+  border-radius: 4px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+  .site-nav { gap: 1rem; font-size: 0.8rem; }
+  .post-item {
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+  }
+  .post-date { grid-row: 2; grid-column: 1; }
+  .post-item .tag { grid-row: 1; grid-column: 2; }
+}
+
+/* ── Skip link (accessibility) ── */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.skip-link:focus {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  padding: 10px 18px;
+  background: var(--color-text);
+  color: #fff;
+  border-radius: var(--radius);
+  z-index: 9999;
+  text-decoration: none;
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-title" href="../index.html">Vicky Teinaki</a>
+    <nav class="site-nav" aria-label="Site navigation">
+      <a href="../index.html">All posts</a>
+      <a href="../about-vicky.html">About Vicky</a>
+      <a href="../about.html">About this archive</a>
+    </nav>
+  </div>
+</header>
+<div class="back-wrap">
+  <a class="back-link" href="../index.html">&#8592; All posts</a>
+</div>
+
+<div class="featured-image"><img src="../images/4dd50457282310.jpeg" alt="" loading="lazy"></div>
+<main id="main-content" class="article-wrap">
+  <header class="article-header">
+    <div class="article-tag-row"><span class="tag tag-blog">Blog</span></div>
+    <h1 class="article-title">Design PhD Conference</h1>
+    <div class="article-meta">
+      <time>8 July 2011</time>
+      <span>&middot;</span>
+      <a href="https://www.vickyteinaki.com/blog/design-phd-conference/" target="_blank" rel="noopener">View original &#8599;</a>
+    </div>
+  </header>
+  <div class="article-content">
+<div class="single-content gh-content gh-canvas">
+<!--kg-card-begin: html--><p>
+	On the 1st of July I attended the PhD Design conference at Lancaster University. While it's a conference jointly held by Lancaster and Northumbria University, paper contributions came from England to Australia, and generally all of a very high quality.</p>
+<h2>
+	The Speakers</h2>
+<p>
+	The presentations were bookended with talks from people that had already finished their PhDs, which was supremely useful, with other talks ranging from first year to nearing writeup.</p>
+<p>
+<strong>Martyn Evans </strong>kicked off the day with talk of his journey through his PhD <a href="http://www.ub.edu/5ead/PDF/8/Evans.pdf?ref=vickyteinaki.com">on design futuring</a> and amongst other things, enlightened us about:</p>
+<ul>
+<li>
+<a href="http://en.m.wikipedia.org/wiki/Herman_Kahn?ref=vickyteinaki.com">Herman Kahn</a> (reputed inspiration for Dr Strangelove)</li>
+<li>
+		Ivan Illich's <a href="http://clevercycles.com/tools_for_conviviality/?ref=vickyteinaki.com">'Tools for Conviviality'</a>  — apparently inspiration for the PC,</li>
+<li>
+		Eric von Hippel's <a href="http://architectures.danlockton.co.uk/the-democracy-of-innovation/?ref=vickyteinaki.com">Design and Democracy</a></li>
+</ul>
+<p>
+	but above all, I loved his finishing statement:</p>
+<blockquote>
+	you start off a PhD wanting to change the world, and end just wanting it to be over.
+</blockquote>
+<!--kg-card-end: html--><img alt="" class="kg-image" height="446" loading="lazy" src="../images/de71dfa47f41a5.png" width="620"/><figcaption><em><em>Martyn Evans on his reflections</em></em></figcaption><!--kg-card-begin: markdown--><p><strong>Jennifer Ballie</strong> of Chelsea College of Art and Design, University of the Arts London had some beautiful slides as she talked about <a href="http://thetextilesampler.blogspot.com/?ref=vickyteinaki.com">her work into eco-textile design</a>.</p>
+<p>She's looked into a number of ways to encourages this, from workshops to online platforms such as <a href="http://dressupdownload.com/?ref=vickyteinaki.com">Dress Up Download</a></p>
+<p>My favourite comment on her work was:</p>
+<blockquote>
+<p>I thought that I'd be making a digital platform, but realized the materials &amp; scarves were the platform</p>
+</blockquote>
+<!--kg-card-end: markdown--><img alt="" class="kg-image" height="419" loading="lazy" src="../images/6fdf7828d6886d.png" width="620"/><figcaption>Jennifer Bailie</figcaption><!--kg-card-begin: markdown--><p>Her slides:</p>
+<!--kg-card-end: markdown--><p class="embed-notice">[Embedded content — view original on vickyteinaki.com]</p> <div style="margin-bottom:5px"> <strong> <a href="https://www.slideshare.net/jenballie/ecotextile-design?ref=vickyteinaki.com" target="_blank" title="e-Co-Textile Design: a story of using social media and design">e-Co-Textile Design: a story of using social media and design</a> </strong> from <strong><a href="https://www.slideshare.net/jenballie?ref=vickyteinaki.com" target="_blank">Jen Ballie</a></strong> </div>
+<!--kg-card-begin: markdown--><p>Fellow Northumbria student <strong>Mersha Aftab</strong> talked about her research at Philips, which unusually started with research (rather than a literature study) due to industry involvement. She's actually found the process useful as it has honed the literature she's looking into, rather than just reading everything.</p>
+<p>While she has found that getting time with industry is hard, she has a solution:</p>
+<blockquote>
+<p>corner them at conferences and squeeze the informantion you need out of them!</p>
+</blockquote>
+<p><strong>Luke Feast</strong> of Swinburne University is an ethnographer looking into design methods. This meant he gave us a number of useful knowledge frameworks (objectivism, constructivism, subjectivism) as well pointing to researchers such as Rittel &amp; Schon.</p>
+<!--kg-card-end: markdown--><img alt="" class="kg-image" height="473" loading="lazy" src="../images/cbd31d5149ce7a.png" width="620"/><figcaption><em><em>Luke Feast's Knowledge Framework Matrix</em></em></figcaption><!--kg-card-begin: markdown--><p>
+	What was interesting about his background is how he emphasised the rigour in hard ethnography — his research into studying when and where insights happen in design studios mean that he isn't just sitting in meetings, but also going to the lunches, getting into the cabs, and generally following them around and watching for informal insights.</p>
+<p>
+	The other Northumbria presenter was <strong>Alana James</strong> (part of my first year cohort!) about ethical fashion. She's looking at the intention-behaviour or (30:3) gap, which is how 30% of consumers say they'd like to support ethical fashion, but only 3% actually do it.<br/>
+	Her most stirring quote was a reputed saying amongst Nepalese women:</p>
+<blockquote>
+<p>if you’re lucky you’re a prostitute. If you’re unlucky you’re a garment worker</p>
+</blockquote>
+<p>
+	Her tips:</p>
+<ul>
+<li>
+<em>Talk </em>— use the people around you/like-minded researchers, have a community</li>
+<li>
+<em>Contacts </em>— get emails from people, keep in touch etc</li>
+<li>
+		… and <em>twee</em>t! Use it as a news feed, find people doing similar work to you. [Of course as a tweeter I liked this one]</li>
+</ul>
+<!--kg-card-end: markdown--><img alt="" class="kg-image" height="450" loading="lazy" src="../images/e59619ca24d1e8.png" width="620"/><figcaption><em><em>Alana James — talk, contacts, tweet</em></em></figcaption><!--kg-card-begin: markdown--><p><strong>Marzia Mortati</strong> finished off the day with her PhD <a href="http://www.designhub.it/designingconnectivity?ref=vickyteinaki.com">Designing Connectivity</a>. Her suggestions from her process were to consider the environment you're doing your PhD in and be prepared to go somewhere else for a while if need be (she was studying in Italy, but found that relocating to England for a while and collaborating with Lancaster Uni was key into getting the PhD done).</p>
+<h2 id="summingup">Summing up</h2>
+<p>One of the strengths of this conference was its focus — all speakers appear to have been briefed on giving tips for the research process, and they delivered.</p>
+<p>The plenary at the end suggested the following themes, which I agreed with:</p>
+<ul>
+<li>
+		visualization (there was a lot of mapping shown, and making visual sense of information)</li>
+<li>
+		social networking (be it twitter, skype, or general online communities)</li>
+<li>
+		sharing battle tips (as above)</li>
+<li>
+		the breadth/depth of design and methodology (design is a broad church).</li>
+</ul>
+<p>Perhaps the best summing up of the conference was from the panel as well:</p>
+<blockquote>
+<p>Design is about the question “why not?” and a PhD “so what?</p>
+</blockquote>
+<!--kg-card-end: markdown-->
+</div>
+  </div>
+</main>
+<footer class="site-footer">
+  <p>Archived from <a href="https://www.vickyteinaki.com" target="_blank" rel="noopener">vickyteinaki.com</a>
+  &mdash; all writing by Vicky Teinaki</p>
+</footer>
+<script async src="https://scripts.withcabin.com/hello.js"></script>
+</body>
+</html>

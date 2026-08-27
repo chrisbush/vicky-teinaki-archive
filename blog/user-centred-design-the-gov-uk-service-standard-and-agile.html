@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>User-centred design, Agile, and government — Vicky Teinaki</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --color-bg: #ffffff;
+  --color-text: #1a1a1a;
+  --color-secondary: #6b7280;
+  --color-border: #e5e7eb;
+  --color-accent: #4b6285;
+  --color-surface: #f9fafb;
+  --color-tag-blog: #dbeafe;
+  --color-tag-blog-text: #1e40af;
+  --color-tag-news: #fce7f3;
+  --color-tag-news-text: #9d174d;
+  --font-sans: 'Mulish', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
+  --content-width: 720px;
+  --wide-width: 1040px;
+  --radius: 6px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  line-height: 1.75;
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Header ── */
+.site-header {
+  border-bottom: 1px solid var(--color-border);
+  padding: 0 24px;
+  position: sticky;
+  top: 0;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(8px);
+  z-index: 100;
+}
+.site-header-inner {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  gap: 24px;
+}
+.site-title {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-text);
+  text-decoration: none;
+  letter-spacing: -0.015em;
+  flex-shrink: 0;
+}
+.site-title:hover { color: var(--color-accent); }
+
+.site-nav {
+  display: flex;
+  gap: 1.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.site-nav a {
+  color: var(--color-secondary);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.site-nav a:hover, .site-nav a.active { color: var(--color-text); }
+
+/* ── Tag pills ── */
+.tag {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 3px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.tag-blog    { background: var(--color-tag-blog);  color: var(--color-tag-blog-text); }
+.tag-newsletter { background: var(--color-tag-news); color: var(--color-tag-news-text); }
+
+/* ── Back link ── */
+.back-wrap {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 20px 24px 0;
+}
+.back-link {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--color-secondary);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.back-link:hover { color: var(--color-text); }
+
+/* ── Featured image ── */
+.featured-image {
+  max-width: var(--wide-width);
+  margin: 32px auto 0;
+  padding: 0 24px;
+}
+.featured-image img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  display: block;
+}
+
+/* ── Article page ── */
+.article-wrap {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 48px 24px 96px;
+}
+.article-header { margin-bottom: 48px; }
+.article-tag-row { margin-bottom: 14px; }
+.article-title {
+  font-family: var(--font-sans);
+  font-size: clamp(1.9rem, 5vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  margin-bottom: 18px;
+  color: var(--color-text);
+}
+.article-meta {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--color-secondary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.article-meta a {
+  color: var(--color-accent);
+  text-decoration: none;
+  font-size: 0.8rem;
+}
+.article-meta a:hover { text-decoration: underline; }
+
+/* ── Content ── */
+.article-content {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+.article-content > * + * { margin-top: 1.4em; }
+
+.article-content h1,
+.article-content h2,
+.article-content h3,
+.article-content h4,
+.article-content h5,
+.article-content h6 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin-top: 2.2em;
+  margin-bottom: 0.4em;
+  color: var(--color-text);
+}
+.article-content h2 { font-size: 1.5rem; }
+.article-content h3 { font-size: 1.25rem; }
+.article-content h4 { font-size: 1.1rem; }
+
+.article-content a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+}
+.article-content a:hover { color: var(--color-text); }
+
+.article-content blockquote {
+  border-left: 3px solid var(--color-border);
+  padding: 0.25em 0 0.25em 1.25em;
+  color: var(--color-secondary);
+  font-style: italic;
+}
+.article-content blockquote p { margin-top: 0; }
+
+.article-content ul, .article-content ol { padding-left: 1.6em; }
+.article-content li + li { margin-top: 0.35em; }
+
+.article-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  display: block;
+  margin: 1.5em auto;
+}
+.article-content figure { margin: 2em 0; }
+.article-content figcaption {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  text-align: center;
+  margin-top: 0.5em;
+}
+.article-content code {
+  font-family: ui-monospace, 'Courier New', monospace;
+  font-size: 0.875em;
+  background: var(--color-surface);
+  padding: 0.15em 0.4em;
+  border-radius: 3px;
+}
+.article-content pre {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  padding: 1.25rem;
+  border-radius: var(--radius);
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.article-content pre code { background: none; padding: 0; }
+.article-content hr {
+  border: none;
+  border-top: 1px solid var(--color-border);
+  margin: 2.5em 0;
+}
+.article-content table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  font-family: var(--font-sans);
+}
+.article-content th, .article-content td {
+  border: 1px solid var(--color-border);
+  padding: 8px 12px;
+  text-align: left;
+}
+.article-content th { background: var(--color-surface); font-weight: 600; }
+
+/* ── Index hero ── */
+.index-hero {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: 56px 24px 48px;
+  text-align: center;
+}
+.index-hero-name {
+  font-family: var(--font-sans);
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin-bottom: 10px;
+}
+.index-hero-sub {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  color: var(--color-secondary);
+  max-width: 560px;
+  margin: 0 auto 20px;
+  line-height: 1.5;
+}
+.index-hero-counts {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--color-secondary);
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+.index-hero-link {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--color-accent);
+  text-decoration: none;
+}
+.index-hero-link:hover { text-decoration: underline; }
+
+/* ── Filter bar ── */
+.filter-bar {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 20px 24px 0;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-family: var(--font-sans);
+  flex-wrap: wrap;
+}
+.filter-btn {
+  padding: 5px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  background: none;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-secondary);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.filter-btn:hover { border-color: var(--color-accent); color: var(--color-accent); }
+.filter-btn.active { background: var(--color-text); color: #fff; border-color: var(--color-text); }
+
+/* ── Index list ── */
+.index-main {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 40px 24px 96px;
+}
+.year-section { margin-bottom: 48px; }
+.year-section[hidden] { display: none; }
+.year-heading {
+  font-family: var(--font-sans);
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--color-text);
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.year-count {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--color-secondary);
+}
+.post-list { list-style: none; }
+.post-item {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: baseline;
+  gap: 12px 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.post-item:last-child { border-bottom: none; }
+.post-title {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  min-width: 0;
+}
+.post-title a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+.post-title a:hover {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.post-date {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  white-space: nowrap;
+}
+
+/* ── About page ── */
+.about-wrap {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 56px 24px 96px;
+}
+.about-wrap h1 {
+  font-family: var(--font-sans);
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin-bottom: 32px;
+  line-height: 1.2;
+}
+.about-content {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+.about-content > * + * { margin-top: 1.4em; }
+.about-content a { color: var(--color-accent); }
+.about-content a:hover { text-decoration: underline; }
+.about-content p:last-child { font-style: italic; color: var(--color-secondary); }
+
+/* ── Footer ── */
+.site-footer {
+  border-top: 1px solid var(--color-border);
+  padding: 28px 24px;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+}
+.site-footer a { color: var(--color-secondary); }
+.site-footer a:hover { color: var(--color-text); }
+
+/* ── Embedded content notice ── */
+.embed-notice {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  font-style: italic;
+  padding: 8px 12px;
+  border: 1px dashed var(--color-border);
+  border-radius: 4px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+  .site-nav { gap: 1rem; font-size: 0.8rem; }
+  .post-item {
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+  }
+  .post-date { grid-row: 2; grid-column: 1; }
+  .post-item .tag { grid-row: 1; grid-column: 2; }
+}
+
+/* ── Skip link (accessibility) ── */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.skip-link:focus {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  padding: 10px 18px;
+  background: var(--color-text);
+  color: #fff;
+  border-radius: var(--radius);
+  z-index: 9999;
+  text-decoration: none;
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-title" href="../index.html">Vicky Teinaki</a>
+    <nav class="site-nav" aria-label="Site navigation">
+      <a href="../index.html">All posts</a>
+      <a href="../about-vicky.html">About Vicky</a>
+      <a href="../about.html">About this archive</a>
+    </nav>
+  </div>
+</header>
+<div class="back-wrap">
+  <a class="back-link" href="../index.html">&#8592; All posts</a>
+</div>
+
+<div class="featured-image"><img src="../images/5332eaa8820f88.jpg" alt="" loading="lazy"></div>
+<main id="main-content" class="article-wrap">
+  <header class="article-header">
+    <div class="article-tag-row"><span class="tag tag-blog">Blog</span></div>
+    <h1 class="article-title">User-centred design, Agile, and government</h1>
+    <div class="article-meta">
+      <time>12 January 2023</time>
+      <span>&middot;</span>
+      <a href="https://www.vickyteinaki.com/blog/user-centred-design-the-gov-uk-service-standard-and-agile/" target="_blank" rel="noopener">View original &#8599;</a>
+    </div>
+  </header>
+  <div class="article-content">
+<div class="single-content gh-content gh-canvas">
+<p>I've noticed that some <a href="https://www.gov.uk/government/collections/digital-data-and-technology-profession-capability-framework?ref=vickyteinaki.com#user-centred-design-job-family">user-centred design (UCD) practitioners</a> new to working in government struggle with agile ways of working. Agile is one of the big 'bets' that the Service Standard enforced with government technology projects, but its origins in manufacturing and software engineering means that it's not an immediate fit with high quality user-centred design work. </p><p>The Service Standard and its stage gate process does help make space for user-centred design, but also means an extra level of governance and considerations that aren't present in approaches such as Lean UX. </p><h2 id="what-do-we-mean-by-agile">What do we mean by Agile?</h2><p>Agile is a word that is often used without checking what it means.  If we're to be precise, Agile is an approach based on a manifesto and 12 principles<br/>The manifesto is:</p><ul><li><strong>Individuals</strong> <strong>and</strong> <strong>interactions</strong> over processes and tools</li><li><strong>Working software</strong> over comprehensive documentation</li><li><strong>Customer collaboration</strong> over contract negotiation</li><li><strong>Responding to change</strong> over following a plan</li></ul><p>A group of software engineers (<a href="https://www.theatlantic.com/technology/archive/2017/12/agile-manifesto-a-history/547715/?ref=vickyteinaki.com">white, male software engineers at a ski resort</a>) created the manifesto in 2001. It was a response to the stage-gated approach known as 'waterfall'. In waterfall, the project moves from requirements to design to delivery. It had its value in hardware engineering (you want to get things right before investing millions in tooling) but less so with software.</p><p>There are <a href="http://agilemanifesto.org/principles.html?ref=vickyteinaki.com">12 principles</a> behind the agile manifesto. The 12 principles pretty much have something for everyone. There are some that get spoken about a lot, such as self-organising teams and delivering software frequently. However, one I think is often overlooked is the principle of maximising the amount of work not done. Agile isn't about solving everything in one go, but being intentional about what gets solved and when. </p><h2 id="agile-methodologies-and-frameworks">Agile methodologies and frameworks<br/></h2><p>In practice, you won’t just “do agile” - teams will use one or more methodologies and frameworks. Here are some common ones and what I'd describe as their key contributions to agile:</p><ul><li>Kanban: minimising work in progress</li><li>Lean (manufacture and startup): minimising waste (or validating early) through feedback loops</li><li>Scrum: releasing value in timeboxed increments</li><li>Extreme Programming (XP): frequent code releases through continual communication ('pair programming') and testing</li></ul><h2 id="agile-and-user-centred-design">Agile and user-centred design</h2><p><br/>These frameworks started in either manufacturing (Kanban and Lean) or software engineering (Scrum and Extreme Programming). This means that they weren't set up with user-centred design practitioners (user researchers, interaction designers etc) in mind. However, it's possible to include this work in many of the agile methodologies. As far back in 2008, <a href="https://www.jpattonassociates.com/dual-track-development/?ref=vickyteinaki.com">Autodesk was talking about using dual-tracks of discovery (user research and design) and delivery work within a single team.</a><br/>Later Jeff Gothelf expanded this with the concept of 'lean UX'. This is a mindset that brings together UX (including design thinking) and Agile (including Lean Startup). <br/>The <a href="https://leanuxbook.com/?ref=vickyteinaki.com">Lean UX book</a> (and Gothelf's <a href="https://jeffgothelf.com/blog/leanuxcanvas-v2/?ref=vickyteinaki.com">Lean UX Canvas</a>) are worth a look. There's also a great Boxes and Arrows blog post from 2013 about <a href="https://boxesandarrows.com/the-ux-professionals-guide-to-working-with-agile-scrum-teams/?ref=vickyteinaki.com" rel="noreferrer">the UX perspective on Agile</a>. However, for now, I'm going to focus on a Lean UX manifesto and how this related to Service Standard UCD work.</p><h2 id="the-lean-ux-manifesto"><br/>The Lean UX manifesto</h2><p>A few years ago, some UX designers put together a<a href="https://www.smashingmagazine.com/2014/01/lean-ux-manifesto-principle-driven-design/?ref=vickyteinaki.com"> Lean UX Manifesto</a>. It didn't really pick up momentum at the time: I only discovered it writing this blog post. However, I think that they're a useful reference and are translatable to working to the Service Standard. They are as follows:</p><ul><li><strong>Early customer validation</strong> over releasing products with unknown end-user value</li><li><strong>Collaborative design</strong> over designing on an island</li><li><strong>Solving user problems</strong> over designing the next “cool” feature</li><li><strong>Measuring KPIs</strong> over undefined success metrics</li><li><strong>Applying appropriate tools</strong> over following a rigid plan</li><li><strong>Nimble design</strong> over heavy wireframes, comps or specs</li></ul><h3 id="early-customer-validation-over-releasing-products-with-unknown-end-user-value"><br/>Early customer validation over releasing products with unknown end-user value</h3><p>The Service Standard's focus on prototyping (screens, experiences, processes) and the discovery-alpha-beta-live cycle hews closely to this. In particular, it encourages validation in the alpha stage through testing concepts. There's good reason for this: <a href="https://quarterly.blog.gov.uk/2014/07/15/the-blunders-of-our-governments-review-by-sir-david-normington-gcb/?ref=vickyteinaki.com">there's an entire book about government big-bang launches that were 'blunders'</a>. Course correcting or even stopping is important. <br/></p><p>Part of the validation can be about being a being able to generate hypotheses. There's more on this in the <a href="https://www.gov.uk/service-manual/measuring-success/how-to-set-performance-metrics-for-your-service?ref=vickyteinaki.com#develop-hypotheses-based-on-your-benefits">Service Manual.</a> Some other references include <a href="https://hollidazed.co.uk/2015/07/16/everything-is-hypothesis-driven-design/?ref=vickyteinaki.com">Ben Holliday's intro to hypothesis driven design</a> and <a href="https://dwpdigital.blog.gov.uk/2017/11/21/how-we-use-data-and-analytics-to-improve-services/?ref=vickyteinaki.com">Becky Lee's description of doing this at DWP</a> . </p><p>Something that I do remind some more junior UCD people is that validation doesn't always mean usability testing. Sometimes if the change seems low risk and easy to change (for example new information that means changing content on one page), it's often better to just 'ship and measure'. This particular phrase comes from Jeff Gothelf's excellent <a href="https://jeffgothelf.com/blog/the-hypothesis-prioritization-canvas/?ref=vickyteinaki.com">hypothesis prioritisation framework</a>), but is also used in a more <a href="https://uxdesign.cc/a-matrix-for-prioritizing-user-research-e2f76386c879?ref=vickyteinaki.com">user research based version by Ananda Nayda</a>. <a href="https://services.blog.gov.uk/2022/11/03/prioritise-the-riskiest-assumptions-in-big-problem-spaces/?ref=vickyteinaki.com">Harry Vos from GDS has a more rigorous version</a> as well as instructions as how to run the mapping as a team activity.</p><h3 id="collaborative-design-over-designing-on-an-island"><br/>Collaborative design over designing on an island<br/></h3><p>In an agile delivery team, the UCD folk are responsible for shaping relevant work to be done - but also calling on other people to give their expertise as required. I often see this interpreted as "design sprints all the time". This isn't the case. What it does mean is being transparent about upcoming work and current work and pulling in people to review and sense check. For example, asking for 30 minutes with a free developer may mean finding out that you can play back more information from another system than you thought. </p><p>An interesting distinction with the Service Standard is pushing where possible for <a href="https://www.gov.uk/government/collections/digital-data-and-technology-profession-capability-framework?ref=vickyteinaki.com#user-centred-design-job-family">multiple UCD people in a team with complementary specialisms</a>. This is its own form of collaborative design. I love the content-interaction duo, as working as a pair usually makes the work better. Others agree: for example <a href="https://bpdtsinsights.blog.gov.uk/2020/11/24/interaction-designers-and-content-designers-click-or-clash/?ref=vickyteinaki.com">Emily and Colin from BPDTS (now DWP)</a> and <a href="https://mojdigital.blog.gov.uk/2021/11/18/content-and-interaction-how-to-become-design-bffs/?ref=vickyteinaki.com">Rob and Sheida from the Ministry of Justice</a>.</p><h3 id="solving-user-problems-over-designing-the-next-%E2%80%9Ccool%E2%80%9D-feature">Solving user problems over designing the next “cool” feature</h3><p>Something that we often have to look at with work is "is this really a tech problem or is it more about guidance?" </p><p>The focus on 'problems' is also helpful: a GDS poster that I really like is "<a href="https://govdesign.tumblr.com/post/142410488488/download-the-poster-find-what-works-not-whats?ref=vickyteinaki.com">find what works, not what's popular</a>". Just because people may say that they want a cool looking account dashboard, doesn't mean that they actually need it.<br/>More than anything, this can mean challenging constraints and "doing the hard work to make it simple". One of my favourite government blog posts is <a href="https://gds.blog.gov.uk/2014/06/20/i-fought-the-law-and-the-users-won-delivering-online-voter-registration/?ref=vickyteinaki.com">Peter Herlighy's about working closely with lawyers at GDS to make online voting better</a>. I also regularly point people to <a href="https://dwpdigital.blog.gov.uk/2019/01/28/designing-letters-as-part-of-the-whole-user-journey/?ref=vickyteinaki.com">Adele Murray's work at DWP to improve the letters for Get Your State Pension</a>.</p><h3 id="measuring-kpis-over-undefined-success-metrics">Measuring KPIs over undefined success metrics</h3><p>While KPIs in the public sector are different from the private sector, they're still valuable. The Service Standard recommends 4 key ones but teams are expected to have other ones. </p><p>For UCD folk, focusing on measurement can mean being comfortable with quantitative testing methods (see <a href="https://www.civil-service-careers.gov.uk/hmrc-digitalexperimentation/?ref=vickyteinaki.com">Yvie Tracey's intro of doing digital experimentation at HMRC</a> and <a href="https://www.civil-service-careers.gov.uk/hmrc-blogsaboutuserresearch/hmrc-reintroductiontodigitalexperimentation/?ref=vickyteinaki.com">case study of A/B testing the 'Working at Home' service)</a>. However, it's also about having a measurement approach: asking how something performs now and how we might improve it. It might mean working with others to be creative about measurements, for example by <a href="https://www.gov.uk/service-manual/measuring-success/usability-benchmarking-a-website-or-whole-service?ref=vickyteinaki.com">usability benchmarking</a>.or <a href="https://dataingovernment.blog.gov.uk/2019/05/01/mixing-methods-a-recipe-for-research-success/?ref=vickyteinaki.com">mixing performance analytics with user research as Haur Kang and Louise Petrie did for GOV.UK</a>. </p><h3 id="applying-appropriate-tools-over-following-a-rigid-plan"><br/>Applying appropriate tools over following a rigid plan</h3><p>One of the biggest learning curves that I've seen people new to this way of working in government deal with is the balance between overplanning and chaos. <br/>From my experience in government, high quality usability testing (with people with a range of access needs and so on) does usually require some lead time. For example, for testing to happen in a particular one week:</p><ul><li>the usability testing script needs to be ready the day before if any team members are to review it</li><li>the prototype needs to be ready at least the day before so that the user researcher can check that it works with their script and advise if anything doesn't work</li><li>the usability test planning (possibly <a href="https://userresearch.blog.gov.uk/2014/11/26/how-hmrc-got-a-whole-team-involved-in-planning-user-research/?ref=vickyteinaki.com">as a team as David Travis did at HMRC</a>) needs to be done the week before at latest, to give enough time to do the prototype and testing script </li><li>the recruitment brief needs to be written and sent three weeks before </li><li>the team needs to decide who the users to test with three weeks before so as to inform the recruitment brief</li></ul><p>I've seen this managed a few ways. One user researcher that I worked with had a stickie note matrix on a whiteboard with <em>what, why, with whom, where</em>, and <em>how</em> across the top, and dates as the columns going ahead maybe 3 months. This helped us focus and move things around. It's also possible to do this with tools like JIRA. </p><p>More than anything, this is about being able to change plans. For example, this could mean changing the focus of the next user research cycle if a design unexpectedly doesn't work (or works perfectly). It can even be about changing something mid-testing: for example, I've had some designs fail in front of 2 people and then use the lunch break to make changes. </p><h3 id="nimble-design-over-heavy-wireframes-comps-or-specs"><br/>Nimble design over heavy wireframes, comps or specs</h3><p>The strong community around government design means that we have a lot of tools to be nimble. This can include:</p><ul><li>storyboards - like the fantastic and open source <a href="http://uxcomics.s3-website.eu-west-2.amazonaws.com/?ref=vickyteinaki.com">UX comics by Steve Cable</a></li><li>using shorthand in documents to go to straight to development - as described by <a href="https://grillopress.github.io/2019/05/04/writing-shorthand.html?ref=vickyteinaki.com">Andrew Duckworth</a> and then <a href="https://adamsilver.io/case-studies/designing-the-child-funeral-fund-service/?ref=vickyteinaki.com#shorthand-form-design">used by Adam Silver at the Ministry of Justice</a></li><li>flow diagrams - <a href="https://paulsmith.site/posts/govuk-flow-diagrams-figma/?ref=vickyteinaki.com">Paul Smith has captured many examples</a></li><li>prototyping in code - as promoted by the <a href="https://prototype-kit.service.gov.uk/docs/?ref=vickyteinaki.com">GOV.UK prototype kit</a></li><li>easily updated living documents for important details such as error messages (I wish that there were some examples of these in public but I can't find them!)</li></ul><p>More generally, I've found that being nimble means focusing on one thing at a time and being OK with later rework. Rather than trying to design all the journeys, start with slices (for example, happy path or common path), design, test, then try to add on another journey. I've had to redesign some parts of journeys as we added complexity, but the shared knowledge meant we could redesign with confidence.<br/><br/></p>
+</div>
+  </div>
+</main>
+<footer class="site-footer">
+  <p>Archived from <a href="https://www.vickyteinaki.com" target="_blank" rel="noopener">vickyteinaki.com</a>
+  &mdash; all writing by Vicky Teinaki</p>
+</footer>
+<script async src="https://scripts.withcabin.com/hello.js"></script>
+</body>
+</html>

@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A plea for the lost practice of information architecture — Vicky Teinaki</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --color-bg: #ffffff;
+  --color-text: #1a1a1a;
+  --color-secondary: #6b7280;
+  --color-border: #e5e7eb;
+  --color-accent: #4b6285;
+  --color-surface: #f9fafb;
+  --color-tag-blog: #dbeafe;
+  --color-tag-blog-text: #1e40af;
+  --color-tag-news: #fce7f3;
+  --color-tag-news-text: #9d174d;
+  --font-sans: 'Mulish', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
+  --content-width: 720px;
+  --wide-width: 1040px;
+  --radius: 6px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  line-height: 1.75;
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Header ── */
+.site-header {
+  border-bottom: 1px solid var(--color-border);
+  padding: 0 24px;
+  position: sticky;
+  top: 0;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(8px);
+  z-index: 100;
+}
+.site-header-inner {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  gap: 24px;
+}
+.site-title {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-text);
+  text-decoration: none;
+  letter-spacing: -0.015em;
+  flex-shrink: 0;
+}
+.site-title:hover { color: var(--color-accent); }
+
+.site-nav {
+  display: flex;
+  gap: 1.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.site-nav a {
+  color: var(--color-secondary);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.site-nav a:hover, .site-nav a.active { color: var(--color-text); }
+
+/* ── Tag pills ── */
+.tag {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 3px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.tag-blog    { background: var(--color-tag-blog);  color: var(--color-tag-blog-text); }
+.tag-newsletter { background: var(--color-tag-news); color: var(--color-tag-news-text); }
+
+/* ── Back link ── */
+.back-wrap {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 20px 24px 0;
+}
+.back-link {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--color-secondary);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.back-link:hover { color: var(--color-text); }
+
+/* ── Featured image ── */
+.featured-image {
+  max-width: var(--wide-width);
+  margin: 32px auto 0;
+  padding: 0 24px;
+}
+.featured-image img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  display: block;
+}
+
+/* ── Article page ── */
+.article-wrap {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 48px 24px 96px;
+}
+.article-header { margin-bottom: 48px; }
+.article-tag-row { margin-bottom: 14px; }
+.article-title {
+  font-family: var(--font-sans);
+  font-size: clamp(1.9rem, 5vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  margin-bottom: 18px;
+  color: var(--color-text);
+}
+.article-meta {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--color-secondary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.article-meta a {
+  color: var(--color-accent);
+  text-decoration: none;
+  font-size: 0.8rem;
+}
+.article-meta a:hover { text-decoration: underline; }
+
+/* ── Content ── */
+.article-content {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+.article-content > * + * { margin-top: 1.4em; }
+
+.article-content h1,
+.article-content h2,
+.article-content h3,
+.article-content h4,
+.article-content h5,
+.article-content h6 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin-top: 2.2em;
+  margin-bottom: 0.4em;
+  color: var(--color-text);
+}
+.article-content h2 { font-size: 1.5rem; }
+.article-content h3 { font-size: 1.25rem; }
+.article-content h4 { font-size: 1.1rem; }
+
+.article-content a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+}
+.article-content a:hover { color: var(--color-text); }
+
+.article-content blockquote {
+  border-left: 3px solid var(--color-border);
+  padding: 0.25em 0 0.25em 1.25em;
+  color: var(--color-secondary);
+  font-style: italic;
+}
+.article-content blockquote p { margin-top: 0; }
+
+.article-content ul, .article-content ol { padding-left: 1.6em; }
+.article-content li + li { margin-top: 0.35em; }
+
+.article-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  display: block;
+  margin: 1.5em auto;
+}
+.article-content figure { margin: 2em 0; }
+.article-content figcaption {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  text-align: center;
+  margin-top: 0.5em;
+}
+.article-content code {
+  font-family: ui-monospace, 'Courier New', monospace;
+  font-size: 0.875em;
+  background: var(--color-surface);
+  padding: 0.15em 0.4em;
+  border-radius: 3px;
+}
+.article-content pre {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  padding: 1.25rem;
+  border-radius: var(--radius);
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.article-content pre code { background: none; padding: 0; }
+.article-content hr {
+  border: none;
+  border-top: 1px solid var(--color-border);
+  margin: 2.5em 0;
+}
+.article-content table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  font-family: var(--font-sans);
+}
+.article-content th, .article-content td {
+  border: 1px solid var(--color-border);
+  padding: 8px 12px;
+  text-align: left;
+}
+.article-content th { background: var(--color-surface); font-weight: 600; }
+
+/* ── Index hero ── */
+.index-hero {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: 56px 24px 48px;
+  text-align: center;
+}
+.index-hero-name {
+  font-family: var(--font-sans);
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin-bottom: 10px;
+}
+.index-hero-sub {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  color: var(--color-secondary);
+  max-width: 560px;
+  margin: 0 auto 20px;
+  line-height: 1.5;
+}
+.index-hero-counts {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--color-secondary);
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+.index-hero-link {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--color-accent);
+  text-decoration: none;
+}
+.index-hero-link:hover { text-decoration: underline; }
+
+/* ── Filter bar ── */
+.filter-bar {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 20px 24px 0;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-family: var(--font-sans);
+  flex-wrap: wrap;
+}
+.filter-btn {
+  padding: 5px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  background: none;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-secondary);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.filter-btn:hover { border-color: var(--color-accent); color: var(--color-accent); }
+.filter-btn.active { background: var(--color-text); color: #fff; border-color: var(--color-text); }
+
+/* ── Index list ── */
+.index-main {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 40px 24px 96px;
+}
+.year-section { margin-bottom: 48px; }
+.year-section[hidden] { display: none; }
+.year-heading {
+  font-family: var(--font-sans);
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--color-text);
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.year-count {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--color-secondary);
+}
+.post-list { list-style: none; }
+.post-item {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: baseline;
+  gap: 12px 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.post-item:last-child { border-bottom: none; }
+.post-title {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  min-width: 0;
+}
+.post-title a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+.post-title a:hover {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.post-date {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  white-space: nowrap;
+}
+
+/* ── About page ── */
+.about-wrap {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 56px 24px 96px;
+}
+.about-wrap h1 {
+  font-family: var(--font-sans);
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin-bottom: 32px;
+  line-height: 1.2;
+}
+.about-content {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+.about-content > * + * { margin-top: 1.4em; }
+.about-content a { color: var(--color-accent); }
+.about-content a:hover { text-decoration: underline; }
+.about-content p:last-child { font-style: italic; color: var(--color-secondary); }
+
+/* ── Footer ── */
+.site-footer {
+  border-top: 1px solid var(--color-border);
+  padding: 28px 24px;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+}
+.site-footer a { color: var(--color-secondary); }
+.site-footer a:hover { color: var(--color-text); }
+
+/* ── Embedded content notice ── */
+.embed-notice {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  font-style: italic;
+  padding: 8px 12px;
+  border: 1px dashed var(--color-border);
+  border-radius: 4px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+  .site-nav { gap: 1rem; font-size: 0.8rem; }
+  .post-item {
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+  }
+  .post-date { grid-row: 2; grid-column: 1; }
+  .post-item .tag { grid-row: 1; grid-column: 2; }
+}
+
+/* ── Skip link (accessibility) ── */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.skip-link:focus {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  padding: 10px 18px;
+  background: var(--color-text);
+  color: #fff;
+  border-radius: var(--radius);
+  z-index: 9999;
+  text-decoration: none;
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-title" href="../index.html">Vicky Teinaki</a>
+    <nav class="site-nav" aria-label="Site navigation">
+      <a href="../index.html">All posts</a>
+      <a href="../about-vicky.html">About Vicky</a>
+      <a href="../about.html">About this archive</a>
+    </nav>
+  </div>
+</header>
+<div class="back-wrap">
+  <a class="back-link" href="../index.html">&#8592; All posts</a>
+</div>
+
+<div class="featured-image"><img src="../images/b2819f7d1f82ea.jpg" alt="" loading="lazy"></div>
+<main id="main-content" class="article-wrap">
+  <header class="article-header">
+    <div class="article-tag-row"><span class="tag tag-blog">Blog</span></div>
+    <h1 class="article-title">A plea for the lost practice of information architecture</h1>
+    <div class="article-meta">
+      <time>1 July 2024</time>
+      <span>&middot;</span>
+      <a href="https://www.vickyteinaki.com/blog/a-plea-for-the-lost-practice-of-information-architecture/" target="_blank" rel="noopener">View original &#8599;</a>
+    </div>
+  </header>
+  <div class="article-content">
+<div class="single-content gh-content gh-canvas">
+<p>Can you imagine what it looks like to build something purely incrementally without an overall plan? While a lot of older cities are like this, more recently there is a house that shows the results of this approach. </p><p>The <a href="https://winchestermysteryhouse.com/sarahs-story/?ref=vickyteinaki.com" rel="noreferrer">Winchester Mystery House in San Jose California</a> is described as the world’s largest home renovation. In 1886, the new owner (and newly widowed) Sarah Winchester inherited an 8 bedroom house and started renovations. By the time of her death in 1922, the house had mushroomed into a total of 160 rooms, 47 stairways and fireplaces, 6 kitchens and more. While there is a popular myth that the constant building was based on superstition - which inspired a 2018 horror film starring Helen Mirren - other accounts suggest instead that she was a strong-willed and particular homeowner, choosing both to eschew architects and redesign the house room-by-room, and to abandon work or have it rebuilt if it did not meet her standards. (In fact <a href="https://www.linkedin.com/feed/update/urn:li:activity:7214905401467662337?commentUrn=urn%3Ali%3Acomment%3A%28activity%3A7214905401467662337%2C7216097683428507648%29&amp;dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287216097683428507648%2Curn%3Ali%3Aactivity%3A7214905401467662337%29&amp;ref=vickyteinaki.com" rel="noreferrer">Nathan Shedroff pointed out to me that this attraction was perhaps not the house she built but in fact an attraction created after an earthquake</a>… but I digress). </p><p>No matter the reason, the house is a memorable attraction but hardly a habitable space. It has a maze of rooms and staircases that range from the confusing (dead ends, rooms with multiple doors next to each other) to the dangerous (a door opening into a two-storey drop into a sink). </p><img alt="Pictures of wall with a large door and small door next to each other, with caption 'both of these doors lead to the same place'. Picture of stairwell and caption 'The stairway goes right to the ceiling' and image of door with window looking down to a sink The door opens to a two-story drop into a kitchen sink—at least a broken link won't give you a broken neck!'" class="kg-image" height="1466" loading="lazy" src="../images/7ac5c5711ef620.jpg" width="1178"/><figcaption><span style="white-space: pre-wrap;">Example from Information Architecture: Blueprints for the Web, Christina Wodtke, 2002</span></figcaption><p>I only found out about the Winchester Mystery House last week, but it captured a phenomenon that I’ve become increasingly aware of in recent years—haphazard information architecture at the least setting off my spidey-senses on consistency and at worst blocking users from getting the thing that they need.</p><h2 id="times-have-changed">Times have changed</h2><p>I’ve been designing websites since the late 2000s - long enough to remember having to optimise for Internet Explorer 6. Those early years were in agencies doing a mixture of brochureware sites, e-commerce (some big clothing sites) and important transactional services (a few different types of pensions as well as some big pharma sites). </p><p>When brought on for a project, some of the early things I did as part of my job was:</p><ul><li>Do a content audit and create a content inventory (using site crawler tools like Screaming Frog SEO and maybe also look at analytics)</li><li>Create initial site map and navigation (header, footer and so on)</li><li>If possible also do card sorting and tree tests as part of some of this process (not always a given in agency work)</li></ul><p>All of this I’d call information architecture work. </p><p>However, when I moved into in-house agile delivery work in 2015. I found that much of this practice seemed to disappear. Pretty much every existing service I have worked on since - including one service with nearly 200 screens and several with fairly important account functionality - came with no site map and so I had to reverse engineer the service to make one. No one had prioritised it as anything important. I usually did a lot of side-of-desk effort for months compiling an inventory using test environments and Google Analytics page reports. </p><p>While this could have been justified as just ‘working software over documentation’ (as per the Agile manifesto) I sometimes found that doing the sitemap showed bizarre setups that—possibly due to project swerves, slow building on existing infrastructures or both—just didn’t even look usable. One example particularly sticks with me, where the landing page links and navigation with and without a saved form were so different that they might as well have been different sites. I wasn’t surprised that there were a lot of phone calls about people going on to the site and not being able to find what they needed .</p><p>I am also not the only person who has noticed a lot of UX work that is done without seeming any knowledge of information architecture and its related skills of structuring information (hi <a href="https://x.com/andybudd/status/1661981838221385729?ref=vickyteinaki.com" rel="noreferrer">Andy</a>  and <a href="https://x.com/DeanVipond/status/1658743687487037440?ref=vickyteinaki.com" rel="noreferrer">Dean</a>). While my inhouse agile experience has solely been in the public sector, I also think that this equally affects the private sector and public sector (though in the UK at least it may have manifested in different ways). </p><h2 id="how-i-think-this-happened">How I think this happened</h2><p>Having watched this happen over the last 15-20 years, this is my take on the series of events that have led to the erasure of information architecture.</p><h3 id="late-2000s-information-architects-becoming-user-experience-designers">Late 2000s: information architects becoming user experience designers</h3><p>In the early days of the internet, everyone was an information architect mostly. There was some <a href="https://www.bbc.co.uk/blogs/radiolabs/2009/01/how_we_make_websites.shtml?ref=vickyteinaki.com" rel="noreferrer">excellent work going on at places like the BBC Radio Labs</a> - thanks Paul Rissen for the link). However, at the IA Summit 2009, <a href="http://www.jjg.net/ia/memphis/?ref=vickyteinaki.com" rel="noreferrer">talk Jesse James Garrett's plenary</a> heralded a change when he said ‘it’s all UX’. This means that if you talk to a lot of UX or design strategy people these days who have been in the industry for a while, they may well have had a job title change in the 00s. Some of this was good—it also meant more of a focus on user research—but it does mean that a role that was based in library science and classification disappeared.</p><h3 id="early-2010s-agile-delivery-and-govuk">Early 2010s: agile delivery and GOV.UK</h3><p>While Agile and related methods such as XP and Scrum have been around since the 1990s, what really saw this move into the mainstream to the point of affecting UX I think was the popularisation of product management, lean startup, and through this Lean UX. </p><p>However, while the elements of delivering in increments caught a lot of attention, what was often missed was the more subtle ‘outcomes over outputs’. There was also less discussion of techniques such as the ‘walking skeleton’ of storymapping, where some general thinking is needed but then mapping on how to do this in a considered and extendable way.</p><p>I think that a lot of this is captured in the often shared diagram of how to build in lean startup style.</p><img alt="Diagram saying 'not like this'  starting with a wheel, 2 wheels, part and car with unhappy face until the end; and like this: unhappy face with skateboard, semi-happy face with skateboard and then bike, then happy with bike and really happy with car" class="kg-image" height="570" loading="lazy" src="../images/f40c131252616d.jpg" width="886"/><figcaption><i><em class="italic" style="white-space: pre-wrap;">The common product management diagram - but how does one get from the skateboard to the bike to the motorbike… </em></i></figcaption><p>However, what no one talks about is exactly how someone gets between the stages, and the related rework and more detailed planning. Even techniques such as Wardley mapping assume that elements can be split apart and bought outright rather than reach a point of still being built but requiring more architectural underpinning. Without this reset and rework, everything can end up as another Winchester Mystery House. (I’m not the only person to write about this: <a href="https://www.linkedin.com/pulse/why-its-called-information-architecture-bram-wessel-uw3ec/?ref=vickyteinaki.com"><u>Bram Wessel talks about IA’s inherent tension with Agile</u></a>).</p><p>Meanwhile, in 2012 GOV.UK launched. I was alerted by Stephen Gill to an <a href="https://gds.blog.gov.uk/2011/07/29/alpha-gov-uk-wrap-up/?ref=vickyteinaki.com" rel="noreferrer">interesting quirk of the alpha of GOV.UK: it had no navigation at all and was search only</a>. While the team quickly learned from feedback that they needed at least some navigation, one commenter noted more generally noted a lack of discussion about structuring information and navigation. Imagine if they had been brought in as Leisa Reichelt was for user research… I mention this as <a href="https://www.themessymiddle.com/?ref=vickyteinaki.com" rel="noreferrer">at least one startup founder has noted that the way an organisation has set up sets up foundations that are hard to shake</a>. (EDIT: since writing this I've been told that this was a deliberate counter to Directgov—which I can't speak to as it was before my time—and hopefully the provocation helped challenge existing thinking. That's fair, however this mission probably changed firstly after transactions were made a part of GOV.UK, and then BusinessLink and other more specialist information was also brought onto GOV.UK.)</p><p>Extending from the website to the rest of government, in 2013 the Government Digital Service (GDS) rolled out a framework where GDS controlled the GOV.UK website (a kind of hub), and UK departments built the digital forms for getting and giving information (spokes branded as GOV.UK but managed by departments). Much of the push was to move away from all-or-nothing ‘big bang’ launches and instead move towards faster feedback loops based on work tested with real users. To keep quality assurance up, GDS also had spend control for letting services go live or even procure development teams. (In 2021 this moved to the newly created Central Digital and Data Office (CDDO) <a href="https://www.vickyteinaki.com/blog/a-brief-history-of-the-service-standard/" rel="noreferrer">but that's another story</a>.)</p><img alt="Diagram from the service manual of 2013 showing a switch from waterfall to agile, with various phases." class="kg-image" height="668" loading="lazy" src="../images/2d241392731c14.jpg" width="1488"/><figcaption><span style="white-space: pre-wrap;">The original explanation of the Service Manual in 2013. </span><a href="https://web.archive.org/web/20130906195906/https:/www.gov.uk/service-manual/start"><span style="white-space: pre-wrap;">Original version on archive.org</span></a></figcaption><p>This was a good thing! However, this was more directly translatable for simple forms. Even when spend controls brought in colleague facing services in 2015, and service design later took more of a role in GOV.UK services from 2015 on, there was still little available about structuring information for repeat use in public facing or colleague facing services. </p><p>GDS also brought in job descriptions for user-centred design disciplines, which was also good (before that designers apparently had to be told to ignore that their job title was ‘policy officer’ or similar). However, to date it has no clear description of information architecture as a skill let alone who does it (is it the content strategist? If a team didn’t have a content strategist, which role between the service designer, content designer, or interaction designer does it?) which is unfortunate as ever more departments commit to creating single portals (career options) or service-scoped accounts (driving, benefits and so on).</p><p>To date, there also isn’t much about information architecture in the GOV.UK Service Manual or even really in blog posts (apart from a <a href="https://gds.blog.gov.uk/2021/05/17/our-plans-to-improve-navigation-on-gov-uk/?ref=vickyteinaki.com" rel="noreferrer">couple</a> in <a href="https://insidegovuk.blog.gov.uk/2022/08/08/rolling-out-a-new-design-for-browsing-gov-uk-by-topic/?ref=vickyteinaki.com" rel="noreferrer">2021</a>).</p><p>Back in 2014 (exactly 10 years ago), Christina Wodtke (she of the book that introduced me to the Winchester Mystery House) also wrote about the <a href="https://medium.com/goodux-badux/towards-a-new-information-architecture-f38b5cc904c0?ref=vickyteinaki.com" rel="noreferrer">fall and hopeful rebirth of information architecture</a>….</p><h3 id="mid-2010s-onwards-more-design-hype-fewer-professional-organisations">Mid-2010s onwards: more design hype, fewer professional organisations</h3><p>As someone in a workplace that does not have security permissions to use Figma, I can tell you that from the outside the fervour around the tool sometimes seems a bit much. (Though this was also what people said about Invision and Sketch in the mid 2010s, so maybe perhaps be careful what tool you hitch your hopes to).</p><p>More generally, there is a lot more of a focus on people switching to service design, content design or interaction design either with basic bootcamp training on user-centred design or sometimes even nothing at all (I have seen a lot of developers switch straight to UX with seemingly no taught instruction). I’m no gatekeeper, I understand that people need entries that don’t require several years of study. (It perhaps doesn’t help that some of the early information architects had advanced study in library science to lean upon). However, I have noticed that many people parachuting into these roles don’t even know what they don’t know when it comes to information architecture (starting with the term). </p><p>I also  think that information architecture is doing a terrible job in promoting its value. When I went to look for courses online, I struggled to find good examples from known forums like Udemy or Coursera. There are courses for those that know (for example from <a href="https://www.thesensemakersclub.com/ia-for-everybody?ref=vickyteinaki.com" rel="noreferrer">Abby Covert</a> and <a href="https://www.magshanley.com/ia-masterclass-sign-up?ref=vickyteinaki.com" rel="noreferrer">Mags Hanley</a>) but few really visible (apart from new riffs like Object-oriented UX, more on that in a moment). I suspect that some of this may have also come down to some bad timing, such as:</p><ul><li><a href="https://en.wikipedia.org/wiki/Information_Architecture_Institute?ref=vickyteinaki.com" rel="noreferrer">the shutting down of the Information Architecture (IA) Institute (2002-2019) and (previously mentioned) IA Summit for … reasons </a>. Other IA adjacent organisations such as the <a href="https://ixda.org/an-announcement-from-the-board-regarding-the-future-of-ixda/?ref=vickyteinaki.com#respond" rel="noreferrer">Interaction Design Association (IXDA) have also stopped running conferences</a> </li><li>various publishers scaling back down such as Five Simple Steps shutting down in 2014 (though they’re back?) and <a href="https://abookapart.com/blogs/press/a-new-chapter-for-a-book-apart?ref=vickyteinaki.com" rel="noreferrer">A Book Apart announcing earlier this year that they wouldn't publish any more new books</a></li></ul><p>As information architecture is important but decidedly unsexy in comparison to high fidelity prototyping as done in Figma, without visibility through courses and conferences, I think that it’s harder for people to stumble upon it and know its value. </p><p>It does mean that, to echo Andy and Dan’s observations,  that I increasingly see designers start designing complex websites or repeat-use services by going straight to high fidelity screens. To me, this suggests that they haven’t been told about the need to consider structure, and how to make tradeoffs on different tasks serving different user groups (to use an information architecture analogy, like designing a flow for a supermarket or shopping mall). I’ve also come to feel that if I can’t find a sitemap for an existing repeat use service it’s likely no one else thought about structure from a user’s perspective either.</p><h2 id="maybe-we%E2%80%99re-due-for-an-information-architecture-renaissance">Maybe we’re due for an information architecture renaissance</h2><p>As many services move from the agile analogy of going from building a skateboard to a bike (or even car), maybe this is the right time to revive awareness of information architecture.</p><p>I am particularly excited by the Object-oriented UX work being promoted by Sophia Prater, as it not only builds on existing methodologies but has extra tools (ORCA) to help with screen design. </p><p>There is also another tool that languished for a while before having a second wave of popularity—artificial intelligence (AI). Given that there is a saying going around of “no AI without IA”, and discussions that <a href="https://www.rachelaudreyprice.com/speaking-writing/iac24-responsible-ai-is-an-ia-skillset?ref=vickyteinaki.com"><u>Responsible AI is an IA Skillset</u></a>, maybe AI and the need for structured information may help a new interest in information architecture. </p><h2 id="if-you-are-designing-anything-more-than-a-simple-flow">If you are designing anything more than a simple flow</h2><p>In the meanwhile, for anyone designing flows with any amount of complexity (such as things that have repeat use), please have a look at information architecture as a discipline. </p><p>There isn’t much documented about doing agile information architecture, but as the excellent <a href="https://x.com/DeanVipond/status/1658743687487037440?ref=vickyteinaki.com" rel="noreferrer">Dean Vipond of the NHS app explains</a>, it is possible to do so with :</p><ol><li><a href="https://gerrymcgovern.com/books/top-tasks-a-how-to-guide/read-the-first-chapter/?ref=vickyteinaki.com" rel="noreferrer">Top tasks</a> and user research about things that people can’t find</li><li>Initial structure (for example using a <a href="http://www.jjg.net/ia/visvocab/?ref=vickyteinaki.com" rel="noreferrer">common visual vocabulary</a> there are also some other examples in the resources) </li><li>Tree tests to validate - there are good tools for this like <a href="https://www.optimalworkshop.com/treejack/?ref=vickyteinaki.com" rel="noreferrer">Optimal Workshop’s Treejack</a>  </li></ol><p>Do also look at the<a href="https://www.ooux.com/resources/introducing-orca-the-third-diamond-in-your-ux-process?ref=vickyteinaki.com" rel="noreferrer"> ORCA model</a> (object, relationships, calls-to-action, and attributes)  for designing more complex screens - I think that this is also able to be done within agile cadences. </p><p>And if you’re feeling curious, look at the resources I mention. </p><h2 id="more-on-information-architecture">More on information architecture</h2><p>Here are a few resources that I’d recommend.</p><h3 id="getting-started">Getting started</h3><ul><li><a href="https://www.howtomakesenseofanymess.com/?ref=vickyteinaki.com" rel="noreferrer"><em>How to Make Sense of Any Mess: Information Architecture for Everybody</em></a>, Abby Covert, 2014 - this is a lovely accessible start for information architecture without any scary language and lovely diagrams. And while you can buy a printed or kindle version, it’s also <a href="https://www.howtomakesenseofanymess.com/?ref=vickyteinaki.com" rel="noreferrer">available online for free</a>!</li><li><em>A practical guide to information architecture (2nd edition)</em>, Donna Spencer, 2010. Spencer was once described as ‘the consultant that comes in after the consultants’ to fix the information architecture problems, and so this book does exactly what it says, working through practical examples. It’s also <a href="https://maadmob.com.au/speaking/books/practical-ia?ref=vickyteinaki.com" rel="noreferrer">available online for free for a while as it is between publishers</a> . (An aside, Spencer <a href="http://ux-radio.com/2021/03/where-did-ia-go-with-donna-spencer/?ref=vickyteinaki.com" rel="noreferrer">did a podcast back in 2021 asking where information architecture had gone</a>  and has just published a post about <a href="https://blog.makerx.com.au/information-architecture-core-concepts?ref=vickyteinaki.com" rel="noreferrer">information architecture core concepts</a>)</li><li><a href="https://everydayia.com/?ref=vickyteinaki.com" rel="noreferrer"><em>Everyday Information Architecture</em></a>, Lisa Maria Marquis, 2019. Similar to Spencer’s book in that it really breaks down the practical process in ways that I recognise, including that boring-but-important tool, spreadsheets. (A Book Apart is being shut down so I recommend checking as to where best to buy this). </li><li><a href="https://www.coursera.org/learn/web-design-strategy?ref=vickyteinaki.com" rel="noreferrer">Calarts Web Design: Strategy and Information Architecture (free Coursera course)</a>. This is part of a wider set of modules but can be taken on its own (choose to audit the course if you want the free version). While this is done very much from an agency perspective, it works through how to get from tasks to a sitemap (including using the diagramming language for sitemaps), and has some good examples of not only doing a sitemap but how to test it with a tree test. There’s even an actual tree test to try and then see how it informed a site design.</li><li><a href="https://www.ooux.com/?ref=vickyteinaki.com" rel="noreferrer">Object-oriented UX (OOUX) (free materials and paid course)</a>. I am generally really excited about this work as it is particularly useful for apps or structuring detailed information on a page. There’s a lot of free blog posts and videos available, though I did get the paid course and enjoyed it. I also know that there are few OOUX practitioners in government. </li><li><a href="https://gerrymcgovern.com/books/top-tasks-a-how-to-guide/read-the-first-chapter/?ref=vickyteinaki.com" rel="noreferrer"><em>Top tasks</em></a>, Gerry McGovern, 2018  - as mentioned earlier, this is a good entry point to make sense of massive amounts of information and find some focus. </li><li><a href="https://rosenfeldmedia.com/books/living-in-information/?ref=vickyteinaki.com" rel="noreferrer"><em>Living in Information: Responsible Design for Digital Places</em></a>, Jorge Aranago, 2018. It’s not just me that thinks it’s relevant to look to the built world to consider information architecture. <em>Living In Information</em> explains why we should think about digital sites as places and use similar architecture concepts to help people understand where they are. I enjoyed this for showing bubble diagrams (used in architecture but also good for complex spaces), showing the the value of using design to help people orient, and concepts such as how logging in to a site lets people move away from a public space to a private one. </li><li><a href="https://www.oreilly.com/library/view/designing-connected-content/9780134764061/?ref=vickyteinaki.com"><em>Designing Connected Content: Plan and Model Digital Products for Today and Tomorrow</em></a> by Mike Atherton and Carrie Hane. Props to <a href="https://www.linkedin.com/posts/r4isstatic_a-plea-for-the-lost-practice-of-information-activity-7215750135681609728-5y7A?utm_source=share&amp;utm_medium=member_desktop" rel="noreferrer">Paul Rissen for this, (as well as mentioning a lot of early BBC stuff that I was aware of but didn't entirely cover</a>), the title had always put me off but in fact it is the missing connection between IA and OOUX with a lot of worked examples about domain models and content models. Also sob-joy as it using the IA Summit as its worked example (and even more with the coda at the end of the site's IA work disappearing when the key team members stepped back).</li></ul><h3 id="more-detailed-techniques">More detailed techniques</h3><p>Aside from some of the courses I have mentioned, here are a few more: </p><ul><li><a href="https://www.oreilly.com/library/view/information-architecture-4th/9781491913529/?ref=vickyteinaki.com" rel="noreferrer"><em>Information Architecture, (4th Edition)</em></a>, Louis Rosenfeld, Peter Morville, Jorge Arango (2015) - affectionately known as ‘the polar bear book’, this is basically the bible for IA, clocking in at 400 pages. It has a lot on search and facets. </li><li><a href="https://abookapart.com/products/design-by-definition?ref=vickyteinaki.com" rel="noreferrer"><em>Design by Definition</em></a>, Elizabeth McGuane (2023). This has a lot of standard information architecture stuff but also does more of a deep dive into terms and models.</li><li><a href="https://rosenfeldmedia.com/books/card-sorting/?ref=vickyteinaki.com" rel="noreferrer"><em>Card Sorting: Designing Usable Categories</em></a>, Donna Spencer (2009). One of the original books on the topic, it is really the primer for doing the technique effectively, with tips such as doing only 30-100 cards (sweet spot for grouping) and being intentional about not mixing level of detail or feature vs content. It’s also a bit of a time capsule of card sorting beginning to be possible with online tools, and also has a lot of references to the IA Institute (RIP).</li><li><em>Information Architecture: Blueprints for the Web</em>, Christina Wodtke (2002) - this is long out of print, and so there are some entertaining references to CDs and the like, however this is still solid, also with examples of sitemaps and spreadsheets. For me it was worth it if only for the house story. (Update: there is a <a href="https://www.oreilly.com/library/view/information-architecture-blueprints/9780321591999/?ref=vickyteinaki.com" rel="noreferrer">second edition from 2009 co-written with Austin Orella which I can't talk to but is available on O'Reilly</a>)</li></ul>
+</div>
+  </div>
+</main>
+<footer class="site-footer">
+  <p>Archived from <a href="https://www.vickyteinaki.com" target="_blank" rel="noopener">vickyteinaki.com</a>
+  &mdash; all writing by Vicky Teinaki</p>
+</footer>
+<script async src="https://scripts.withcabin.com/hello.js"></script>
+</body>
+</html>

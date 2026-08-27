@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Editorially: First Look — Vicky Teinaki</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --color-bg: #ffffff;
+  --color-text: #1a1a1a;
+  --color-secondary: #6b7280;
+  --color-border: #e5e7eb;
+  --color-accent: #4b6285;
+  --color-surface: #f9fafb;
+  --color-tag-blog: #dbeafe;
+  --color-tag-blog-text: #1e40af;
+  --color-tag-news: #fce7f3;
+  --color-tag-news-text: #9d174d;
+  --font-sans: 'Mulish', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
+  --content-width: 720px;
+  --wide-width: 1040px;
+  --radius: 6px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  line-height: 1.75;
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Header ── */
+.site-header {
+  border-bottom: 1px solid var(--color-border);
+  padding: 0 24px;
+  position: sticky;
+  top: 0;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(8px);
+  z-index: 100;
+}
+.site-header-inner {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  gap: 24px;
+}
+.site-title {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-text);
+  text-decoration: none;
+  letter-spacing: -0.015em;
+  flex-shrink: 0;
+}
+.site-title:hover { color: var(--color-accent); }
+
+.site-nav {
+  display: flex;
+  gap: 1.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.site-nav a {
+  color: var(--color-secondary);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.site-nav a:hover, .site-nav a.active { color: var(--color-text); }
+
+/* ── Tag pills ── */
+.tag {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 3px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.tag-blog    { background: var(--color-tag-blog);  color: var(--color-tag-blog-text); }
+.tag-newsletter { background: var(--color-tag-news); color: var(--color-tag-news-text); }
+
+/* ── Back link ── */
+.back-wrap {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 20px 24px 0;
+}
+.back-link {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--color-secondary);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.back-link:hover { color: var(--color-text); }
+
+/* ── Featured image ── */
+.featured-image {
+  max-width: var(--wide-width);
+  margin: 32px auto 0;
+  padding: 0 24px;
+}
+.featured-image img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  display: block;
+}
+
+/* ── Article page ── */
+.article-wrap {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 48px 24px 96px;
+}
+.article-header { margin-bottom: 48px; }
+.article-tag-row { margin-bottom: 14px; }
+.article-title {
+  font-family: var(--font-sans);
+  font-size: clamp(1.9rem, 5vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  margin-bottom: 18px;
+  color: var(--color-text);
+}
+.article-meta {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--color-secondary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.article-meta a {
+  color: var(--color-accent);
+  text-decoration: none;
+  font-size: 0.8rem;
+}
+.article-meta a:hover { text-decoration: underline; }
+
+/* ── Content ── */
+.article-content {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+.article-content > * + * { margin-top: 1.4em; }
+
+.article-content h1,
+.article-content h2,
+.article-content h3,
+.article-content h4,
+.article-content h5,
+.article-content h6 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin-top: 2.2em;
+  margin-bottom: 0.4em;
+  color: var(--color-text);
+}
+.article-content h2 { font-size: 1.5rem; }
+.article-content h3 { font-size: 1.25rem; }
+.article-content h4 { font-size: 1.1rem; }
+
+.article-content a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+}
+.article-content a:hover { color: var(--color-text); }
+
+.article-content blockquote {
+  border-left: 3px solid var(--color-border);
+  padding: 0.25em 0 0.25em 1.25em;
+  color: var(--color-secondary);
+  font-style: italic;
+}
+.article-content blockquote p { margin-top: 0; }
+
+.article-content ul, .article-content ol { padding-left: 1.6em; }
+.article-content li + li { margin-top: 0.35em; }
+
+.article-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  display: block;
+  margin: 1.5em auto;
+}
+.article-content figure { margin: 2em 0; }
+.article-content figcaption {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  text-align: center;
+  margin-top: 0.5em;
+}
+.article-content code {
+  font-family: ui-monospace, 'Courier New', monospace;
+  font-size: 0.875em;
+  background: var(--color-surface);
+  padding: 0.15em 0.4em;
+  border-radius: 3px;
+}
+.article-content pre {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  padding: 1.25rem;
+  border-radius: var(--radius);
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.article-content pre code { background: none; padding: 0; }
+.article-content hr {
+  border: none;
+  border-top: 1px solid var(--color-border);
+  margin: 2.5em 0;
+}
+.article-content table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  font-family: var(--font-sans);
+}
+.article-content th, .article-content td {
+  border: 1px solid var(--color-border);
+  padding: 8px 12px;
+  text-align: left;
+}
+.article-content th { background: var(--color-surface); font-weight: 600; }
+
+/* ── Index hero ── */
+.index-hero {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: 56px 24px 48px;
+  text-align: center;
+}
+.index-hero-name {
+  font-family: var(--font-sans);
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin-bottom: 10px;
+}
+.index-hero-sub {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  color: var(--color-secondary);
+  max-width: 560px;
+  margin: 0 auto 20px;
+  line-height: 1.5;
+}
+.index-hero-counts {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--color-secondary);
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+.index-hero-link {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--color-accent);
+  text-decoration: none;
+}
+.index-hero-link:hover { text-decoration: underline; }
+
+/* ── Filter bar ── */
+.filter-bar {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 20px 24px 0;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-family: var(--font-sans);
+  flex-wrap: wrap;
+}
+.filter-btn {
+  padding: 5px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  background: none;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-secondary);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.filter-btn:hover { border-color: var(--color-accent); color: var(--color-accent); }
+.filter-btn.active { background: var(--color-text); color: #fff; border-color: var(--color-text); }
+
+/* ── Index list ── */
+.index-main {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 40px 24px 96px;
+}
+.year-section { margin-bottom: 48px; }
+.year-section[hidden] { display: none; }
+.year-heading {
+  font-family: var(--font-sans);
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--color-text);
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.year-count {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--color-secondary);
+}
+.post-list { list-style: none; }
+.post-item {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: baseline;
+  gap: 12px 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.post-item:last-child { border-bottom: none; }
+.post-title {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  min-width: 0;
+}
+.post-title a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+.post-title a:hover {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.post-date {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  white-space: nowrap;
+}
+
+/* ── About page ── */
+.about-wrap {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 56px 24px 96px;
+}
+.about-wrap h1 {
+  font-family: var(--font-sans);
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin-bottom: 32px;
+  line-height: 1.2;
+}
+.about-content {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+.about-content > * + * { margin-top: 1.4em; }
+.about-content a { color: var(--color-accent); }
+.about-content a:hover { text-decoration: underline; }
+.about-content p:last-child { font-style: italic; color: var(--color-secondary); }
+
+/* ── Footer ── */
+.site-footer {
+  border-top: 1px solid var(--color-border);
+  padding: 28px 24px;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+}
+.site-footer a { color: var(--color-secondary); }
+.site-footer a:hover { color: var(--color-text); }
+
+/* ── Embedded content notice ── */
+.embed-notice {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  font-style: italic;
+  padding: 8px 12px;
+  border: 1px dashed var(--color-border);
+  border-radius: 4px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+  .site-nav { gap: 1rem; font-size: 0.8rem; }
+  .post-item {
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+  }
+  .post-date { grid-row: 2; grid-column: 1; }
+  .post-item .tag { grid-row: 1; grid-column: 2; }
+}
+
+/* ── Skip link (accessibility) ── */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.skip-link:focus {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  padding: 10px 18px;
+  background: var(--color-text);
+  color: #fff;
+  border-radius: var(--radius);
+  z-index: 9999;
+  text-decoration: none;
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-title" href="../index.html">Vicky Teinaki</a>
+    <nav class="site-nav" aria-label="Site navigation">
+      <a href="../index.html">All posts</a>
+      <a href="../about-vicky.html">About Vicky</a>
+      <a href="../about.html">About this archive</a>
+    </nav>
+  </div>
+</header>
+<div class="back-wrap">
+  <a class="back-link" href="../index.html">&#8592; All posts</a>
+</div>
+
+<div class="featured-image"><img src="../images/4dd50457282310.jpeg" alt="" loading="lazy"></div>
+<main id="main-content" class="article-wrap">
+  <header class="article-header">
+    <div class="article-tag-row"><span class="tag tag-blog">Blog</span></div>
+    <h1 class="article-title">Editorially: First Look</h1>
+    <div class="article-meta">
+      <time>4 April 2013</time>
+      <span>&middot;</span>
+      <a href="https://www.vickyteinaki.com/blog/editorially-first-look/" target="_blank" rel="noopener">View original &#8599;</a>
+    </div>
+  </header>
+  <div class="article-content">
+<div class="single-content gh-content gh-canvas">
+<!--kg-card-begin: html--><p><em>Update June 2014: Editorially was shut down at the end of May. However, all other services mentioned in this blog post are still working.</em></p>
+<p>There’s been a recent upsurge in apps and services for writing and document authoring.</p>
+<p>So far, we have</p>
+<ul>
+<li>solo writing environments: be they hard-core systems such as <a href="http://www.literatureandlatte.com/scrivener.php?ref=vickyteinaki.com">Scrivener</a>, or ‘just-write’ programs like <a href="http://www.iawriter.com/mac/?ref=vickyteinaki.com">IA Writer</a> or Omwriter</li>
+<li>collaborative authoring tools such as <a href="http://basecamp.com/?ref=vickyteinaki.com">Basecamp</a>, <a href="http://google.com/docs?ref=vickyteinaki.com">Google Docs</a>, and <a href="http://evernote.com/?ref=vickyteinaki.com">Evernote</a>. They’re useful but horrid to write in, do referencing, or anything particularly writerly, and</li>
+<li>Microsoft Word, which for all of its issues is great for reviewing and sharing.</li>
+</ul>
+<p>(Thanks <a href="http://twitter.com/mikepress?ref=vickyteinaki.com">Mike Press</a> for putting it so clearly!)</p>
+<p>But what about actually doing proper online writing and collaboration? For a lot of us that work a lot writing online, documents often end up with a lot of roundtripping. It might start in Google Docs, then WordPress or Word. Or be an Evernote collection moved into Scrivener.</p>
+<p>The new Beta <a href="http://editorially.com/?ref=vickyteinaki.com">Editorially</a> is explictly aimed at filling this niche. As the site is in beta and invitation only, for many people this is pretty much behind a curtain. What was there?</p>
+<h2><span id="trying-it-out">Trying it out</span></h2>
+<p>Given that Editorially is meant to be collaborative (and that a number of people I know do a lot of writing both on and offline), I asked on twitter for people interested to try collaborating on a document. (The invite for Editorially allows you to add three others, which is just enough to get a<br/>
+feel for what would happen). <a href="http://twitter.com/christianp?ref=vickyteinaki.com">Christian Perfect</a> and <a href="http://twitter.com/mikepress?ref=vickyteinaki.com">Mike Press</a> offered to try it out.</p>
+<!--kg-card-end: html--><img alt="Reviewing panel" class="kg-image" height="375" loading="lazy" src="../images/a5171283a63271.png" width="322"/><figcaption>The reviewing team</figcaption><!--kg-card-begin: markdown--><p>Incidentally, they were able to come at it from different angles as well, as Christian is involved with a number of <a href="http://aperiodical.com/?ref=vickyteinaki.com">online magazines</a> and educational resources, and Mike has written a number of co-authored books (and even has <a href="http://mikepress.wordpress.com/working-tools/?ref=vickyteinaki.com">a section on his own website dedicated to working tools</a>).</p>
+<h3><span id="how-we-currently-work">How we currently work</span></h3>
+<p>I’ve been involved with both editing articles for an online magazine, and writing academic papers jumping between a laptop and a desktop at home. I therefore try to keep as much as possible online rather than deal with versioning issues. My standard system with co-authored online articles involves starting on Google Docs before moving to WordPress. When it comes to writing, I start in IA Writer and then move to Word or Scrivener.</p>
+<p>Mike Press’s <a href="http://mikepress.wordpress.com/working-tools/?ref=vickyteinaki.com">system for writing</a> similarly involves lots of different modes:</p>
+<blockquote><p>Currently I use IAWriter and Evernote to pull notes together and to gather ideas. These I pull into Scrivener, along with other more detailed research material. The draft gets puts together there. Working with a co-author, I’ll import the draft into Word and send it the document to them. They will review and edit in Word. Then I’ll pull it back into Scrivener. It’s a damned clunky system. But it works.</p></blockquote>
+<h3><span id="look-and-feel-lovely">Look and Feel: Lovely</span></h3>
+<p>One of the team behind Editorially is legendary designer <a href="http://jasonsantamaria.com/?ref=vickyteinaki.com">Jason Santa Maria</a>, so it’s not surprising that the interface is as beautiful to write with as IA writer.</p><!--kg-card-end: markdown--><img alt="" class="kg-image" height="952" loading="lazy" sizes="(min-width: 720px) 720px" src="../images/bd679b75771956.png" width="1087"/><!--kg-card-begin: markdown--><p>However …</p>
+<h3><span id="a-lost-in-space-interface">A Lost in Space Interface</span></h3>
+<p>If there’s one issue with the site at present, it’s that it’s a little <em>too</em> clean and tidy. It’s taken a few hours of investigation to find a lot of features, and this process was repeated when I invited others to collaborate.<br/>
+Here are some examples:</p>
+<ul>
+<li><del><strong>Word count</strong>: appears at first to be missing. This was quite rightly a deal breaker for Mike: “like caring about the craft of quality tailoring, but not providing your tailors with measuring tapes.” However, it turns out that if you click on the title at the top of the page you get the word (and character) count.That’s great once you know it, but I doubt that anyone would click there unless you were trying to change the document title. Speaking of which….</del><!--kg-card-end: markdown--><img alt="" class="kg-image" height="85" loading="lazy" src="../images/1c4d3cfa61bd5d.png" width="645"/><figcaption>Where&amp;#8217;s the word count? Oh, there, when you click on the title.</figcaption><!--kg-card-begin: markdown--><p>[EDIT 6 APRIL: this has been fixed, as the word count is now available on the right and side of the page under a Google account-like cog icon]</p><!--kg-card-end: markdown--><!--kg-card-begin: markdown--><p>
+<strong>Posts don’t always lead to the edit page</strong> (though clicking on the pencil edit button will get you there). This is probably because of its focus on editing and collaborating rather than just writing.</p>
+<p>There are also a few other hidden features that aren’t immediately obvious:</p>
+<ul>
+<li>Saving is automatic, but there is an option to save with a comment (save with note under the clock icon, or Ctrl+Alt+S).</li>
+<li>Under this is also a version view (see below).</li>
+</ul>
+<h3><span id="formatting-markdown-or-bust">Formatting: Markdown or Bust</span></h3>
+<p>Editorially uses a stripped down version of Markdown. And no other options. I’ve got into using Markdown as of late as I get involved with Wikipedia (and I’d argue that their version of formatting is even weirder). However, as Mike pointed out, a lot of writers don’t necessarily want to use Markdown:</p>
+<blockquote><p><strong>Markdown</strong> Come on? Are you serious? This takes me WAY back to the days of Wordstar (yes, really I’m that old). With all that clunky formatting, typewriters were still giving Wordstar a run for its money. This is 2013: I don’t want, need or will use a markdown cheatsheet. The company tries to sell me the idea that “markdown matters”. Sorry. I’m a writer; it matters not one iota to me.</p></blockquote>
+<!--kg-card-end: markdown--><img alt="" class="kg-image" height="235" loading="lazy" sizes="(min-width: 720px) 720px" src="../images/d9c20caf96ec0c.png" width="753"/><!--kg-card-begin: markdown--><p>Conversely, for those that really use Markdown or other HTML based writing, the formatting is pretty stripped back. Christian tested the various options available (it turns out the only markdown that works that isn’t on the cheatsheet is the *** for a hr tag). While some of those tags are arguably presentation formatting only, it’d be nice to be able to do things like tables.</p>
+<p>[ADDENDUM: one thing that a lot of bloggers will attest to his how annoying it is to add interesting links and check they’re correct. In adding all the links for this piece I realised how useful the Editorially system was as it’s easy to both add and check links. Once you get the syntax correct.]</p>
+<h3><span id="versioning-think-wordpress-not-google-docs">Versioning: Think WordPress, not Google Docs</span></h3>
+<p>While Editorially ‘just saves’ like Google Docs and other cloud based systems, it also allows you to save with version notes. (Admittedly, you do have to make a little bit of effort to do this, but it’s no big thing).
+</p><p>One nice feature of the site is a visual timeline of changes (something that has always been a bit of a pain with Mediawiki, WordPress, and Google Docs).</p><!--kg-card-end: markdown--><img alt="" class="kg-image" height="390" loading="lazy" src="../images/27316c6c86f94a.png" width="619"/><figcaption>Editorial formatting options. The only other option is ** for a line rule (and I found that the ordered list didn&amp;#8217;t work!)</figcaption><!--kg-card-begin: markdown--><p>Immediately a few issues came up:</p>
+<!--kg-card-end: markdown--><img alt="" class="kg-image" height="458" loading="lazy" sizes="(min-width: 720px) 720px" src="../images/bbf63880cfbb81.png" width="1352"/><!--kg-card-begin: markdown--><p>As it turns out, when you collaborate with others, <strong>only one person can edit at a time</strong>. This makes it more like WordPress than Google Docs, and is a bit of a pain as you have to ask for permission when it comes to editing a document. Basically, at present, this is more like passing around a Word document than using an online one.</p>
+<!--kg-card-end: markdown--><img alt="" class="kg-image" height="976" loading="lazy" sizes="(min-width: 720px) 720px" src="../images/5cd305b3f34181.png" width="827"/><figcaption>Editing with others</figcaption><!--kg-card-begin: markdown--><p>
+    We all noticed that there was <strong>no option for inline comments</strong> (certainly if you’re working remotely it’s useful to be able to at least query various parts of writing without actually changing them). It also seems at present that any person given a reviewing role is given read-only rights, and can’t even leave save comments.</p><!--kg-card-end: markdown--><img alt="" class="kg-image" height="1059" loading="lazy" sizes="(min-width: 720px) 720px" src="../images/e8758919d27962.png" width="1273"/><figcaption>Comments are available, but not inline</figcaption><!--kg-card-begin: markdown--><h2><span id="import-and-export">Import and Export</span></h2>
+<p>Both Christian and Mike picked up on the <strong>lack of export options</strong> (right now it’s only Markdown and HTML). As Mike wrote: “That simply doesn’t work for me – and I can’t think of any serious writer for whom it would work. The text is trapped.”. Christian conversely noted that for people working online (e.g. wanting to copy the text over to a website CMS) there’s no copy option as you have to download and then upload. Import is pretty similar as well, markdown or HTML.</p><!--kg-card-end: markdown--><img alt="" class="kg-image" height="400" loading="lazy" src="../images/a1cf1c602f07f1.png" width="578"/><figcaption>Import and export options</figcaption><!--kg-card-begin: markdown--><p>I also found in the process of moving the text over with HTML that not all the formatting works: namely, I had to redo all of my list items in HTML, which isn’t a deal breaker but a bit of a pain.</p><!--kg-card-end: markdown--><img alt="" class="kg-image" height="1033" loading="lazy" sizes="(min-width: 720px) 720px" src="../images/af1df3e58c7d75.png" width="824"/><figcaption>HTML output</figcaption><!--kg-card-begin: markdown--><h2><span id="an-alternative-draft">An Alternative: Draft</span></h2>
+<p>The closest comparison to Editorially at present is the free-to-use <a href="http://draftin.com/?ref=vickyteinaki.com">Draft</a>. This site’s strategy for editing is like programs such as Git or Mercurial: when given a link, you work on your own version, then request the owner to merge the changes. It still has more friction than Google Docs, but is less painful than Editorially. It also allows for more options in regards to exporting (including for WordPress). At present, if you’re working on an online article to a deadline, it might be worth looking at Draft (or Google Docs) rather than Editorially.</p>
+<h2><span id="final-thoughts">Final Thoughts</span></h2>
+<p>Editorially has clearly identified a niche that has yet to be filled: collaborative online authoring for serious articles.</p>
+<!--kg-card-end: markdown--><img alt="" class="kg-image" height="637" loading="lazy" sizes="(min-width: 720px) 720px" src="../images/13b80f06ccb796.png" width="756"/><figcaption>The status system looks interesting, though it doesn’t change functionality as of yet.</figcaption><!--kg-card-begin: markdown--><p>However, it is still most certainly early days (as their team notes, they’re still very much in progress, and as the quick try out from Mike, Christian and I showed that it’s not there yet for either book writing or online articles. From our informal review, I’d suggest three things that Editorially needs in order to start being more useful:</p>
+<ul>
+<li>Better findability for the available tools (particularly word count)</li>
+<li>Better commenting systems, particularly inline comments</li>
+<li>Wider options for getting the text out of the site, both for book writing and online writing.</li>
+<li>Depending on the market they choose to aim at, it’ll also be interesting to see whether they enforce Markdown only formatting.</li>
+</ul>
+<p>Personally, as someone who does like Markdown, the convenience of writing online and pure joy of the interface means that I’ll probably try and write a fair bit of my thesis in it (and use it instead of IA Writer). When it comes to collaboration, Google Docs is still probably my go-to, but I’ll be keeping a close eye on how the product develops .</p>
+<p><em>Thanks to Christian and Mike for their input.</em></p><!--kg-card-end: markdown-->
+</li></ul></div>
+  </div>
+</main>
+<footer class="site-footer">
+  <p>Archived from <a href="https://www.vickyteinaki.com" target="_blank" rel="noopener">vickyteinaki.com</a>
+  &mdash; all writing by Vicky Teinaki</p>
+</footer>
+<script async src="https://scripts.withcabin.com/hello.js"></script>
+</body>
+</html>

@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Culture Code 1.1 — Vicky Teinaki</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --color-bg: #ffffff;
+  --color-text: #1a1a1a;
+  --color-secondary: #6b7280;
+  --color-border: #e5e7eb;
+  --color-accent: #4b6285;
+  --color-surface: #f9fafb;
+  --color-tag-blog: #dbeafe;
+  --color-tag-blog-text: #1e40af;
+  --color-tag-news: #fce7f3;
+  --color-tag-news-text: #9d174d;
+  --font-sans: 'Mulish', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
+  --content-width: 720px;
+  --wide-width: 1040px;
+  --radius: 6px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  line-height: 1.75;
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Header ── */
+.site-header {
+  border-bottom: 1px solid var(--color-border);
+  padding: 0 24px;
+  position: sticky;
+  top: 0;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(8px);
+  z-index: 100;
+}
+.site-header-inner {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  gap: 24px;
+}
+.site-title {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-text);
+  text-decoration: none;
+  letter-spacing: -0.015em;
+  flex-shrink: 0;
+}
+.site-title:hover { color: var(--color-accent); }
+
+.site-nav {
+  display: flex;
+  gap: 1.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.site-nav a {
+  color: var(--color-secondary);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.site-nav a:hover, .site-nav a.active { color: var(--color-text); }
+
+/* ── Tag pills ── */
+.tag {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 3px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.tag-blog    { background: var(--color-tag-blog);  color: var(--color-tag-blog-text); }
+.tag-newsletter { background: var(--color-tag-news); color: var(--color-tag-news-text); }
+
+/* ── Back link ── */
+.back-wrap {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 20px 24px 0;
+}
+.back-link {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--color-secondary);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.back-link:hover { color: var(--color-text); }
+
+/* ── Featured image ── */
+.featured-image {
+  max-width: var(--wide-width);
+  margin: 32px auto 0;
+  padding: 0 24px;
+}
+.featured-image img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  display: block;
+}
+
+/* ── Article page ── */
+.article-wrap {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 48px 24px 96px;
+}
+.article-header { margin-bottom: 48px; }
+.article-tag-row { margin-bottom: 14px; }
+.article-title {
+  font-family: var(--font-sans);
+  font-size: clamp(1.9rem, 5vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  margin-bottom: 18px;
+  color: var(--color-text);
+}
+.article-meta {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--color-secondary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.article-meta a {
+  color: var(--color-accent);
+  text-decoration: none;
+  font-size: 0.8rem;
+}
+.article-meta a:hover { text-decoration: underline; }
+
+/* ── Content ── */
+.article-content {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+.article-content > * + * { margin-top: 1.4em; }
+
+.article-content h1,
+.article-content h2,
+.article-content h3,
+.article-content h4,
+.article-content h5,
+.article-content h6 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin-top: 2.2em;
+  margin-bottom: 0.4em;
+  color: var(--color-text);
+}
+.article-content h2 { font-size: 1.5rem; }
+.article-content h3 { font-size: 1.25rem; }
+.article-content h4 { font-size: 1.1rem; }
+
+.article-content a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+}
+.article-content a:hover { color: var(--color-text); }
+
+.article-content blockquote {
+  border-left: 3px solid var(--color-border);
+  padding: 0.25em 0 0.25em 1.25em;
+  color: var(--color-secondary);
+  font-style: italic;
+}
+.article-content blockquote p { margin-top: 0; }
+
+.article-content ul, .article-content ol { padding-left: 1.6em; }
+.article-content li + li { margin-top: 0.35em; }
+
+.article-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  display: block;
+  margin: 1.5em auto;
+}
+.article-content figure { margin: 2em 0; }
+.article-content figcaption {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  text-align: center;
+  margin-top: 0.5em;
+}
+.article-content code {
+  font-family: ui-monospace, 'Courier New', monospace;
+  font-size: 0.875em;
+  background: var(--color-surface);
+  padding: 0.15em 0.4em;
+  border-radius: 3px;
+}
+.article-content pre {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  padding: 1.25rem;
+  border-radius: var(--radius);
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.article-content pre code { background: none; padding: 0; }
+.article-content hr {
+  border: none;
+  border-top: 1px solid var(--color-border);
+  margin: 2.5em 0;
+}
+.article-content table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  font-family: var(--font-sans);
+}
+.article-content th, .article-content td {
+  border: 1px solid var(--color-border);
+  padding: 8px 12px;
+  text-align: left;
+}
+.article-content th { background: var(--color-surface); font-weight: 600; }
+
+/* ── Index hero ── */
+.index-hero {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: 56px 24px 48px;
+  text-align: center;
+}
+.index-hero-name {
+  font-family: var(--font-sans);
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin-bottom: 10px;
+}
+.index-hero-sub {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  color: var(--color-secondary);
+  max-width: 560px;
+  margin: 0 auto 20px;
+  line-height: 1.5;
+}
+.index-hero-counts {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--color-secondary);
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+.index-hero-link {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--color-accent);
+  text-decoration: none;
+}
+.index-hero-link:hover { text-decoration: underline; }
+
+/* ── Filter bar ── */
+.filter-bar {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 20px 24px 0;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-family: var(--font-sans);
+  flex-wrap: wrap;
+}
+.filter-btn {
+  padding: 5px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  background: none;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-secondary);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.filter-btn:hover { border-color: var(--color-accent); color: var(--color-accent); }
+.filter-btn.active { background: var(--color-text); color: #fff; border-color: var(--color-text); }
+
+/* ── Index list ── */
+.index-main {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 40px 24px 96px;
+}
+.year-section { margin-bottom: 48px; }
+.year-section[hidden] { display: none; }
+.year-heading {
+  font-family: var(--font-sans);
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--color-text);
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.year-count {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--color-secondary);
+}
+.post-list { list-style: none; }
+.post-item {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: baseline;
+  gap: 12px 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.post-item:last-child { border-bottom: none; }
+.post-title {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  min-width: 0;
+}
+.post-title a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+.post-title a:hover {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.post-date {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  white-space: nowrap;
+}
+
+/* ── About page ── */
+.about-wrap {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 56px 24px 96px;
+}
+.about-wrap h1 {
+  font-family: var(--font-sans);
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin-bottom: 32px;
+  line-height: 1.2;
+}
+.about-content {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+.about-content > * + * { margin-top: 1.4em; }
+.about-content a { color: var(--color-accent); }
+.about-content a:hover { text-decoration: underline; }
+.about-content p:last-child { font-style: italic; color: var(--color-secondary); }
+
+/* ── Footer ── */
+.site-footer {
+  border-top: 1px solid var(--color-border);
+  padding: 28px 24px;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+}
+.site-footer a { color: var(--color-secondary); }
+.site-footer a:hover { color: var(--color-text); }
+
+/* ── Embedded content notice ── */
+.embed-notice {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  font-style: italic;
+  padding: 8px 12px;
+  border: 1px dashed var(--color-border);
+  border-radius: 4px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+  .site-nav { gap: 1rem; font-size: 0.8rem; }
+  .post-item {
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+  }
+  .post-date { grid-row: 2; grid-column: 1; }
+  .post-item .tag { grid-row: 1; grid-column: 2; }
+}
+
+/* ── Skip link (accessibility) ── */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.skip-link:focus {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  padding: 10px 18px;
+  background: var(--color-text);
+  color: #fff;
+  border-radius: var(--radius);
+  z-index: 9999;
+  text-decoration: none;
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-title" href="../index.html">Vicky Teinaki</a>
+    <nav class="site-nav" aria-label="Site navigation">
+      <a href="../index.html">All posts</a>
+      <a href="../about-vicky.html">About Vicky</a>
+      <a href="../about.html">About this archive</a>
+    </nav>
+  </div>
+</header>
+<div class="back-wrap">
+  <a class="back-link" href="../index.html">&#8592; All posts</a>
+</div>
+
+<div class="featured-image"><img src="../images/4dd50457282310.jpeg" alt="" loading="lazy"></div>
+<main id="main-content" class="article-wrap">
+  <header class="article-header">
+    <div class="article-tag-row"><span class="tag tag-blog">Blog</span></div>
+    <h1 class="article-title">Culture Code 1.1</h1>
+    <div class="article-meta">
+      <time>6 September 2012</time>
+      <span>&middot;</span>
+      <a href="https://www.vickyteinaki.com/blog/culture-code-11/" target="_blank" rel="noopener">View original &#8599;</a>
+    </div>
+  </header>
+  <div class="article-content">
+<div class="single-content gh-content gh-canvas">
+<!--kg-card-begin: markdown--><p>Earlier this year, a series of workshops and finally a hack day brought together designers, developers, digital technologists and cultural institutions to see how they could collaborate with data. This evening, past the stuffed animals in Great North Museum, a series of speakers reflected on their experiences with <a href="http://www.culturecode.co.uk/?ref=vickyteinaki.com">Culture Code</a> and how the event could move forward in the near future.</p>
+<p>New Culture Code organiser Joeli Brearley welcomed the audience here, as well as the badge system.</p><!--kg-card-end: markdown--><img alt="Presenting at the initiative - who am I with colours" class="kg-image" height="438" loading="lazy" src="../images/cf7d2e7a95ede3.png" width="560"/><!--kg-card-begin: markdown--><p>She also explained to those new to the technology world that contrary to popular usage, ‘hacks’ are not about doing things that are illegal instead about ‘playful cleverness’. Culture Code One was about getting cultural organisations to ‘liberate’ their data for developers to play with. The initiative took to heart the statement by Tony Hall about data:</p>
+<blockquote><p>“People are over-optimistic about future commercial value (of their data) and not excited enough about present public value.”<br/>
+Tony Hall, Royal Opera House</p></blockquote>
+<h2><span id="james-rutherford-wedding-tales-and-amy-golding-theatre-auracaria-the-designer-and-the-culture-institution">James Rutherford (Wedding Tales) and Amy Golding (Theatre Auracaria): the Designer and the Culture Institution</span></h2>
+<p><a href="http://weddingtales.co.uk/?ref=vickyteinaki.com">James Rutherford</a> and <a href="http://www.companytsu.co.uk/?ref=vickyteinaki.com">Amy Golding</a> gave the richest description of what can happen at the Hackday. Their hack <a href="http://adayofhope.co.uk/?ref=vickyteinaki.com">A Day of Hope</a> won the overall award and has had a lot of interest since.</p><!--kg-card-end: markdown--><img alt="The Hope Culture code hack" class="kg-image" height="483" loading="lazy" src="../images/26c2bf77d70408.png" width="560"/><!--kg-card-begin: html--><p>Golding is a self declared non-technie—”I don’t play video games, didn’t have a mobile till 2003″—and had never really seen how to get technology involved with her work at Poverty Child UK. However, when she came along to the initial Salon evenings, she was surprised as the scope of hacks (arduino jewelley) and practicality (user tools), and inspired by Jer Thorp’s talk to get involved.</p>
+<p>She brought along child poverty data along (132k or 24% NE children live in poverty) and photos (from over 10k disposable cameras), and scripts from a play called ‘Hope’s Diary’, which she didn’t think of as data until she told James and co about it and they showed interest.</p>
+<p>While she found the first few hours of Culture Code a little awkward “it felt like a strang dating game, where you hung out at the bar and waited for someone to show interest in your data” James and some others thought that her data was interesting (and had also wanted to play around with gaming). They did a lot of planning, “we didn’t start coding until 1/3 of a way through and planned instead”.</p>
+<p>The game used the script and social media tools to explore what it is like to be a young impoverished child.  They also had fun with some of the  mini puzzles (“We had these images … it was 5 in the morning and we were getting dazed”).</p>
+<p>Golding felt it was a true collaboration: she stayed through the night, ‘though I did get a few hours sleep” and was happy to be part of the conversations “and keep their energy up, even if I couldn’t do code”. She wanted work that was emotive but not didactic, so was very happy with the team and the output.</p>
+<p>She’s now less afraid of digital and sees how it can help provide a legacy since her play work is often ephemeral. The project is in talks to further it, and she’s become involved in performance using technology live.</p>
+<blockquote><p>“It leaves me thirsty for more digital work in the future”.</p></blockquote>
+<p>Rutherford was happy to be involved with something different “it’s an exhilarating thing to work with some data and some people under time pressure”. He’s had commercial and academic interest from the project, and had the knock on effect of now being part of a wider professional community than just a developer and designer one. He urged designers and data providers to get involved as they all might be surprised with the results.</p>
+<h2><span id="john-hill-a-journalist8217s-perspective">John Hill: A Journalist’s Perspective</span></h2>
+<p>“I’m that elusive white badge group … a journalist”</p>
+<p>As a journalist, <a href="http://www.betarocket.co.uk/?ref=vickyteinaki.com">Hill</a> really enjoyed Culture Code as it brought a new group of people together (which has been developing in Newcastle but hasn’t been obvious until now).  He gets frustrated when people shut off from technology that doesn’t seem to be for them, so cheers for how Culture Code helps people be creative and explore interesting projects.</p>
+<p>Hill is optimistice about the future of Culture Code: he sees it as the beginning of encouraging people to work together and culture and the as being separate disciplines. “Culture code is just the start”.</p>
+<h2><span id="sally-lockey-and-katherine-pearson-flo-culture-cultural-practice">Sally Lockey and Katherine Pearson (Flo Culture):  Cultural Practice</span></h2>
+<p>As part of culture research organization <a href="http://www.flo-culture.com/?ref=vickyteinaki.com">Flo Culture</a>, Lockey and Pearson found that Culture Code came at just the right time as they were looking at ways to inform cultural practice. It gave them confidence to get involved in the the community and carry out projects such as ‘State of the Nation Report for the NE’, where “we Realised that data shouldn’t just be in written form” and sought out data visualization companies. And the Memory Box project (an ipad app and learning resource for older learners to help learn about digital).</p>
+<h2><span id="mike-hirst-das-360-passing-the-code-on">Mike Hirst (DAS-360): Passing the Code On</span></h2>
+<p><a href="http://www.das360.net/?ref=vickyteinaki.com">Hurst</a> has been involved in this type of community for a while, and not only provided a data set on music</p>
+<p>“we need to create spaces for ourselves to just play with data. It can be completely useless”. He suggests that the most dry data can give you rhythms and patterns to play with. His hack looked at railroad paths, and turned the patterns into music (the opposite of usually cataloging music). The repetitive nature of rail travel made it oddly compelling. He also found that the result inadvertently gave a sense of a list past “a simple and playful approach to working with data”. He’s found artists he’s talked to about since have been intrigued with the possibities, and urges creative practitioners to get together with coders. He would live to pass on his “three lines of simple code that anyone could write if they knew what they were doing”.</p>
+<h2><span id="tom-higham-flow-trigger-shift-and-bettina-nissen-bettina-nissen-design-the-afterlife-of-a-hack">Tom Higham (~Flow, Trigger Shift) and Bettina Nissen (Bettina Nissen Design): The Afterlife of a Hack</span></h2>
+<p><a href="http://www.bettinanissen.com/?ref=vickyteinaki.com">Bettina Nissen,</a> a product designer/jeweller by trade (“I’m not a geek”), looked through the data on Saturday after doing some workshops and was intrigued by the <a href="http://home.flowmill.org/gallery?ref=vickyteinaki.com">Flow Mill</a> data from Tom Higham and his fellow Flow Project members. After “having a bit of a sleep” she came up with the idea of data generated CAD.</p>
+<p>As her coding wasn’t at that level, she presented the idea at the end, did some proof of concepts a few weeks later, and started talking to Culturelab to see if they could carry it on. Their response: “why don’t you do a PhD about it?”. She successfully applied to do it under a new Digital Humanities project, and is going to use the time to explore the project as well as learn more about coding such as Processing.</p>
+<h2><span id="mark-dobson-tyneside-cinema-with-great-data-comes-great-responsibility">Mark Dobson (Tyneside Cinema): With Great Data Comes Great Responsibility</span></h2>
+<p>“We didn’t bring the right stuff”.  As a data curator, Dobson realised that it wasn’t about just bringing along numbers to crunch, what was important was data that “helped tell a story, provided narrative”. He hopes more people will get involved in the future.</p>
+<h2><span id="lara-robinson-digital-rd-for-the-arts-looking-to-the-future">Lara Robinson (Digital R&amp;D for the Arts): Looking To The Future</span></h2>
+<p>Robinson brought the audience’s attention to a new Arts Council initiative to bring together cultural institutions, technologists and researchers/research teams. It’s being funded until December 2013 but will have rolling funds so is worth getting in quick (especially since she “looked at the researchers for the NE and saw three”. More information is available at <a href="http://artsdigitalrnd.org.uk/?ref=vickyteinaki.com">artsdigitalrnd.org.uk</a> or #artsdigital</p>
+<h2><span id="joeli-brearley-culture-code-wading-through-the-muddy-waters-of-the-digital-community">Joeli Brearley (Culture Code): Wading Through the Muddy Waters of the Digital Community</span></h2>
+<p>Jolie reflected on her personal experiences with both culture code and the digital community in general. Through taking to digital technologists she “managed to wade through the muddy water” to the point that she knows what’s possible and knows who to talk to, and believes that if others go through the same journey we’ll have a truly vibrant digital community here in Newcastle.</p>
+<h2><span id="culture-code-next-steps">Culture Code: Next Steps</span></h2>
+<p>Culture Code will be doing the following things in the future:</p>
+<ul>
+<li><strong>Hack </strong>(i.e. another culture code)</li>
+<li><strong>Working collaboratively with makers</strong> (Alistair is doing a number of workshops)</li>
+<li><strong>Nurture the community </strong>(the first of its kind in the NE, possibly the UK) through regular talks and a portal</li>
+<li><strong>Research</strong>: there’s an opportunity for a Culture Code Manchester.</li>
+</ul>
+<h2><span id="sonic-experiment">Sonic Experiment</span></h2>
+<p>We were also treated to a live demo. The blurb for it summed it up pretty well:</p>
+<blockquote><p><strong>Ed Carter</strong> (<a href="http://culturecode.us1.list-manage2.com/track/click?u=4d73489b2a8e497f8fa9ce954&amp;id=11daae0a95&amp;e=96c2d0d7f0&amp;ref=vickyteinaki.com" target="_blank">~Flow</a>, <a href="http://culturecode.us1.list-manage.com/track/click?u=4d73489b2a8e497f8fa9ce954&amp;id=53c20f2009&amp;e=96c2d0d7f0&amp;ref=vickyteinaki.com" target="_blank">Winter North Atlantic</a>) and <strong><a href="http://culturecode.us1.list-manage.com/track/click?u=4d73489b2a8e497f8fa9ce954&amp;id=ad602a2afa&amp;e=96c2d0d7f0&amp;ref=vickyteinaki.com" target="_blank">Matt Jarvis</a></strong> have created a new audio/visual interpretation of wildlife sightings data from the <a href="http://culturecode.us1.list-manage.com/track/click?u=4d73489b2a8e497f8fa9ce954&amp;id=cc5c87fe72&amp;e=96c2d0d7f0&amp;ref=vickyteinaki.com" target="_blank">EYE Project,</a> building on their combined interests of 1970s synths,1980s computers, and robot voices. Mapping the sightings, and using the geographical coordinates of each one, they have developed a synthesiser that builds unique melodies from each location. Each digit in the longitude and latitude relates to a specific pitch, playing the notes in sequence. Any sighting can be triggered independently to control the melody. Another layer of audio reflects their passion for the most popular (yet inefficient) method of data transfer – talking. By turning the full data set directly into over 26 hours of synthesised speech, the changing amplitude of the speech is then used to control the pitch of a second melody.Their aim is to create an instrument that operates like a layered code, whereby the data could still theoretically be recovered from the resulting sounds in a usable form.</p></blockquote>
+<p>The data set was somewhat arbitrary (they just needed info that had geostationary), as was the method “we used Google Maps… now I know a lot of JavaScript!”. Their code converted the data into sine waves (96 different tones) using latitude from London for tone (0.0 is middle A, 0.1 is Bflat), and longitude from the Equator to make the scale for a melody. They like the idea of the data being retranslatable: “we can play a melody of the data, and then convert it back”.</p><!--kg-card-end: html--><img alt="Group of people" class="kg-image" height="424" loading="lazy" src="../images/a2717eaf6ed0aa.png" width="560"/><figcaption>The Culture Code group</figcaption><!--kg-card-begin: markdown--><p>The text to speech aspect had some interesting effects, namely that despite it being simple, it’s data intensive: the sound file converted from the data was 26 hours long!</p>
+<p>Echoing the comments in earlier talks about hacks being a form of play, Carter and Jarvis didn’t have a set solution in mind while making the work “we didn’t know what we were going to do with the dataset, we just knew that we wanted to create something interesting”.</p>
+<p>And, as with everything, it takes effort for something to look easy: “we’ve tried to make it simple … which has taken ages”.</p>
+<h2><span id="final-notes">Final Notes</span></h2>
+<p>What kept coming through in the talks was how relationships were built up, both at the early discussion evenings, and in interest in projects after the hack. I’d say the Bettina’s ‘I came up with an idea and ended up doing a PhD’ the best story of the night, but the commercial opportunities that also came up were also heartening and generally a compelling reason to get involved.</p>
+<!--kg-card-end: markdown-->
+</div>
+  </div>
+</main>
+<footer class="site-footer">
+  <p>Archived from <a href="https://www.vickyteinaki.com" target="_blank" rel="noopener">vickyteinaki.com</a>
+  &mdash; all writing by Vicky Teinaki</p>
+</footer>
+<script async src="https://scripts.withcabin.com/hello.js"></script>
+</body>
+</html>

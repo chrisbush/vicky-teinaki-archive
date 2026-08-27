@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Vicky Teinaki</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --color-bg: #ffffff;
+  --color-text: #1a1a1a;
+  --color-secondary: #6b7280;
+  --color-border: #e5e7eb;
+  --color-accent: #4b6285;
+  --color-surface: #f9fafb;
+  --font-sans: 'Mulish', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
+  --content-width: 720px;
+  --wide-width: 1040px;
+  --radius: 6px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  line-height: 1.75;
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Skip link ── */
+.skip-link {
+  position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden;
+  font-family: var(--font-sans); font-size: 0.875rem; font-weight: 600;
+}
+.skip-link:focus {
+  position: fixed; top: 12px; left: 12px; width: auto; height: auto; overflow: visible;
+  padding: 10px 18px; background: var(--color-text); color: #fff;
+  border-radius: var(--radius); z-index: 9999; text-decoration: none;
+  outline: 3px solid var(--color-accent); outline-offset: 2px;
+}
+
+/* ── Header ── */
+.site-header {
+  border-bottom: 1px solid var(--color-border);
+  padding: 0 24px; position: sticky; top: 0;
+  background: rgba(255,255,255,0.96); backdrop-filter: blur(8px); z-index: 100;
+}
+.site-header-inner {
+  max-width: var(--wide-width); margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 60px; gap: 24px;
+}
+.site-title {
+  font-family: var(--font-sans); font-size: 1rem; font-weight: 700;
+  color: var(--color-text); text-decoration: none; letter-spacing: -0.015em; flex-shrink: 0;
+}
+.site-title:hover { color: var(--color-accent); }
+.site-nav { display: flex; gap: 1.5rem; font-family: var(--font-sans); font-size: 0.85rem; font-weight: 600; }
+.site-nav a { color: var(--color-secondary); text-decoration: none; transition: color 0.15s; }
+.site-nav a:hover, .site-nav a.active { color: var(--color-text); }
+
+/* ── Back link ── */
+.back-wrap { max-width: var(--wide-width); margin: 0 auto; padding: 20px 24px 0; }
+.back-link {
+  font-family: var(--font-sans); font-size: 0.85rem; color: var(--color-secondary);
+  text-decoration: none; display: inline-flex; align-items: center; gap: 4px;
+}
+.back-link:hover { color: var(--color-text); }
+
+/* ── About page ── */
+.about-wrap { max-width: var(--content-width); margin: 0 auto; padding: 56px 24px 96px; }
+.about-wrap h1 {
+  font-family: var(--font-sans); font-size: clamp(1.8rem, 4vw, 2.4rem);
+  font-weight: 700; letter-spacing: -0.025em; margin-bottom: 32px; line-height: 1.2;
+}
+.about-content { font-family: var(--font-serif); font-size: 1.05rem; line-height: 1.8; }
+.about-content > * + * { margin-top: 1.4em; }
+.about-content a { color: var(--color-accent); text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
+.about-content a:hover { color: var(--color-text); }
+.about-content h2 {
+  font-family: var(--font-sans); font-size: 1.15rem; font-weight: 700;
+  letter-spacing: -0.01em; margin-top: 2.2em; margin-bottom: 0.4em; color: var(--color-text);
+}
+.about-content ul { padding-left: 1.6em; }
+.about-content li + li { margin-top: 0.6em; }
+.about-content .source-note {
+  font-size: 0.85rem; color: var(--color-secondary); font-style: italic;
+  border-top: 1px solid var(--color-border); padding-top: 1.4em; margin-top: 2.5em;
+}
+
+/* ── Footer ── */
+.site-footer {
+  border-top: 1px solid var(--color-border); padding: 28px 24px;
+  text-align: center; font-family: var(--font-sans); font-size: 0.8rem; color: var(--color-secondary);
+}
+.site-footer a { color: var(--color-secondary); }
+.site-footer a:hover { color: var(--color-text); }
+
+/* ── Responsive ── */
+@media (max-width: 640px) { .site-nav { gap: 1rem; font-size: 0.8rem; } }
+
+/* ── Featured image ── */
+.featured-image { max-width: var(--wide-width); margin: 32px auto 0; padding: 0 24px; }
+.featured-image img { width: 100%; height: auto; border-radius: var(--radius); display: block; }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-title" href="index.html">Vicky Teinaki</a>
+    <nav class="site-nav" aria-label="Site navigation">
+      <a href="index.html">All posts</a>
+      <a href="about-vicky.html" class="active">About Vicky</a>
+      <a href="about.html">About this archive</a>
+    </nav>
+  </div>
+</header>
+<div class="featured-image"><img src="images/9daf4371992ad1.jpg" alt="Vicky Teinaki writing on a whiteboard" loading="lazy"></div>
+<div class="back-wrap">
+  <a class="back-link" href="index.html">&#8592; All posts</a>
+</div>
+<main id="main-content" class="about-wrap">
+  <h1>About Vicky</h1>
+  <div class="about-content">
+
+    <p>Vicky Teinaki was a designer who worked as a UX Lead at Student Loans Company. She previously
+    worked at the <a href="https://www.gov.uk/government/organisations/government-digital-service" target="_blank" rel="noopener">Government Digital Service (GDS)</a>,
+    the Department of Work and Pensions, and HM Revenue and Customs. From September 2015 she worked
+    in central government roles, first as a user researcher and then as an interaction designer. From
+    January 2017 she also assessed services against the
+    <a href="https://www.gov.uk/service-manual/service-standard" target="_blank" rel="noopener">Digital Service Standard</a>.</p>
+
+    <p>She had years of writing experience, contributing to
+    <a href="http://johnnyholland.org/" target="_blank" rel="noopener">Johnny Holland</a> magazine
+    from 2008 and serving as chief editor from 2010 to 2012. She also blogged officially for
+    <a href="http://uxscotland.net/" target="_blank" rel="noopener">UX Scotland</a>.</p>
+
+    <p>Her doctoral research at
+    <a href="http://northumbria.ac.uk/" target="_blank" rel="noopener">Northumbria University</a>
+    (2010&ndash;2015) examined how designers could better communicate their work processes. She also
+    had development experience with Drupal and WordPress.</p>
+
+    <h2>A few things about Vicky</h2>
+    <ul>
+      <li>She held a degree in product design, a Master&rsquo;s in interaction design, and an ATCL
+      in flute performance.</li>
+      <li>Her early employment included winning school colouring competitions, plus roles as
+      interaction designer, design researcher, freelance Flash designer, and jellybean packer.</li>
+      <li>She relocated from New Zealand to Newcastle, UK in October 2010.</li>
+      <li>She appeared on a
+      <a href="http://tamy.urbania.ca/carnets/portrait-vicky-teinaki/" target="_blank" rel="noopener">French Canadian TV travel show in 2013</a>.</li>
+      <li>She described herself as a
+      <a href="https://www.vickyteinaki.com/livetweeting/" target="_blank" rel="noopener">champion live-tweeter</a>
+      since 2009.</li>
+      <li>Her surname is pronounced <em>TAY-nuh-key</em>.</li>
+    </ul>
+
+    <p class="source-note">Mirrored from
+    <a href="https://www.vickyteinaki.com/about/" target="_blank" rel="noopener">vickyteinaki.com/about/</a>.
+    Header image originally credited CC-by-2.0 to
+    <a href="https://www.flickr.com/photos/gdsteam/41716634190/in/album-72157696083636422/" target="_blank" rel="noopener">Government Digital Service</a>.</p>
+
+  </div>
+</main>
+<footer class="site-footer">
+  <p>Archived from <a href="https://www.vickyteinaki.com" target="_blank" rel="noopener">vickyteinaki.com</a>
+  &mdash; all writing by Vicky Teinaki</p>
+</footer>
+<script async src="https://scripts.withcabin.com/hello.js"></script>
+</body>
+</html>

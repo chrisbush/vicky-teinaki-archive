@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Putting the ‘design’ in content design — Vicky Teinaki</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --color-bg: #ffffff;
+  --color-text: #1a1a1a;
+  --color-secondary: #6b7280;
+  --color-border: #e5e7eb;
+  --color-accent: #4b6285;
+  --color-surface: #f9fafb;
+  --color-tag-blog: #dbeafe;
+  --color-tag-blog-text: #1e40af;
+  --color-tag-news: #fce7f3;
+  --color-tag-news-text: #9d174d;
+  --font-sans: 'Mulish', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
+  --content-width: 720px;
+  --wide-width: 1040px;
+  --radius: 6px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  line-height: 1.75;
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Header ── */
+.site-header {
+  border-bottom: 1px solid var(--color-border);
+  padding: 0 24px;
+  position: sticky;
+  top: 0;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(8px);
+  z-index: 100;
+}
+.site-header-inner {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  gap: 24px;
+}
+.site-title {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-text);
+  text-decoration: none;
+  letter-spacing: -0.015em;
+  flex-shrink: 0;
+}
+.site-title:hover { color: var(--color-accent); }
+
+.site-nav {
+  display: flex;
+  gap: 1.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.site-nav a {
+  color: var(--color-secondary);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.site-nav a:hover, .site-nav a.active { color: var(--color-text); }
+
+/* ── Tag pills ── */
+.tag {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 3px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.tag-blog    { background: var(--color-tag-blog);  color: var(--color-tag-blog-text); }
+.tag-newsletter { background: var(--color-tag-news); color: var(--color-tag-news-text); }
+
+/* ── Back link ── */
+.back-wrap {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 20px 24px 0;
+}
+.back-link {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--color-secondary);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.back-link:hover { color: var(--color-text); }
+
+/* ── Featured image ── */
+.featured-image {
+  max-width: var(--wide-width);
+  margin: 32px auto 0;
+  padding: 0 24px;
+}
+.featured-image img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  display: block;
+}
+
+/* ── Article page ── */
+.article-wrap {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 48px 24px 96px;
+}
+.article-header { margin-bottom: 48px; }
+.article-tag-row { margin-bottom: 14px; }
+.article-title {
+  font-family: var(--font-sans);
+  font-size: clamp(1.9rem, 5vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  margin-bottom: 18px;
+  color: var(--color-text);
+}
+.article-meta {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--color-secondary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.article-meta a {
+  color: var(--color-accent);
+  text-decoration: none;
+  font-size: 0.8rem;
+}
+.article-meta a:hover { text-decoration: underline; }
+
+/* ── Content ── */
+.article-content {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+.article-content > * + * { margin-top: 1.4em; }
+
+.article-content h1,
+.article-content h2,
+.article-content h3,
+.article-content h4,
+.article-content h5,
+.article-content h6 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin-top: 2.2em;
+  margin-bottom: 0.4em;
+  color: var(--color-text);
+}
+.article-content h2 { font-size: 1.5rem; }
+.article-content h3 { font-size: 1.25rem; }
+.article-content h4 { font-size: 1.1rem; }
+
+.article-content a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+}
+.article-content a:hover { color: var(--color-text); }
+
+.article-content blockquote {
+  border-left: 3px solid var(--color-border);
+  padding: 0.25em 0 0.25em 1.25em;
+  color: var(--color-secondary);
+  font-style: italic;
+}
+.article-content blockquote p { margin-top: 0; }
+
+.article-content ul, .article-content ol { padding-left: 1.6em; }
+.article-content li + li { margin-top: 0.35em; }
+
+.article-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  display: block;
+  margin: 1.5em auto;
+}
+.article-content figure { margin: 2em 0; }
+.article-content figcaption {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  text-align: center;
+  margin-top: 0.5em;
+}
+.article-content code {
+  font-family: ui-monospace, 'Courier New', monospace;
+  font-size: 0.875em;
+  background: var(--color-surface);
+  padding: 0.15em 0.4em;
+  border-radius: 3px;
+}
+.article-content pre {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  padding: 1.25rem;
+  border-radius: var(--radius);
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.article-content pre code { background: none; padding: 0; }
+.article-content hr {
+  border: none;
+  border-top: 1px solid var(--color-border);
+  margin: 2.5em 0;
+}
+.article-content table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  font-family: var(--font-sans);
+}
+.article-content th, .article-content td {
+  border: 1px solid var(--color-border);
+  padding: 8px 12px;
+  text-align: left;
+}
+.article-content th { background: var(--color-surface); font-weight: 600; }
+
+/* ── Index hero ── */
+.index-hero {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: 56px 24px 48px;
+  text-align: center;
+}
+.index-hero-name {
+  font-family: var(--font-sans);
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin-bottom: 10px;
+}
+.index-hero-sub {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  color: var(--color-secondary);
+  max-width: 560px;
+  margin: 0 auto 20px;
+  line-height: 1.5;
+}
+.index-hero-counts {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--color-secondary);
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+.index-hero-link {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--color-accent);
+  text-decoration: none;
+}
+.index-hero-link:hover { text-decoration: underline; }
+
+/* ── Filter bar ── */
+.filter-bar {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 20px 24px 0;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-family: var(--font-sans);
+  flex-wrap: wrap;
+}
+.filter-btn {
+  padding: 5px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  background: none;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-secondary);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.filter-btn:hover { border-color: var(--color-accent); color: var(--color-accent); }
+.filter-btn.active { background: var(--color-text); color: #fff; border-color: var(--color-text); }
+
+/* ── Index list ── */
+.index-main {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 40px 24px 96px;
+}
+.year-section { margin-bottom: 48px; }
+.year-section[hidden] { display: none; }
+.year-heading {
+  font-family: var(--font-sans);
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--color-text);
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.year-count {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--color-secondary);
+}
+.post-list { list-style: none; }
+.post-item {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: baseline;
+  gap: 12px 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.post-item:last-child { border-bottom: none; }
+.post-title {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  min-width: 0;
+}
+.post-title a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+.post-title a:hover {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.post-date {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  white-space: nowrap;
+}
+
+/* ── About page ── */
+.about-wrap {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 56px 24px 96px;
+}
+.about-wrap h1 {
+  font-family: var(--font-sans);
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin-bottom: 32px;
+  line-height: 1.2;
+}
+.about-content {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+.about-content > * + * { margin-top: 1.4em; }
+.about-content a { color: var(--color-accent); }
+.about-content a:hover { text-decoration: underline; }
+.about-content p:last-child { font-style: italic; color: var(--color-secondary); }
+
+/* ── Footer ── */
+.site-footer {
+  border-top: 1px solid var(--color-border);
+  padding: 28px 24px;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+}
+.site-footer a { color: var(--color-secondary); }
+.site-footer a:hover { color: var(--color-text); }
+
+/* ── Embedded content notice ── */
+.embed-notice {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  font-style: italic;
+  padding: 8px 12px;
+  border: 1px dashed var(--color-border);
+  border-radius: 4px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+  .site-nav { gap: 1rem; font-size: 0.8rem; }
+  .post-item {
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+  }
+  .post-date { grid-row: 2; grid-column: 1; }
+  .post-item .tag { grid-row: 1; grid-column: 2; }
+}
+
+/* ── Skip link (accessibility) ── */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.skip-link:focus {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  padding: 10px 18px;
+  background: var(--color-text);
+  color: #fff;
+  border-radius: var(--radius);
+  z-index: 9999;
+  text-decoration: none;
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-title" href="../index.html">Vicky Teinaki</a>
+    <nav class="site-nav" aria-label="Site navigation">
+      <a href="../index.html">All posts</a>
+      <a href="../about-vicky.html">About Vicky</a>
+      <a href="../about.html">About this archive</a>
+    </nav>
+  </div>
+</header>
+<div class="back-wrap">
+  <a class="back-link" href="../index.html">&#8592; All posts</a>
+</div>
+
+<div class="featured-image"><img src="../images/4dd50457282310.jpeg" alt="" loading="lazy"></div>
+<main id="main-content" class="article-wrap">
+  <header class="article-header">
+    <div class="article-tag-row"><span class="tag tag-blog">Blog</span></div>
+    <h1 class="article-title">Putting the ‘design’ in content design</h1>
+    <div class="article-meta">
+      <time>27 October 2019</time>
+      <span>&middot;</span>
+      <a href="https://www.vickyteinaki.com/blog/putting-the-design-in-content-design/" target="_blank" rel="noopener">View original &#8599;</a>
+    </div>
+  </header>
+  <div class="article-content">
+<div class="single-content gh-content gh-canvas">
+<!--kg-card-begin: markdown--><p><em>Design strategies for content work</em></p>
+<p>As an interaction designer I’ve loved working with content designers. At best, a good content and interaction pairing are like an ad agency’s copywriter and art director partnership — the sum is more than the parts.</p>
+<p>The analogy is apt since Sarah Richards, the person who created the role of content design, came from advertising herself. She explains that content design is about considering and designing the entire user journey through the lens of words.</p>
+<blockquote>
+<p>Content designers take the whole user journey and work out what messages should be put where. Then they work out what emotion and language to use… Content designers will use any format: BSL (British sign language) video, tools, calculators, calendars… anything at all. Content designers don’t need to do all the work, they need to know what the user wants.<br/>
+– <a href="https://www.procopywriters.co.uk/2018/12/how-copywriting-differs-from-content-design/?ref=vickyteinaki.com">How copywriting differs from content design</a>, ProCopyWriters</p>
+</blockquote>
+<p>The former Director of Design at Government Digital Services (GDS), Lou Downe, similarly notes that content design stretches across all parts of a service.</p>
+<!--kg-card-end: markdown--><img alt="Design list of types of designer" class="kg-image" height="748" loading="lazy" src="../images/508be7a0656e0d.png" width="1950"/><!--kg-card-begin: markdown--><p>Types of design, with content designer highlighted. Adapted from <a href="https://designnotes.blog.gov.uk/2016/04/22/the-different-types-of-design-in-government/?ref=vickyteinaki.com">‘The Different Types of Design in Government’</a> by Lou Downe.</p>
+<p>However, despite the name, most content designers I’ve worked have a different background from Sarah’s, or mine as a true-blue designer. They were formerly writers, journalists, or communications managers. This has made aware of many skills that I take for granted as a designer thanks to my background. This has included me comfortable with:</p>
+<ol>
+<li>quickly generating multiple concepts</li>
+<li>teaching myself technical skills</li>
+<li>using design to enable design</li>
+<li>thinking and communicating visually</li>
+</ol>
+<p>I’ve turned these skills into actions for content designers to consider with their work in service teams, and for interaction designers (and others) to do to support.</p>
+<h3 id="1quicklygeneratemultipleconcepts">1. Quickly generate multiple concepts</h3>
+<p><em>Content: make low fidelity content options<br/>
+Interaction: create scaffolds for low-fidelity prototypes</em></p>
+<p>During design school, one of my tutors old our class stories of graduates having to crank out 30 concepts in 3 hours. This forced creativity means I’m used to making things fast and moving on. However, this involves having the skills and tools to do it.</p>
+<p>In my agency life as a UXer, we were encouraged to make hand-drawn sketches to show these rapid concepts. I don’t encourage this in the government world. While part is personal preference, it’s also because I feel these sketches prioritise visuals over content. I’ve also seen other teams do usability testing with sketched screens where handwritten content with spelling mistakes got in the way of useful results.</p>
+<p>Instead, I prefer to work with a content designer to initially throw around ideas on a whiteboard, and then use collaborative digital documents to quickly work them through. In particular, I’ve found creating google docs of screens allows for playing with ideas before committing them to code. We’ve even done clickable Google Slides for usability testing!</p>
+<!--kg-card-end: markdown--><img alt="Image of a google docs file with two versions" class="kg-image" height="1029" loading="lazy" sizes="(min-width: 720px) 720px" src="../images/9e02312443d50a.png" width="1200"/><img alt="Screens to the GOV.UK design system mocked up in Google docs" class="kg-image" height="750" loading="lazy" sizes="(min-width: 720px) 720px" src="../images/a7fa99b3c6733a.png" width="1200"/><figcaption>Example of of using Google Drawings (left) and Google Docs (right) mock up journeys and concepts.</figcaption><!--kg-card-begin: markdown--><p>These aren’t meant to live on their own — at most, we might add context around them to explain the concepts and talk them through with teams. However, they allow for ‘sketching’ — loose and fast thinking — in a way that lets the content do the heavy lifting.</p>
+<p>After years of cobbling together templates for doing these documents, <a href="https://docs.google.com/document/d/16M4gcOvXZEuvJ1q7wi3BeUZb5xmzmQWks5TkzlIxzp4/edit?ref=vickyteinaki.com">I’ve created a modular template</a>. (I’ve never shared this with other people as a template so do let me know if there are bugs!)</p>
+<h3 id="2teachingmyselftechnicalskills">2. Teaching myself technical skills</h3>
+<p><em>Content: craft high fidelity content in the material<br/>
+Interaction: support content designers to learn technical skills</em></p>
+<p>In my product design degree, we were taught programs such as Macromedia Flash (now called Adobe … something), Photoshop and Freehand by a couple of lessons, followed by the tutor saying “there’s loads online, if you get stuck anytime, email me”. This method of teaching us the confidence to teach ourselves has served me well in my career, particularly as I learned to code. I also got comfortable with things breaking as I learned.</p>
+<p>Generally designers on in government use the <a href="https://govuk-prototype-kit.herokuapp.com/docs?ref=vickyteinaki.com">GOV.UK prototype kit</a>. It is prototyping in code, using HTML and CSS/SASS for the actual screens, Express and node.js for logic, and a framework called Nunjucks for templating. Normally the prototypes are hosted online (for example, Heroku), and changes made using a versioning control system called Git (normally saved on cloud services like Github or Gitlab).</p>
+<p>This requires some comfort with code, and even I haven’t mastered it all. However there’s <a href="https://govuk-prototype-kit.herokuapp.com/docs/tutorials-and-examples?ref=vickyteinaki.com">a lot of documentation</a> and <a href="https://ukgovernmentdigital.slack.com/messages/prototype-kit?ref=vickyteinaki.com">support</a> available, and knowing just a little can do a lot, especially for content.</p>
+<p>Because of this, I’ve been dismayed to move onto many service teams to find that the content designer had to pass documents onto the designer to paste into the prototype. This is because no one had taken the time to get them using the kit. In some cases, other team members forbade the content designer from using the prototype in case they ‘broke’ it!</p>
+<p>This means that after getting the content designer access to the appropriate repositories, I’ve got them set up with cheatsheets, supported them when they had merge conflicts and bugs, and most importantly, emphasised that it’s normal to break things and that I’ll break the prototype more that they ever will.</p>
+<!--kg-card-end: markdown--><img alt='Post it note saying: 1. Open Terminal. 2. Type "cd " (with space) and drag the prototype folder from finder to terminal. 3. Hit enter. 4. Type "npm start". 5. Switch to master and sync. 6. Switch to "content" branch and merge from master. 7. Commit changes. 8. Create "pull request"' class="kg-image" height="1500" loading="lazy" sizes="(min-width: 720px) 720px" src="../images/6f868966a8083e.png" width="2000"/><figcaption>Low-fi instructions from an old team. (Some people have word documents of their cheat sheets).</figcaption><!--kg-card-begin: markdown--><p>How we can support content designers getting beyond basic understanding – especially how we teach people how to teach themselves by things like knowing what to ask about online – is something we’re discussing at DWP. I don’t expect every content designer to be as fascinated with learning to code as I am. I do follow Lou Downe’s suggestion that <a href="https://designnotes.blog.gov.uk/2016/04/22/the-different-types-of-design-in-government/?ref=vickyteinaki.com">designers need to understand the constraints of their medium</a>. However, getting to further levels of mastery is an interesting topic.</p>
+<h3 id="3usingdesigntoenabledesign">3. Using design to enable design</h3>
+<p><em>Content: Prototype content of other people’s stuff (plausibly)<br/>
+Interaction: Master the constraints of the materials and create scaffolds (again)</em></p>
+<p>Many services have user needs that must happen before a service – on pages that aren’t owned by a service team. In many cases the owners of that content aren’t authorised to even start working on it until private beta.</p>
+<p>In these instances, design is useful at opening up a conversation. If you search phrases such as ‘design futures’, ‘design futures’ and ‘provocatypes’ you’ll find a whole field on rendering speculation. For me, one of the best things I’ve done is prototype whole journeys as if they were my own. Bringing guidance, letters, emails, and even comms tweets into a prototype from alpha onwards, and taking care to respect constraints, enables intelligent conversations. It also lets the service team get a head start on trying out improvements.</p>
+<!--kg-card-end: markdown--><img alt="journey of 3 screens - one with a tweet, one with a start point, and then to guidance" class="kg-image" height="900" loading="lazy" sizes="(min-width: 720px) 720px" src="../images/fb011345a12b1f.png" width="1440"/><figcaption>Fictionalised versions of potential tweets based on comms and a collection and specialist guidance page for a service. As the service was small it was unlikely to have a mainstream start page. (For anyone wondering, my made-up scenario is a mix between Harry Potter and Unicorn Store.)</figcaption><!--kg-card-begin: markdown--><p>For me this has meant a few things:</p>
+<ul>
+<li>understanding the entrance a service will actually get (for example, if it has enough users to get a mainstream guidance page/mini-guide from GDS or a specialist entry from that department)</li>
+<li>prototyping options before a service, such as a check eligibility service, calculator, or step by step guide. As the prototype kit is HTML and CSS I can do this with a lot of fidelity.</li>
+<li>understanding enough of the restrictions of a format to make sure what we design is plausible. For example, what elements are available on a specialist guidance page, or what can be played back in a confirmation email</li>
+<li>framing the narrative on anything we design to allow it to be taken apart by the actual person who will ultimately remake it for real.</li>
+</ul>
+<p>For content designers this also means a more considered version of ‘ask forgiveness not permission’: designing content as if they owned it, but also talking about it in the full understanding that they don’t.</p>
+<h3 id="4thinkingandcommunicatingvisually">4. Thinking and communicating visually</h3>
+<p><em>Content: design your stakeholder playback documents<br/>
+Interaction: support on visual communication principles</em></p>
+<p>During my years working as a designer in an agency, much of my work was about communicating decisions. Yep, all those PowerPoint decks! I got used to quickly creating diagrams and using visual design principles such as hierarchy and proximity to make them easy to understand.</p>
+<p>This takes practice similar to content design in general:</p>
+<ol>
+<li>What’s the one thing you’re trying to get across? Do you need multiple diagrams.</li>
+<li>What’s the best way to present it?</li>
+<li>What is foreground (the thing that needs to be seen first) and what is background (the things that give supporting context)?</li>
+<li>Can anything be removed or simplified (for example, showing relationships using proximity rather than borders)?</li>
+</ol>
+<p>I’ve used this to help content designers communicate to stakeholders important decisions, for example the components of a naming system.</p>
+<!--kg-card-end: markdown--><img alt="Project name: Muggle Vat on unicorns - short text used for comms. Must stay together. Register for/ manage your muggle VAT on unicorns you sell to UK buyers." class="kg-image" height="890" loading="lazy" sizes="(min-width: 720px) 720px" src="../images/88c66563c043a1.png" width="1342"/><figcaption>Using visual cues such as proximity and contrast to explain the naming system of a fictionalised service</figcaption><!--kg-card-begin: markdown--><p>Using visual cues such as proximity and contrast to explain the naming system of a fictionalised service</p>
+<h3 id="conclusionyoushouldntbeabletotellwherethecontentstopsandtheinteractionbegins">Conclusion: you shouldn’t be able to tell where the content stops and the interaction begins</h3>
+<p>Over the last few years I’ve design assessed many services. I’ve started to get a feel for when the content designer is being treated like a copywriter. This is when copy seems pasted onto screens and there’s a lot going on. It makes me sad when I see this. Designing together is a messy and sometimes exhausting process, but the result is a cohesive and muscular product, with the right information at the right time and nothing else.</p>
+<h4 id="furtherreading">Further reading</h4>
+<ul>
+<li>Richards, Sarah, and Kristina Halvorson. <em>Content design</em>. London: Content Design London, 2017. Print. An obvious primer that articulates the jump from copywriting to content design (though PS Sarah your book’s margins are far too small, the text can’t breathe!). Sarah Richard’s article on the definition of content design is also a good primer. <a href="https://www.amazon.co.uk/Content-design-Sarah-Richards/dp/1527209180?ref=vickyteinaki.com">Amazon UK link</a>.</li>
+<li>Kolko, Jon. <em>How I teach: reflecting on fifteen years in design education</em>. Austin TX: Brown Bear Publishing, 2017. Print. A good distillation of the design education you never had. It’s available as a book and also for free as a website (though the website currently is a security risk). <a href="https://www.amazon.com/How-Teach-Reflecting-fifteen-education/dp/0978853822?ref=vickyteinaki.com">Amazon UK link</a>.</li>
+<li>Roam, Dan. <em>The back of the napkin: solving problems and selling ideas with pictures</em>. London: Marshall Cavendish, 2009. Print. A good primer on different types of diagrams for framing concepts. <a href="https://www.amazon.co.uk/Back-Napkin-Solving-Problems-Pictures/dp/0462099474?ref=vickyteinaki.com">Amazon UK link.</a></li>
+<li>Tufte, Edward R. <em>Envisioning information</em>. Cheshire, Connecticut: Graphics Press, 1990. Print. The best of the Tufte books for understanding how to make diagrams. <a href="https://www.amazon.co.uk/Envisioning-Information-Edward-R-Tufte/dp/0961392118?ref=vickyteinaki.com">Amazon UK link.</a></li>
+<li>McCandless, David. <em>Information is beautiful</em>. London: William Collins, 2012. Print. Some diagrams go too far into style over substance, but a good resource for how to visually communicate things. <a href="https://www.amazon.co.uk/Information-Beautiful-New-David-McCandless/dp/0007492898?ref=vickyteinaki.com">Amazon UK link</a>.</li>
+<li>Duarte, Nancy. <em>Slide:ology: the art and science of creating great presentations</em>. Beijing Sebastopol, CA: O’Reilly Media, 2008. Print. From the people that did the slides for Al Gore’s An Inconvenient Truth.</li>
+<li><a href="https://govuk-prototype-kit.herokuapp.com/docs/tutorials-and-examples?ref=vickyteinaki.com">Gov.UK prototype kit tutorials</a>. Information about installation and how to do the basics. For years the tutorial was only available via a secret link or from the in-person training, but it’s recently been added.</li>
+<li><a href="https://www.gov.uk/guidance/content-design/content-types?ref=vickyteinaki.com">Content types: GOV.UK</a>. Not comprehensive but a good start for understanding what’s available on the GOV.UK Whitehall Publisher platform.</li>
+</ul>
+<!--kg-card-end: markdown-->
+</div>
+  </div>
+</main>
+<footer class="site-footer">
+  <p>Archived from <a href="https://www.vickyteinaki.com" target="_blank" rel="noopener">vickyteinaki.com</a>
+  &mdash; all writing by Vicky Teinaki</p>
+</footer>
+<script async src="https://scripts.withcabin.com/hello.js"></script>
+</body>
+</html>

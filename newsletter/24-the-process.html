@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>24. The process — Vicky Teinaki</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --color-bg: #ffffff;
+  --color-text: #1a1a1a;
+  --color-secondary: #6b7280;
+  --color-border: #e5e7eb;
+  --color-accent: #4b6285;
+  --color-surface: #f9fafb;
+  --color-tag-blog: #dbeafe;
+  --color-tag-blog-text: #1e40af;
+  --color-tag-news: #fce7f3;
+  --color-tag-news-text: #9d174d;
+  --font-sans: 'Mulish', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
+  --content-width: 720px;
+  --wide-width: 1040px;
+  --radius: 6px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  line-height: 1.75;
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Header ── */
+.site-header {
+  border-bottom: 1px solid var(--color-border);
+  padding: 0 24px;
+  position: sticky;
+  top: 0;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(8px);
+  z-index: 100;
+}
+.site-header-inner {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  gap: 24px;
+}
+.site-title {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-text);
+  text-decoration: none;
+  letter-spacing: -0.015em;
+  flex-shrink: 0;
+}
+.site-title:hover { color: var(--color-accent); }
+
+.site-nav {
+  display: flex;
+  gap: 1.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.site-nav a {
+  color: var(--color-secondary);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.site-nav a:hover, .site-nav a.active { color: var(--color-text); }
+
+/* ── Tag pills ── */
+.tag {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 3px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.tag-blog    { background: var(--color-tag-blog);  color: var(--color-tag-blog-text); }
+.tag-newsletter { background: var(--color-tag-news); color: var(--color-tag-news-text); }
+
+/* ── Back link ── */
+.back-wrap {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 20px 24px 0;
+}
+.back-link {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--color-secondary);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.back-link:hover { color: var(--color-text); }
+
+/* ── Featured image ── */
+.featured-image {
+  max-width: var(--wide-width);
+  margin: 32px auto 0;
+  padding: 0 24px;
+}
+.featured-image img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  display: block;
+}
+
+/* ── Article page ── */
+.article-wrap {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 48px 24px 96px;
+}
+.article-header { margin-bottom: 48px; }
+.article-tag-row { margin-bottom: 14px; }
+.article-title {
+  font-family: var(--font-sans);
+  font-size: clamp(1.9rem, 5vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  margin-bottom: 18px;
+  color: var(--color-text);
+}
+.article-meta {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--color-secondary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.article-meta a {
+  color: var(--color-accent);
+  text-decoration: none;
+  font-size: 0.8rem;
+}
+.article-meta a:hover { text-decoration: underline; }
+
+/* ── Content ── */
+.article-content {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+.article-content > * + * { margin-top: 1.4em; }
+
+.article-content h1,
+.article-content h2,
+.article-content h3,
+.article-content h4,
+.article-content h5,
+.article-content h6 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin-top: 2.2em;
+  margin-bottom: 0.4em;
+  color: var(--color-text);
+}
+.article-content h2 { font-size: 1.5rem; }
+.article-content h3 { font-size: 1.25rem; }
+.article-content h4 { font-size: 1.1rem; }
+
+.article-content a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+}
+.article-content a:hover { color: var(--color-text); }
+
+.article-content blockquote {
+  border-left: 3px solid var(--color-border);
+  padding: 0.25em 0 0.25em 1.25em;
+  color: var(--color-secondary);
+  font-style: italic;
+}
+.article-content blockquote p { margin-top: 0; }
+
+.article-content ul, .article-content ol { padding-left: 1.6em; }
+.article-content li + li { margin-top: 0.35em; }
+
+.article-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  display: block;
+  margin: 1.5em auto;
+}
+.article-content figure { margin: 2em 0; }
+.article-content figcaption {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  text-align: center;
+  margin-top: 0.5em;
+}
+.article-content code {
+  font-family: ui-monospace, 'Courier New', monospace;
+  font-size: 0.875em;
+  background: var(--color-surface);
+  padding: 0.15em 0.4em;
+  border-radius: 3px;
+}
+.article-content pre {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  padding: 1.25rem;
+  border-radius: var(--radius);
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.article-content pre code { background: none; padding: 0; }
+.article-content hr {
+  border: none;
+  border-top: 1px solid var(--color-border);
+  margin: 2.5em 0;
+}
+.article-content table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  font-family: var(--font-sans);
+}
+.article-content th, .article-content td {
+  border: 1px solid var(--color-border);
+  padding: 8px 12px;
+  text-align: left;
+}
+.article-content th { background: var(--color-surface); font-weight: 600; }
+
+/* ── Index hero ── */
+.index-hero {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: 56px 24px 48px;
+  text-align: center;
+}
+.index-hero-name {
+  font-family: var(--font-sans);
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin-bottom: 10px;
+}
+.index-hero-sub {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  color: var(--color-secondary);
+  max-width: 560px;
+  margin: 0 auto 20px;
+  line-height: 1.5;
+}
+.index-hero-counts {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--color-secondary);
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+.index-hero-link {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--color-accent);
+  text-decoration: none;
+}
+.index-hero-link:hover { text-decoration: underline; }
+
+/* ── Filter bar ── */
+.filter-bar {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 20px 24px 0;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-family: var(--font-sans);
+  flex-wrap: wrap;
+}
+.filter-btn {
+  padding: 5px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  background: none;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-secondary);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.filter-btn:hover { border-color: var(--color-accent); color: var(--color-accent); }
+.filter-btn.active { background: var(--color-text); color: #fff; border-color: var(--color-text); }
+
+/* ── Index list ── */
+.index-main {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 40px 24px 96px;
+}
+.year-section { margin-bottom: 48px; }
+.year-section[hidden] { display: none; }
+.year-heading {
+  font-family: var(--font-sans);
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--color-text);
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.year-count {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--color-secondary);
+}
+.post-list { list-style: none; }
+.post-item {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: baseline;
+  gap: 12px 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.post-item:last-child { border-bottom: none; }
+.post-title {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  min-width: 0;
+}
+.post-title a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+.post-title a:hover {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.post-date {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  white-space: nowrap;
+}
+
+/* ── About page ── */
+.about-wrap {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 56px 24px 96px;
+}
+.about-wrap h1 {
+  font-family: var(--font-sans);
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin-bottom: 32px;
+  line-height: 1.2;
+}
+.about-content {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+.about-content > * + * { margin-top: 1.4em; }
+.about-content a { color: var(--color-accent); }
+.about-content a:hover { text-decoration: underline; }
+.about-content p:last-child { font-style: italic; color: var(--color-secondary); }
+
+/* ── Footer ── */
+.site-footer {
+  border-top: 1px solid var(--color-border);
+  padding: 28px 24px;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+}
+.site-footer a { color: var(--color-secondary); }
+.site-footer a:hover { color: var(--color-text); }
+
+/* ── Embedded content notice ── */
+.embed-notice {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  font-style: italic;
+  padding: 8px 12px;
+  border: 1px dashed var(--color-border);
+  border-radius: 4px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+  .site-nav { gap: 1rem; font-size: 0.8rem; }
+  .post-item {
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+  }
+  .post-date { grid-row: 2; grid-column: 1; }
+  .post-item .tag { grid-row: 1; grid-column: 2; }
+}
+
+/* ── Skip link (accessibility) ── */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.skip-link:focus {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  padding: 10px 18px;
+  background: var(--color-text);
+  color: #fff;
+  border-radius: var(--radius);
+  z-index: 9999;
+  text-decoration: none;
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-title" href="../index.html">Vicky Teinaki</a>
+    <nav class="site-nav" aria-label="Site navigation">
+      <a href="../index.html">All posts</a>
+      <a href="../about-vicky.html">About Vicky</a>
+      <a href="../about.html">About this archive</a>
+    </nav>
+  </div>
+</header>
+<div class="back-wrap">
+  <a class="back-link" href="../index.html">&#8592; All posts</a>
+</div>
+
+<div class="featured-image"><img src="../images/817747dcc7e054.jpg" alt="" loading="lazy"></div>
+<main id="main-content" class="article-wrap">
+  <header class="article-header">
+    <div class="article-tag-row"><span class="tag tag-newsletter">Newsletter</span></div>
+    <h1 class="article-title">24. The process</h1>
+    <div class="article-meta">
+      <time>25 December 2022</time>
+      <span>&middot;</span>
+      <a href="https://www.vickyteinaki.com/newsletter/24-the-process/" target="_blank" rel="noopener">View original &#8599;</a>
+    </div>
+  </header>
+  <div class="article-content">
+<div class="single-content gh-content gh-canvas">
+<p>Merry Christmas from Prague! Like most of Europe, the Czech Republic observes Christmas on the evening of the 24th, so today was reasonably open for doing things. This meant that as well as having mulled wine and foot at Christmas markets… I went to the Franz Kafka museum. Based on some online reviews, I knew going in that it wasn't the most inspiring of museums (and it wasn't), but I enjoyed learning more about an author who I merely have a passing acquaintance with. I did find it interesting that, as an insurance writer in early 20th century Prague, he was a public servant (basically more Health and Safety than businessman) and in fact was fairly good at it. That said, it's also well known that he hated the bureaucracy that he had to navigate (ironically, due to his success at his job), and that some of his experiences (along with a fair amount of Tolstoy) probably inspired his novella "The Trial". </p><p>One thing that did strike me from the museum was that the original title of this book in German is <em>Der Process</em> (with similar titles in Spanish and Swedish). So <em>The Trial </em>could also be about The Process. </p><p>If a grinding process can seem insensible, the <a href="https://github.com/DTS-STN/digital-service-reviews/tree/main/assets/capture-the-approval?ref=vickyteinaki.com">Capture the Approval</a> game from the people at the Employment and Social Development Canada (ESDC) looks like a response that's less, er, Kafkaesque. Lindsay Chan, Jane Lu, Jordan Storozuk, and Aaron Jaffery delivered this at a <a href="https://medium.com/good-trouble/delivering-at-the-speed-of-trust-reflections-19eedf83fdc0?ref=vickyteinaki.com">FWD50 workshop called "Delivering at the Speed of Trust" and have written up their reflections.</a>  </p><h2 id="this-month-in-digital-government-and-design">This month in digital government and design</h2><p>There are some great pieces out from the Canadian Government. Aside from the previously mentioned EDSC, <a href="I’m a service designer and I’ve never done co-design — here’s why">Martha Edwards has written a powerful article about how she's never done co-design and why</a>.</p><p>In my slow attempts to get things out of my head, I wrote about <a href="https://www.vickyteinaki.com/blog/being-a-responsible-service-assessor/">being a more responsible GOV.UK Service Assessor</a>. </p><p>From the start of the year but something I only discovered recently: this deep dive by Howard Rheingold on <a href="https://hrheingold.medium.com/online-governance-six-case-studies-177bfbb3f541?ref=vickyteinaki.com">online community governance models</a>.</p><p>Sometimes patterns need to be changed - <a href="https://demotive.com/posts/2022/11/25/new-starts/?ref=vickyteinaki.com">Mat Johnson on changing entry point patterns for 111 digital screens</a>.</p><p>Tolu Adegbite of Spotify talks about why you should <a href="https://ux.shopify.com/the-case-for-describing-race-in-alternative-text-attributes-a093380634f2?ref=vickyteinaki.com">describe all skin colours in alt text.</a></p><p>I like stories of content and interaction design working together: here's one from <a href="https://servicetransformation.blog.essex.gov.uk/2022/12/14/bringing-together-content-design-and-service-design-to-improve-our-report-a-concern-about-a-child-pages/?ref=vickyteinaki.com">Danielle Spinage and Hannah Chan at Essex City Council on improving the 'report a concern about a child' page</a>.</p><p>Voice assistants aren't doing well: <a href="https://arstechnica.com/gadgets/2022/11/amazon-alexa-is-a-colossal-failure-on-pace-to-lose-10-billion-this-year?ref=vickyteinaki.com">Amazon has announced that Alexa was a failure</a>, and <a href="https://www.theregister.com/2022/12/14/voice_assistants_failed/?ref=vickyteinaki.com">Mark Pesce suggests that their failure is because there's no actual user need for them</a>.</p><p>I've enjoyed Nour Sidari's writeups of being in the Civil Service's (highly competitive) Future Leaders Scheme. Her <a href="https://medium.com/future-leaders-scheme/looking-for-balance-on-the-future-leaders-scheme-fls-27372ff7b1de?ref=vickyteinaki.com">latest (and perhaps last? It's hard to tell) post</a> is thinking out loud in the best possible way: full of challenges and concerns.</p><p>Speaking of leaving: I went to Craig Abbott's leaving drinks as he departs not only his role as Head of Accesibility at DWP but the civil service entirely. He's given use the leaving presents though, with blog posts like this one on <a href="https://www.craigabbott.co.uk/blog/making-microservices-accessible?ref=vickyteinaki.com">making microservices assessible</a> (spoiler: you can't, try to use headless architectures instead).</p><p>Why we need strong feedback loops from frontline staff: <a href="https://www.theguardian.com/australia-news/2022/dec/03/you-are-being-misled-the-centrelink-worker-who-tried-to-stop-robodebt-as-it-started?utm_source=newsshowcase&amp;utm_medium=gnews&amp;utm_campaign=CDAQxJShr6HftsNLGPC467u_9eefvgEqEAgAKgcICjDU66ILMJf2ugM&amp;utm_content=bullets">a story from Australia of a civil servant seeing incorrect debt notices happening (robodebt) but no one listening to her</a>.</p><p>And to end on a more positive note: my friend <a href="https://defradigital.blog.gov.uk/2022/12/02/my-hidden-disability-story/?ref=vickyteinaki.com">Clare Hussey has written about her hidden disability story and her resulting mission to improve support in the civil service for those who are neurodiverse</a>.</p><h2 id="miscellany">Miscellany</h2><p>Christmas is wonderful from an international perspective. While the weirdest thing about NZ traditions is <a href="https://thespinoff.co.nz/pop-culture/12-12-2018/how-snoopys-christmas-became-a-classic-in-nz-and-nowhere-else?ref=vickyteinaki.com">our obsession with the song 'Snoopy's Christmas'</a> (oh, and also <a href="https://www.mamalisa.com/blog/new-zealands-twelve-days-of-christmas-a-pukeko-in-a-ponga-tree/?ref=vickyteinaki.com">our own version of the 12 Days of Christmas </a>… which means that I have problems in UK Christmas quizzes), other countries have their own quirks. This year I found out about <a href="https://www.instagram.com/p/CmMiAI0uXBU/?ref=vickyteinaki.com">Austria's Krampus</a> via Instagram, and <a href="https://www.atlasobscura.com/articles/mari-lwyd-wales-horse-skull-holidays?ref=vickyteinaki.com">South Wales's Mari Lwyd</a>. I also discovered that here in the Czech Republic, everyone watches an 80s comedy <a href="https://letterboxd.com/film/with-you-the-world-is-fun/?ref=vickyteinaki.com"><em><em>S tebou mě baví svět</em> (With You the World is Fun)</em></a>.</p><p>Everyone has probably watched Love Actually this year. However, I keep pointing people to the <a href="https://jezebel.com/i-rewatched-love-actually-and-am-here-to-ruin-it-for-al-1485136388?ref=vickyteinaki.com">Jezebel article that was way ahead of everyone in pointing out how deeply problematic it is</a>.</p><p>Far less problematic:</p><blockquote class="twitter-tweet"><p dir="ltr" lang="en">john boyega is literally the most charming man alive. where is his romcom vehicle. where is his knives out sequel. where is his viral netflix miniseries where he gently narrates footage of surprising animal friendships. <a href="https://t.co/fyYt3SAXes?ref=vickyteinaki.com">https://t.co/fyYt3SAXes</a></p>— ɢʀᴀᴄᴇ 🎄 (@wavedreamt) <a href="https://twitter.com/wavedreamt/status/1597063439280918528?ref_src=twsrc%5Etfw&amp;ref=vickyteinaki.com">November 28, 2022</a></blockquote>
+<p class="embed-notice">[Embedded content — view original on vickyteinaki.com]</p>
+<p>A lot of people have left Twitter. However, some have compared this to "white flight". <a href="https://momentum.medium.com/fleeing-twitter-the-twexodus-is-about-white-liberal-fragility-3631cb2ac317?ref=vickyteinaki.com">Tim Wise has more on this (paywalled)</a>.</p><p>Miziyaki of Studio Gibli on AI, pain, and a disabled friend</p><blockquote class="twitter-tweet"><p dir="ltr" lang="en">it's important to note that Miyazaki's objection was about the ableist depictions of "monsters" in animation and not just about disliking AI art <a href="https://t.co/ogAKK9LXZu?ref=vickyteinaki.com">https://t.co/ogAKK9LXZu</a></p>— Hane Maung (@HaneMaung) <a href="https://twitter.com/HaneMaung/status/1602595438422532098?ref_src=twsrc%5Etfw&amp;ref=vickyteinaki.com">December 13, 2022</a></blockquote>
+<p class="embed-notice">[Embedded content — view original on vickyteinaki.com]</p>
+<p>We had a cold snap in the UK earlier this month. I did OK in the house thanks to heated throws and sheepskin boots, but hadn't thought through going outside in ice so stayed in. (I found out too late about snow grips, before the next freeze I'll probably get some <a href="https://www.amazon.co.uk/dp/B003CROF7M/ref=redir_mobile_desktop?_encoding=UTF8&amp;aaxitk=3bb5ef48df50cdae5247ccef95adac4b&amp;content-id=amzn1.sym.1d1fc9de-af63-45b7-b9a4-15664e2de42b%3Aamzn1.sym.1d1fc9de-af63-45b7-b9a4-15664e2de42b&amp;hsa_cr_id=0&amp;pd_rd_plhdr=t&amp;pd_rd_r=b0b045da-e5f2-4f96-98c2-d6587b73196c&amp;pd_rd_w=R8COG&amp;pd_rd_wg=omiTu&amp;qid=1672003269&amp;ref_=sbx_be_s_sparkle_mcd_asin_1_title&amp;sr=1-2-e0fa1fdd-d857-4087-adda-5bd576b25987&amp;ref=vickyteinaki.com">Yaktrax</a>). However, in the interim, I liked this take on how different parts of London take the cold.</p><a class="kg-bookmark-container" href="https://www.instagram.com/reel/CmEaSOJj9-0/?igshid=YmMyMTA2M2Y%3D&amp;ref=vickyteinaki.com"><div class="kg-bookmark-content"><div class="kg-bookmark-title">Mr West London on Instagram: “How People From London Reacted To The Snow ❄️🌨(Tag A Friend)#eastlondon #southlondon #northlondon #westlondonP.s This was one of the most painful skits to record because it was so BLOODY COLD 🥶! Also gotta give credit to @pro.pt for representing north london the best way possible 😂”</div><div class="kg-bookmark-description">Mr West London shared a post on Instagram: “How People From London Reacted To The Snow ❄️🌨(Tag A Friend)#eastlondon #southlondon #northlondon #westlondonP.s This was one of the most painful skits to record because it was so BLOODY COLD 🥶! Also gotta give credit to @pro.pt for representing north…</div><div class="kg-bookmark-metadata"><img alt="" class="kg-bookmark-icon" loading="lazy" src="https://static.cdninstagram.com/rsrc.php/v3/yb/r/lswP1OF1o6P.png"/><span class="kg-bookmark-author">Instagram</span></div></div><div class="kg-bookmark-thumbnail"><img alt="" loading="lazy" src="https://scontent.cdninstagram.com/v/t51.29350-15/319124408_1389831218449275_4937486285649959295_n.jpg?stp=dst-jpg_s640x640&amp;_nc_cat=103&amp;ccb=1-7&amp;_nc_sid=8ae9d6&amp;_nc_ohc=KLPDx2BMLk8AX83JbQW&amp;_nc_ht=scontent.cdninstagram.com&amp;oh=00_AfDX4SLrjmECw6M1evX7pyHT7xiOUUVUoBSaUK34tYeLyg&amp;oe=63ADFE2E"/></div></a><p>Finally, I've started to collect <a href="https://twitter.com/vickytnz/status/1603909992901476352?ref=vickyteinaki.com">suspiciously specific warning notices</a>. This is my favourite so far:</p><blockquote class="twitter-tweet"><p dir="ltr" lang="en">My favourite, I think from Sunderland <a href="https://t.co/i311Gqw8wj?ref=vickyteinaki.com">pic.twitter.com/i311Gqw8wj</a></p>— Adam Liptrot (@adamliptrot) <a href="https://twitter.com/adamliptrot/status/1603914544522620928?ref_src=twsrc%5Etfw&amp;ref=vickyteinaki.com">December 17, 2022</a></blockquote>
+<p class="embed-notice">[Embedded content — view original on vickyteinaki.com]</p>
+<p>See you in 2023</p><p>Vicky</p>
+</div>
+  </div>
+</main>
+<footer class="site-footer">
+  <p>Archived from <a href="https://www.vickyteinaki.com" target="_blank" rel="noopener">vickyteinaki.com</a>
+  &mdash; all writing by Vicky Teinaki</p>
+</footer>
+<script async src="https://scripts.withcabin.com/hello.js"></script>
+</body>
+</html>

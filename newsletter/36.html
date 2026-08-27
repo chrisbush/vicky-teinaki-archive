@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>36. Consuming — Vicky Teinaki</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --color-bg: #ffffff;
+  --color-text: #1a1a1a;
+  --color-secondary: #6b7280;
+  --color-border: #e5e7eb;
+  --color-accent: #4b6285;
+  --color-surface: #f9fafb;
+  --color-tag-blog: #dbeafe;
+  --color-tag-blog-text: #1e40af;
+  --color-tag-news: #fce7f3;
+  --color-tag-news-text: #9d174d;
+  --font-sans: 'Mulish', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
+  --content-width: 720px;
+  --wide-width: 1040px;
+  --radius: 6px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  line-height: 1.75;
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Header ── */
+.site-header {
+  border-bottom: 1px solid var(--color-border);
+  padding: 0 24px;
+  position: sticky;
+  top: 0;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(8px);
+  z-index: 100;
+}
+.site-header-inner {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  gap: 24px;
+}
+.site-title {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-text);
+  text-decoration: none;
+  letter-spacing: -0.015em;
+  flex-shrink: 0;
+}
+.site-title:hover { color: var(--color-accent); }
+
+.site-nav {
+  display: flex;
+  gap: 1.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.site-nav a {
+  color: var(--color-secondary);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.site-nav a:hover, .site-nav a.active { color: var(--color-text); }
+
+/* ── Tag pills ── */
+.tag {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 3px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.tag-blog    { background: var(--color-tag-blog);  color: var(--color-tag-blog-text); }
+.tag-newsletter { background: var(--color-tag-news); color: var(--color-tag-news-text); }
+
+/* ── Back link ── */
+.back-wrap {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 20px 24px 0;
+}
+.back-link {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--color-secondary);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.back-link:hover { color: var(--color-text); }
+
+/* ── Featured image ── */
+.featured-image {
+  max-width: var(--wide-width);
+  margin: 32px auto 0;
+  padding: 0 24px;
+}
+.featured-image img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  display: block;
+}
+
+/* ── Article page ── */
+.article-wrap {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 48px 24px 96px;
+}
+.article-header { margin-bottom: 48px; }
+.article-tag-row { margin-bottom: 14px; }
+.article-title {
+  font-family: var(--font-sans);
+  font-size: clamp(1.9rem, 5vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  margin-bottom: 18px;
+  color: var(--color-text);
+}
+.article-meta {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--color-secondary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.article-meta a {
+  color: var(--color-accent);
+  text-decoration: none;
+  font-size: 0.8rem;
+}
+.article-meta a:hover { text-decoration: underline; }
+
+/* ── Content ── */
+.article-content {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+.article-content > * + * { margin-top: 1.4em; }
+
+.article-content h1,
+.article-content h2,
+.article-content h3,
+.article-content h4,
+.article-content h5,
+.article-content h6 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin-top: 2.2em;
+  margin-bottom: 0.4em;
+  color: var(--color-text);
+}
+.article-content h2 { font-size: 1.5rem; }
+.article-content h3 { font-size: 1.25rem; }
+.article-content h4 { font-size: 1.1rem; }
+
+.article-content a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+}
+.article-content a:hover { color: var(--color-text); }
+
+.article-content blockquote {
+  border-left: 3px solid var(--color-border);
+  padding: 0.25em 0 0.25em 1.25em;
+  color: var(--color-secondary);
+  font-style: italic;
+}
+.article-content blockquote p { margin-top: 0; }
+
+.article-content ul, .article-content ol { padding-left: 1.6em; }
+.article-content li + li { margin-top: 0.35em; }
+
+.article-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  display: block;
+  margin: 1.5em auto;
+}
+.article-content figure { margin: 2em 0; }
+.article-content figcaption {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  text-align: center;
+  margin-top: 0.5em;
+}
+.article-content code {
+  font-family: ui-monospace, 'Courier New', monospace;
+  font-size: 0.875em;
+  background: var(--color-surface);
+  padding: 0.15em 0.4em;
+  border-radius: 3px;
+}
+.article-content pre {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  padding: 1.25rem;
+  border-radius: var(--radius);
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.article-content pre code { background: none; padding: 0; }
+.article-content hr {
+  border: none;
+  border-top: 1px solid var(--color-border);
+  margin: 2.5em 0;
+}
+.article-content table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  font-family: var(--font-sans);
+}
+.article-content th, .article-content td {
+  border: 1px solid var(--color-border);
+  padding: 8px 12px;
+  text-align: left;
+}
+.article-content th { background: var(--color-surface); font-weight: 600; }
+
+/* ── Index hero ── */
+.index-hero {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: 56px 24px 48px;
+  text-align: center;
+}
+.index-hero-name {
+  font-family: var(--font-sans);
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin-bottom: 10px;
+}
+.index-hero-sub {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  color: var(--color-secondary);
+  max-width: 560px;
+  margin: 0 auto 20px;
+  line-height: 1.5;
+}
+.index-hero-counts {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--color-secondary);
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+.index-hero-link {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--color-accent);
+  text-decoration: none;
+}
+.index-hero-link:hover { text-decoration: underline; }
+
+/* ── Filter bar ── */
+.filter-bar {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 20px 24px 0;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-family: var(--font-sans);
+  flex-wrap: wrap;
+}
+.filter-btn {
+  padding: 5px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  background: none;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-secondary);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.filter-btn:hover { border-color: var(--color-accent); color: var(--color-accent); }
+.filter-btn.active { background: var(--color-text); color: #fff; border-color: var(--color-text); }
+
+/* ── Index list ── */
+.index-main {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 40px 24px 96px;
+}
+.year-section { margin-bottom: 48px; }
+.year-section[hidden] { display: none; }
+.year-heading {
+  font-family: var(--font-sans);
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--color-text);
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.year-count {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--color-secondary);
+}
+.post-list { list-style: none; }
+.post-item {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: baseline;
+  gap: 12px 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.post-item:last-child { border-bottom: none; }
+.post-title {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  min-width: 0;
+}
+.post-title a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+.post-title a:hover {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.post-date {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  white-space: nowrap;
+}
+
+/* ── About page ── */
+.about-wrap {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 56px 24px 96px;
+}
+.about-wrap h1 {
+  font-family: var(--font-sans);
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin-bottom: 32px;
+  line-height: 1.2;
+}
+.about-content {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+.about-content > * + * { margin-top: 1.4em; }
+.about-content a { color: var(--color-accent); }
+.about-content a:hover { text-decoration: underline; }
+.about-content p:last-child { font-style: italic; color: var(--color-secondary); }
+
+/* ── Footer ── */
+.site-footer {
+  border-top: 1px solid var(--color-border);
+  padding: 28px 24px;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+}
+.site-footer a { color: var(--color-secondary); }
+.site-footer a:hover { color: var(--color-text); }
+
+/* ── Embedded content notice ── */
+.embed-notice {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  font-style: italic;
+  padding: 8px 12px;
+  border: 1px dashed var(--color-border);
+  border-radius: 4px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+  .site-nav { gap: 1rem; font-size: 0.8rem; }
+  .post-item {
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+  }
+  .post-date { grid-row: 2; grid-column: 1; }
+  .post-item .tag { grid-row: 1; grid-column: 2; }
+}
+
+/* ── Skip link (accessibility) ── */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.skip-link:focus {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  padding: 10px 18px;
+  background: var(--color-text);
+  color: #fff;
+  border-radius: var(--radius);
+  z-index: 9999;
+  text-decoration: none;
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-title" href="../index.html">Vicky Teinaki</a>
+    <nav class="site-nav" aria-label="Site navigation">
+      <a href="../index.html">All posts</a>
+      <a href="../about-vicky.html">About Vicky</a>
+      <a href="../about.html">About this archive</a>
+    </nav>
+  </div>
+</header>
+<div class="back-wrap">
+  <a class="back-link" href="../index.html">&#8592; All posts</a>
+</div>
+
+<div class="featured-image"><img src="../images/52a6c27cc80bc7.jpg" alt="" loading="lazy"></div>
+<main id="main-content" class="article-wrap">
+  <header class="article-header">
+    <div class="article-tag-row"><span class="tag tag-newsletter">Newsletter</span></div>
+    <h1 class="article-title">36. Consuming</h1>
+    <div class="article-meta">
+      <time>31 December 2023</time>
+      <span>&middot;</span>
+      <a href="https://www.vickyteinaki.com/newsletter/36/" target="_blank" rel="noopener">View original &#8599;</a>
+    </div>
+  </header>
+  <div class="article-content">
+<div class="single-content gh-content gh-canvas">
+<p></p><p>Hello from the final hours of 2023. This month I did 3 weeks of work, then a week and a half in Tenerife (including Christmas) and then a few days just pottering around home. </p><p>I did take several books on holiday with me (too many in fact, I only got through half of them) and also came back to a few that had arrived in the post (hat tip Caroline Jarrett for pointing me towards Karen Shriver's 1997 book <a href="https://www.amazon.co.uk/Dynamics-Document-Design-Creating-Readers/dp/0471306363/ref=pd_sim_d_sccl_1_2/142-9012532-2089135?pd_rd_w=MSsDA&amp;content-id=amzn1.sym.95c9984b-e881-4eb8-9a85-bd9add50dfd7&amp;pf_rd_p=95c9984b-e881-4eb8-9a85-bd9add50dfd7&amp;pf_rd_r=KZRQ1S7BB89QX6847J12&amp;pd_rd_wg=KV0m0&amp;pd_rd_r=fd3425cd-1f1f-45a0-b5fa-9e196daad152&amp;pd_rd_i=0471306363&amp;psc=1&amp;ref=vickyteinaki.com" rel="noreferrer"><em>Dynamics in Document Design</em></a> and the neglected field of information design). My general theme was on design, education, and government, meaning I got through Joanna Williams' <a href="https://www.amazon.co.uk/Consuming-Higher-Education-Learning-Bought/dp/1441183604?ref=vickyteinaki.com" rel="noreferrer"><em>Consuming Higher Education,</em></a> and most of John Agar's <a href="https://www.amazon.co.uk/Government-Machine-Revolutionary-Computer-Computing/dp/026253388X?ref=vickyteinaki.com" rel="noreferrer"><em>The Government Machine</em></a>. I also got through Susanna Lipcomb and Helen Carr's <a href="https://www.amazon.co.uk/What-History-Now-Suzannah-Lipscomb/dp/1474622453?ref=vickyteinaki.com" rel="noreferrer"><em>What Is History, Now?</em></a>. </p><p>A recurring theme through all of these ones was the creation of the 'consumer' (and my goodness is December the month of consumerism?) While the idea of a 'consumer' became a thing for goods in the early 20th century USA (often, interestingly, noted as women) it then became a part of rhetoric relating to UK higher education in the late 20th century (a 1993 policy article is the first that talks about consumers, while also mentioning customers - later potentially being not only students but also their parents). </p><p>I have more thinking to do about all of this, but there's definitely something about how we can take certain terms for granted and not really think about how recent they are. (I'm hoping to really dig into an impressive 20th century timeline in Dynamics in Document Design that tracks the rise of consumer culture through document design: it's immense).</p><h2 id="books"><strong>Books</strong></h2><p>Aside from the earlier mentioned books, I also read or listened to a few others:</p><ul><li>I’m working through Erik Stolterman Bergqvist’s <a href="https://erikstoltermanbergqvist.substack.com/p/design-thinking-reading-suggestions" rel="noopener ugc nofollow">Design Thinking Reading Suggestions: Going Deeper</a>. So far I’ve finished Tom Ingold's <a href="https://www.amazon.co.uk/Making-Tim-Ingold/dp/0415567238?ref=vickyteinaki.com" rel="noreferrer"><em>Making</em></a> (excellent - talks about how designers are in correspondence with materials - a conversation that doesn't really start or end), Donald Schon's <a href="https://www.amazon.co.uk/Educating-Reflective-Practitioner-Professions-Education/dp/1555422209/ref=sr_1_1/002-6711906-4547201?ie=UTF8&amp;s=books&amp;qid=1177445441&amp;sr=1-1&amp;utm_source=substack&amp;utm_medium=email" rel="noreferrer"><em>Educating the Reflective Practitioner</em></a> (much of which I enjoyed in showing how language is shared, though wasn't sure about the end parts) and started on Bruno Latour’s <a href="https://www.hup.harvard.edu/books/9780674653368?ref=vickyteinaki.com" rel="noopener ugc nofollow"><em>Pandora’s Hope</em></a><em>: Essays on the Reality of Science Studies</em> (with some brilliant close observation of actual science work in all its messiness, as well as post-rationalisation of history after a breakthrough). </li><li>I listened to <a href="https://legacyrussell.com/GLITCHFEMINISM?ref=vickyteinaki.com" rel="noopener ugc nofollow">Legacy Russell’s<u> </u><em>Glitch Feminism</em></a> on the weekend. In fact I’ve listened to it several times as it takes a few goes to take it all in. It’s boldly QTBIPOC, and while it took a while to get into some of the language (remind me what Shangrila means?) it’s an important celebration of bodies that choose to counter current binaries, to ‘glitch’, and to be both ‘afk’ (away from keyboard—a concept I understand but does feel very late 00s and desktop) and online. (See also: Katie Notopoulos’s suggestion in the MIT Technology Review that to <a href="https://www.technologyreview.com/2023/10/17/1081194/how-to-fix-the-internet-online-discourse/?ref=vickyteinaki.com" rel="noopener ugc nofollow">have good discourse on the internet</a> we need to go back to the olden days of blogs and get beyond the big platforms)</li><li>I also listened to Johanna Macy and Chris Johnstone's <a href="https://www.amazon.co.uk/Active-Hope-Revised-Without-Going/dp/1608687104?ref=vickyteinaki.com" rel="noreferrer"><em>Active Hope: How to Face the Mess We’re in with Unexpected Resilience and Creative Power</em></a>. There's some good thoughts about managing energy and activism, though I'd love to talk to people more knowledgable about activists such as Nelson Mandela as I sometimes worried that the examples being used of their work might have been a bit simplistic?</li><li>I also really enjoyed Lucy Webster's <a href="https://www.amazon.co.uk/View-Down-Here-Young-Disabled/dp/0241612764?ref=vickyteinaki.com" rel="noreferrer"><em>The View From Down Here: Life as a Young Disabled Woman</em></a>. One reader review complained that it was an 'angry' book but it wasn't, but instead with some moving chapters about carers ('the girls') and challenges with access, relationships and hopes for being a parent.</li></ul><h2 id="this-month-in-government-and-design-links">This month in government and design links</h2><ul><li><a href="https://benholliday.com/2023/11/28/hold-it-lightly/?ref=vickyteinaki.com" rel="noopener ugc nofollow">Hold it lightly</a>—Ben Holliday talks about how designers have to care enough to push but not so much to burn out</li><li><a href="https://www.scientificamerican.com/article/ai-is-becoming-a-band-aid-over-bad-broken-tech-industry-design-choices/?ref=vickyteinaki.com" rel="noopener ugc nofollow">AI Is Becoming a Band-Aid over Bad, Broken Tech Industry Design Choices</a>—or as per the common refrain “no AI without IA (information architecture)”</li><li>The first <a href="https://international.gov-design.com/24hours/?ref=vickyteinaki.com" rel="noopener ugc nofollow">International Government in Design 24 hour remote conference</a> happened this month. I enjoyed hearing about GOV.UK forms, the amazing app work work happening in Ukraine, and Singapore’s work on their compulsory saving scheme <a href="https://www.cpf.gov.sg/member?ref=vickyteinaki.com" rel="noopener ugc nofollow">CPF</a> </li><li><a href="https://twitter.com/yohaniddawela/status/1736716839768424663?ref=vickyteinaki.com" rel="noreferrer">Happy belated 25th birthday R</a>—the programming language created by two Kiwi academics.</li><li><a href="https://contentdesign.london/blog/mental-models-to-reflect-or-not-to-reflect?ref=vickyteinaki.com" rel="noreferrer">Clare Reucroft and Nia Campbell talk about what mental models bring to content design—</a>I particularly like how they point out that sometimes people need to be rebutted and re-educated, something that might not explicitly come out of user research unless the team are prepared to consider change management</li><li>The ever-excellent KA McKercher on <a href="https://www.linkedin.com/pulse/why-designers-need-scope-practice-ka-mckercher-vl9uc?ref=vickyteinaki.com" rel="noopener ugc nofollow">how designers need a scope of practice</a></li><li>More <a href="https://www.tpximpact.com/knowledge-hub/blogs/design/design-systems-day-2023/?ref=vickyteinaki.com" rel="noopener ugc nofollow">reflections of Design System Day 2023</a>, this time from TPX Impact</li><li>The <a href="https://digital.canada.ca/2023/10/03/building-trust-and-understanding-privacy-notices-and-usability-testing/?ref=vickyteinaki.com" rel="noopener ugc nofollow">Canadian Digital Service has created a privacy notice generator for their colleagues doing user research</a> after 2 years of tweaking it internally. Speaking of security, they’re also doing <a href="https://digital.canada.ca/2022/08/31/security-snack-time-at-cds?ref=vickyteinaki.com" rel="noopener ugc nofollow">security snack time</a></li><li>Closer to home, it’s nice to hear examples of proper ethnography in government, such as <a href="https://userresearch.blog.gov.uk/2023/11/30/lessons-from-the-field-an-ethnographic-approach-to-understand-peoples-lived-experience/?ref=vickyteinaki.com" rel="noopener ugc nofollow">Defra’s Future Farming ethnography</a></li><li>I don’t know how I ended up on the mailing list for Chicago design studio <a href="https://fieldofpractice.com/?ref=vickyteinaki.com" rel="noopener ugc nofollow">Field of Practice</a> but I’m glad that I did —here’s a <a href="https://docs.google.com/document/d/1gNaF8hXKK_NXcvoqwcpfBw8I0jGgzf2eAIm-Ll_FJRo/edit?ref=vickyteinaki.com#heading=h.sd3uuhk5002l" rel="noopener ugc nofollow">‘core values’ workshop</a> from co-owner Kristin Lueke. I also discovered the <a href="https://100.sta-chicago.org/winners/?ref=vickyteinaki.com" rel="noopener ugc nofollow">STA 100 competition</a> honouring excellence in typography (so some designer catnip here!)</li><li>Some nice work by Oriana García on <a href="https://www.smashingmagazine.com/2023/11/creating-accessible-ui-animations/?ref=vickyteinaki.com" rel="noopener ugc nofollow">tweaking UI animations to make them more accessible</a></li><li>I’ve got mixed opinions about card packs, Smithery’s <a href="https://smithery.com/wherethelightgetsin/?ref=vickyteinaki.com" rel="noopener ugc nofollow">Where The Light Gets In regenerative design field kit</a> looks like one of the more thoughtful ones, with prompts such as “what might the original designer do today?” Related: Jon Kolko has written about <a href="https://www.wonderfulnarrative.com/thoughts/how-to-think-like-a-strategist?ref=vickyteinaki.com" rel="noopener ugc nofollow">thinking like a strategist</a></li><li>Historian <a href="https://www.ageofinvention.xyz/p/age-of-invention-how-to-be-a-public?ref=vickyteinaki.com" rel="noopener ugc nofollow">Anton Haye’s discussion on being a public historian</a> is a long read but worth it—he brings up the duty to not only be very careful about reporting but to also speak up when inaccuracies (be it from researchers or just an interpretation of research) go public enough to end up in the press</li><li>Daniel Prager’s <a href="https://medium.com/everestengineering/workshops-that-work-1a590263e18d?ref=vickyteinaki.com" rel="noopener">Workshops that Work</a> is a handy primer of activities to use and why</li><li>Snook have released guidance about the <a href="https://www.necsws.com/article/getting-the-most-from-the-discovery-phase-of-an-agile-project?ref=vickyteinaki.com" rel="noopener ugc nofollow">discovery</a>, <a href="https://www.necsws.com/article/central-government/the-alpha-phase-resist-the-temptation-to-rush-it?ref=vickyteinaki.com" rel="noopener ugc nofollow">alpha</a>, and <a href="https://www.necsws.com/article/central-government/the-beta-phase-is-where-you-see-your-agile-project-in-action?ref=vickyteinaki.com" rel="noopener ugc nofollow">beta</a> phase. They’re also supporting a <a href="https://www.jga-group.com/service-designer-apprenticeship-level-6/?ref=vickyteinaki.com" rel="noopener ugc nofollow">service design apprenticeship programme</a></li><li>Lucy Webster uses disability month (yep that is December) to put the spotlight on <a href="https://lucywebster.substack.com/p/disability-history-month-the-cripple" rel="noopener ugc nofollow">British disabled suffragette Rosa May (known as May) Billinghurst — also called “The Cripple Suffragette”</a></li><li>Rosie Spinks suggests that the generation who didn’t play openly in the street are now suffering as they don’t have the <a href="https://rojospinks.substack.com/p/the-friendship-problem" rel="noopener ugc nofollow">skills to make friends as adults</a></li><li>Joe McLeod looks back at <a href="https://www.andend.co/blog/2023/10/27/the-american-approach-to-consumerism-how-its-aged-over-100-years?ref=vickyteinaki.com" rel="noopener ugc nofollow">100 years of American-style consumerism</a> (more on this!)</li><li>I’ve realised that there aren’t that many articles out there about actually doing usability testing with people with access needs, so Evelyn Sakura Brokering’s article on <a href="https://convergeaccessibility.com/2023/10/23/conducting-a-moderated-usability-testing-for-screen-reader-users-and-keyboard-navigation-users/?ref=vickyteinaki.com" rel="noopener ugc nofollow">doing moderated tests with people that use assistive technology</a> starts to fill that gap.</li><li>Also on methodologies: Nomensa have published a <a href="https://www.nomensa.com/blog/four-steps-to-completing-usability-testing-analysis/?ref=vickyteinaki.com" rel="noopener ugc nofollow">4-step guide for completing usability testing analysis</a>. Being able to separate levels of severity in findings is a big one.</li><li>Eric Bailey says that <a href="https://ericwbailey.website/published/websites-are-like-bridges/?ref=vickyteinaki.com" rel="noopener ugc nofollow">websites are like bridges</a>.</li><li>I’ve been catching up on the excellent <a href="https://designingforstudents.substack.com/" rel="noopener ugc nofollow">Designing For Students</a> podcast (and Paul Moran actually put me in contact with one of the writers for the related book, sorry I haven’t answered you yet Jean, I need to do it!). One thing I discovered from that was <a href="https://deutest222209043.files.wordpress.com/2022/11/the-utility-of-user-personas-in-higher-education-2.pdf?ref=vickyteinaki.com" rel="noopener ugc nofollow">Radka Newton’s work on higher education personas</a>, so that’s going straight to my colleagues.</li><li>Speaking of AI: I finally got around to reading ‘<a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4612468&amp;ref=vickyteinaki.com" rel="noopener ugc nofollow">AI is Like… A Literature Review of AI Metaphors and Why They Matter for Policy</a>’ and it’s excellent — showing why metaphors matter (why the USA funded AI but the USSR ignored it, and even how metaphors affect legislation)</li><li>A couple of ‘the future is here, it’s just not evenly distributed’: <a href="https://www.nytimes.com/2023/12/09/business/check-fraud.html?unlocked_article_code=1.FE0.-FDX.BkDmLzm8xIm9&amp;smid=url-share&amp;ref=vickyteinaki.com" rel="noopener ugc nofollow">in the USA check fraud is rife for the few that still use it</a>, and (also in the USA) <a href="https://themarkup.org/still-loading/2023/12/06/digital-redlining-and-the-black-rural-south?ref=vickyteinaki.com" rel="noopener ugc nofollow">what it’s like living with limited access to internet in the Black rural South</a></li><li><a href="https://emily-dileo.medium.com/do-you-really-need-a-repository-201cd618004c?ref=vickyteinaki.com" rel="noreferrer">Do you really need a repository?</a> Often no, it’s about better knowledge management first</li><li>Something must have been in the air recently—while I spoke about Dig Where You Stand as part of <a href="https://www.vickyteinaki.com/blog/responsible-interaction-design/" rel="noopener ugc nofollow">responsible interaction design</a> back in November and also generally thinking about <a href="https://www.vickyteinaki.com/blog/design-pattern-histories/" rel="noopener ugc nofollow">design pattern histories</a>, Andrew Duckworth has written about <a href="https://grillopress.github.io/2023/11/08/do-the-design-digging.html?ref=vickyteinaki.com" rel="noopener ugc nofollow">the importance of doing the design digging</a>. Back in 2021, Caroline Jarrett wrote about <a href="https://www.effortmark.co.uk/all-projects-and-services-start-in-the-middle/?ref=vickyteinaki.com" rel="noopener ugc nofollow">how projects and services start in the middle</a>. And Tom Ingold (mentioned earlier) wrote about this in 2013, namely on how we kid ourselves that building are built on a particular date when in reality the foundations are usually older and bits are worked on after it is supposedly ‘finished’.</li><li>TPX Impact has done a <a href="https://www.tpximpact.com/knowledge-hub/blogs/design/twelve-days-of-service-design/?ref=vickyteinaki.com" rel="noopener ugc nofollow">12 days of service design</a></li><li>David Cornforth has written about <a href="https://medium.com/@davidcornforth-shapinglogic/the-art-of-inception-creating-good-foundations-46fdf9c8fa2f?ref=vickyteinaki.com" rel="noopener">inception</a>. What I find interesting from this is that it challenges my assumption that inception was a parallel to alpha—in fact it’s more like a discovery.</li><li>I’ve been interested seeing how the Canadian government is developing and iterating an open-access benefits estimator. They’ve recently blogged about how <a href="https://alpha.service.canada.ca/en/projects/oas-benefits-estimator/how-feedback-shaping?ref=vickyteinaki.com" rel="noopener ugc nofollow">feedback is shaping the benefit estimator</a></li><li>Lizzy Bruce’s <a href="https://www.slideshare.net/LizzieBruce/trailblazingforcontentdesigncakecontentconsultancypdf?ref=vickyteinaki.com" rel="noopener ugc nofollow">6 essential things for businesses to know about content design</a> reminds me how in a way information architecture was possibly the better name for the discipline before it got changed. Speaking of which, <a href="https://www.linkedin.com/feed/update/urn:li:activity:7141200187372257280/?ref=vickyteinaki.com" rel="noopener ugc nofollow">Mags Hanley reminds people that information architecture isn’t just about getting results from users but actually having skills</a></li><li><a href="https://www.chao-xian.co.uk/govuk-forms-dev-charter/?ref=vickyteinaki.com" rel="noopener ugc nofollow">The developers on the GOV.UK forms team have written a dev charter</a>. It’s nice to see developers committing to standards and accessibility and the like, as much as this could seem like ‘of course we should do that’ it’s all too easy for people to decide that it isn’t their problem</li><li>The <a href="https://www.fca.org.uk/publication/discussion/dp23-5.pdf?ref=vickyteinaki.com" rel="noopener ugc nofollow">government call for evidence on the advice gap for financial services</a> is intriguing—partly for the commentary about ‘consumers’ (not ‘citizens’ or similar) who may not have access to advice for things such as pensions or financial investments.</li><li>Speaking of science, <a href="https://www.science.org/content/article/can-indigenous-knowledge-and-western-science-work-together-new-center-bets-yes?ref=vickyteinaki.com" rel="noopener ugc nofollow">a new science centre aims to bring together western and indigenous knowledge</a></li><li>Somehow I ended up finding videos from the Dev Rel Con conference earlier this year … they’re great. <a href="https://m.youtube.com/watch?list=PLwOuygPowJYYza4HEzvjlQZyy4m4t1EPB&amp;v=U75ugW6WqmM&amp;feature=youtu.be&amp;ref=vickyteinaki.com" rel="noopener ugc nofollow">Myrsini Koukias’s talk ‘How to make less more: learn to pivot when your budget disappears</a>’ uses a decision-making model called PrOACT (problem, objective, alternatives, consequences, tradeoffs), and T<a href="https://m.youtube.com/watch?list=PLwOuygPowJYYza4HEzvjlQZyy4m4t1EPB&amp;v=D1zHCXqNkCY&amp;feature=youtu.be&amp;ref=vickyteinaki.com" rel="noopener ugc nofollow">ena Šojer Keser’s ‘We turned developers into journalists’</a> created developer-focused content by training their devlopers to write for the organisation.</li><li><a href="https://longform.asmartbear.com/slc/?ref=vickyteinaki.com" rel="noopener ugc nofollow">Instead of having an MVP, make something that is SLC</a> — simple, loveable, complete.</li><li>The Flux Collective is one of those magazines that just sends me off in a different directions of reading. Their <a href="https://read.fluxcollective.org/p/126?ref=vickyteinaki.com" rel="noopener ugc nofollow">year in review</a> is a treasure trove of models and lenses (I particularly liked the idea of changing posture from defensive to leaning forward like skiing — it’s scary but ultimately far more efficient — but there are way more) and also the idea that <a href="https://read.fluxcollective.org/p/110?ref=vickyteinaki.com#%C2%A7success-creates-calluses" rel="noopener ugc nofollow">success creates calluses</a></li><li>I also liked the idea that we need to learn how to do ‘<a href="https://theconversation.com/when-critical-thinking-isnt-enough-to-beat-information-overload-we-need-to-learn-critical-ignoring-198549?utm_source=DenseDiscovery-266" rel="noopener ugc nofollow">critical ignoring</a>’</li><li><a href="https://store.swissinnovation.academy/newsletters/eyJfcmFpbHMiOnsibWVzc2FnZSI6Ik1UWTNOREkxTmc9PSIsImV4cCI6bnVsbCwicHVyIjoibmV3c2xldHRlciJ9fQ==--9da6080effc09a8f550240722b751120b0e027aae8016eb9d6dfb7c358ed241b/preview?untrackable=true&amp;ref=vickyteinaki.com" rel="noopener ugc nofollow">Danielle Catalanotto spoke to Live Work’s Ben Reason about strange service design rules</a>—I found it interesting that he finds that even governments in different countries have different values (he compares the UK’s more transactional and efficiency based model to Norway thinking about long-term relationships)</li><li>That said, here in the UK Policy Lab’s Vanessa Lefton and Alex Fleming write about <a href="https://openpolicy.blog.gov.uk/2023/10/31/shifting-policy-systems-a-framework-for-what-to-do-and-how-to-do-it/?ref=vickyteinaki.com" rel="noopener ugc nofollow">working with disadvantaged people and multiple departments to do systems change in policy</a></li><li>Yes, <a href="https://niksilver.com/2023/12/05/we-can-be-user-centred-in-technical-projects/?ref=vickyteinaki.com" rel="noopener ugc nofollow">we can be user-centred in technical projects</a> (thanks Nik for this blog post)</li><li>I liked this model from <a href="https://18f.gsa.gov/2023/12/05/Sharing-artifacts-and-outputs-from-research/?ref=vickyteinaki.com" rel="noopener ugc nofollow">18F about when and how to share user research artefacts</a> (or ‘artifacts’ in the US spelling)—transcripts need care, but diagrams and prototypes should be open</li><li><a href="https://www.benjystanton.co.uk/blog/helping-to-get-quality-code-into-production-as-an-interaction-designer/?ref=vickyteinaki.com" rel="noopener ugc nofollow">Helping to get quality code into production as an interaction designer</a></li><li><a href="https://www.linkedin.com/feed/update/urn:li:activity:7138903082905546752/?ref=vickyteinaki.com" rel="noopener ugc nofollow">Ross Ferguson</a> admired the <a href="https://insidegovuk.blog.gov.uk/2023/12/08/changing-the-gov-uk-proposition-supporting-our-strategy-for-growth/?ref=vickyteinaki.com" rel="noopener ugc nofollow">new GOV.UK proposition</a>, compared it to the also-good-but-different <a href="https://www.nhs.uk/about-us/about-the-nhs-website/?ref=vickyteinaki.com" rel="noopener ugc nofollow">NHS website proposition</a>, and then <a href="https://www.linkedin.com/feed/update/urn:li:activity:7138903082905546752?commentUrn=urn%3Ali%3Acomment%3A%28activity%3A7138903082905546752%2C7138953802384076800%29&amp;dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287138953802384076800%2Curn%3Ali%3Aactivity%3A7138903082905546752%29&amp;ref=vickyteinaki.com" rel="noopener ugc nofollow">Heledd Quaeck</a> shared <a href="https://naturalresources.wales/footer-links/proposition-what-goes-on-the-natural-resources-wales-website/?lang=en&amp;ref=vickyteinaki.com" rel="noopener ugc nofollow">Natural Resource Wales website proposition</a></li></ul><h1 id="other-stuff">Other stuff</h1><ul><li><a href="https://thereader.mitpress.mit.edu/a-brief-200-year-history-of-synesthesia/?ref=vickyteinaki.com" rel="noopener ugc nofollow">An excerpt from Richard C. Cytowic’s book “Synaesthesia”</a> reminds us that conditions have to be noticed to exist, and for synaesthesia this only happened 200 years ago</li><li>Possibly the most charming anthropology book you’ll ever see: <a href="https://thereader.mitpress.mit.edu/michael-taussigs-delightful-anthropological-postcards/?ref=vickyteinaki.com" rel="noopener ugc nofollow">Michael Taussig’s “Postcards for Mia”</a>, chronicling his hand-drawn postcards he sent to his granddaughter, the titular Mia.</li><li>the wild story of <a href="https://slate.com/culture/2023/12/melrose-place-abortion-art-gala-committee-mel-chin.html?ref=vickyteinaki.com" rel="noopener ugc nofollow">activist art getting smuggled into of all things… Melrose Place</a>. (Yes, *that* Melrose Place).</li><li><a href="https://twitter.com/ContentDesignLN/status/1731991864151068965?ref=vickyteinaki.com" rel="noopener ugc nofollow">Christmas Cards, GOV.UK style</a> (and <a href="https://twitter.com/snowing_circle/status/1732043398826352922?ref=vickyteinaki.com" rel="noopener ugc nofollow">with a warning</a>).</li><li>Meanwhile, over in New Zealand, it's summer, and The Spinoff talks about <a href="https://thespinoff.co.nz/pop-culture/01-01-2024/togs-togs-undies-the-story-behind-nzs-most-iconic-summer-ad-2?ref=vickyteinaki.com" rel="noreferrer">the classic Kiwi 'togs togs togs undies' ad for Trumpet Ice Cream</a></li><li>also with New Zealand: there’s a great article by Alan Baxter in the LA Times on <a href="https://www.latimes.com/entertainment-arts/movies/story/2023-11-28/lord-of-the-rings-return-of-the-king-20th-oscars-new-zealand-film-industry?ref=vickyteinaki.com" rel="noopener ugc nofollow">the effect that Lord of the Rings had on New Zealand</a>, 20 years after Return of the King won all those Oscars.</li><li>continuing with the LA Times: film critic Justin Chang on <a href="https://www.latimes.com/entertainment-arts/movies/story/2023-11-22/falling-back-in-love-with-moviegoing-theaters-justin-chang-critic-essay?ref=vickyteinaki.com" rel="noopener ugc nofollow">the highs and lows of filmgoing in (US) theatres in 2023</a>.</li><li><a href="https://twitter.com/skyler_higley/status/1733203005556572305?ref=vickyteinaki.com" rel="noopener ugc nofollow">a staff writer reflects on his best gags as he departs<u> </u><em>the Onion</em>.</a></li><li>And finally, there are some fun things on social media where people really try to understand a genre. I love <a href="https://www.tiktok.com/@bruhstre?ref=vickyteinaki.com" rel="noreferrer">the guy that is trying to listen to every music genre on spotify</a> - 54 in, nearly 4000 to go (I was intrigued by <a href="https://www.tiktok.com/@bruhstre/video/7288810814314646827?ref=vickyteinaki.com" rel="noreferrer">skweee</a>, '<a href="https://www.tiktok.com/@bruhstre/video/7254337551891287342?ref=vickyteinaki.com" rel="noreferrer">accordion</a>' and <a href="https://www.tiktok.com/@bruhstre/video/7306620995887041838?ref=vickyteinaki.com" rel="noreferrer">meme rap</a>, suitably horrified by <a href="https://www.tiktok.com/@bruhstre/video/7310317658338102571?ref=vickyteinaki.com" rel="noreferrer">redneck</a>, but was stunned that he'd never heard of Motown), and also the person that is trying to <a href="https://www.tiktok.com/@seemagetsbaked?ref=vickyteinaki.com" rel="noreferrer">cook the national dish of every country</a> (the UK's was a sunday lunch. I have no idea what New Zealand's will be - a sausage sizzle? meat pie?  boiled puha and fish heads?) </li></ul><p>See you all in 2024,</p><p>Vicky</p>
+</div>
+  </div>
+</main>
+<footer class="site-footer">
+  <p>Archived from <a href="https://www.vickyteinaki.com" target="_blank" rel="noopener">vickyteinaki.com</a>
+  &mdash; all writing by Vicky Teinaki</p>
+</footer>
+<script async src="https://scripts.withcabin.com/hello.js"></script>
+</body>
+</html>

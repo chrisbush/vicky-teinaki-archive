@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>40. Imagination — Vicky Teinaki</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --color-bg: #ffffff;
+  --color-text: #1a1a1a;
+  --color-secondary: #6b7280;
+  --color-border: #e5e7eb;
+  --color-accent: #4b6285;
+  --color-surface: #f9fafb;
+  --color-tag-blog: #dbeafe;
+  --color-tag-blog-text: #1e40af;
+  --color-tag-news: #fce7f3;
+  --color-tag-news-text: #9d174d;
+  --font-sans: 'Mulish', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
+  --content-width: 720px;
+  --wide-width: 1040px;
+  --radius: 6px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  line-height: 1.75;
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Header ── */
+.site-header {
+  border-bottom: 1px solid var(--color-border);
+  padding: 0 24px;
+  position: sticky;
+  top: 0;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(8px);
+  z-index: 100;
+}
+.site-header-inner {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  gap: 24px;
+}
+.site-title {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-text);
+  text-decoration: none;
+  letter-spacing: -0.015em;
+  flex-shrink: 0;
+}
+.site-title:hover { color: var(--color-accent); }
+
+.site-nav {
+  display: flex;
+  gap: 1.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.site-nav a {
+  color: var(--color-secondary);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.site-nav a:hover, .site-nav a.active { color: var(--color-text); }
+
+/* ── Tag pills ── */
+.tag {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 3px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.tag-blog    { background: var(--color-tag-blog);  color: var(--color-tag-blog-text); }
+.tag-newsletter { background: var(--color-tag-news); color: var(--color-tag-news-text); }
+
+/* ── Back link ── */
+.back-wrap {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 20px 24px 0;
+}
+.back-link {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--color-secondary);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.back-link:hover { color: var(--color-text); }
+
+/* ── Featured image ── */
+.featured-image {
+  max-width: var(--wide-width);
+  margin: 32px auto 0;
+  padding: 0 24px;
+}
+.featured-image img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  display: block;
+}
+
+/* ── Article page ── */
+.article-wrap {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 48px 24px 96px;
+}
+.article-header { margin-bottom: 48px; }
+.article-tag-row { margin-bottom: 14px; }
+.article-title {
+  font-family: var(--font-sans);
+  font-size: clamp(1.9rem, 5vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  margin-bottom: 18px;
+  color: var(--color-text);
+}
+.article-meta {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--color-secondary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.article-meta a {
+  color: var(--color-accent);
+  text-decoration: none;
+  font-size: 0.8rem;
+}
+.article-meta a:hover { text-decoration: underline; }
+
+/* ── Content ── */
+.article-content {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+.article-content > * + * { margin-top: 1.4em; }
+
+.article-content h1,
+.article-content h2,
+.article-content h3,
+.article-content h4,
+.article-content h5,
+.article-content h6 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin-top: 2.2em;
+  margin-bottom: 0.4em;
+  color: var(--color-text);
+}
+.article-content h2 { font-size: 1.5rem; }
+.article-content h3 { font-size: 1.25rem; }
+.article-content h4 { font-size: 1.1rem; }
+
+.article-content a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+}
+.article-content a:hover { color: var(--color-text); }
+
+.article-content blockquote {
+  border-left: 3px solid var(--color-border);
+  padding: 0.25em 0 0.25em 1.25em;
+  color: var(--color-secondary);
+  font-style: italic;
+}
+.article-content blockquote p { margin-top: 0; }
+
+.article-content ul, .article-content ol { padding-left: 1.6em; }
+.article-content li + li { margin-top: 0.35em; }
+
+.article-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  display: block;
+  margin: 1.5em auto;
+}
+.article-content figure { margin: 2em 0; }
+.article-content figcaption {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  text-align: center;
+  margin-top: 0.5em;
+}
+.article-content code {
+  font-family: ui-monospace, 'Courier New', monospace;
+  font-size: 0.875em;
+  background: var(--color-surface);
+  padding: 0.15em 0.4em;
+  border-radius: 3px;
+}
+.article-content pre {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  padding: 1.25rem;
+  border-radius: var(--radius);
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.article-content pre code { background: none; padding: 0; }
+.article-content hr {
+  border: none;
+  border-top: 1px solid var(--color-border);
+  margin: 2.5em 0;
+}
+.article-content table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  font-family: var(--font-sans);
+}
+.article-content th, .article-content td {
+  border: 1px solid var(--color-border);
+  padding: 8px 12px;
+  text-align: left;
+}
+.article-content th { background: var(--color-surface); font-weight: 600; }
+
+/* ── Index hero ── */
+.index-hero {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: 56px 24px 48px;
+  text-align: center;
+}
+.index-hero-name {
+  font-family: var(--font-sans);
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin-bottom: 10px;
+}
+.index-hero-sub {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  color: var(--color-secondary);
+  max-width: 560px;
+  margin: 0 auto 20px;
+  line-height: 1.5;
+}
+.index-hero-counts {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--color-secondary);
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+.index-hero-link {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--color-accent);
+  text-decoration: none;
+}
+.index-hero-link:hover { text-decoration: underline; }
+
+/* ── Filter bar ── */
+.filter-bar {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 20px 24px 0;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-family: var(--font-sans);
+  flex-wrap: wrap;
+}
+.filter-btn {
+  padding: 5px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  background: none;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-secondary);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.filter-btn:hover { border-color: var(--color-accent); color: var(--color-accent); }
+.filter-btn.active { background: var(--color-text); color: #fff; border-color: var(--color-text); }
+
+/* ── Index list ── */
+.index-main {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 40px 24px 96px;
+}
+.year-section { margin-bottom: 48px; }
+.year-section[hidden] { display: none; }
+.year-heading {
+  font-family: var(--font-sans);
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--color-text);
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.year-count {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--color-secondary);
+}
+.post-list { list-style: none; }
+.post-item {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: baseline;
+  gap: 12px 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.post-item:last-child { border-bottom: none; }
+.post-title {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  min-width: 0;
+}
+.post-title a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+.post-title a:hover {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.post-date {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  white-space: nowrap;
+}
+
+/* ── About page ── */
+.about-wrap {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 56px 24px 96px;
+}
+.about-wrap h1 {
+  font-family: var(--font-sans);
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin-bottom: 32px;
+  line-height: 1.2;
+}
+.about-content {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+.about-content > * + * { margin-top: 1.4em; }
+.about-content a { color: var(--color-accent); }
+.about-content a:hover { text-decoration: underline; }
+.about-content p:last-child { font-style: italic; color: var(--color-secondary); }
+
+/* ── Footer ── */
+.site-footer {
+  border-top: 1px solid var(--color-border);
+  padding: 28px 24px;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+}
+.site-footer a { color: var(--color-secondary); }
+.site-footer a:hover { color: var(--color-text); }
+
+/* ── Embedded content notice ── */
+.embed-notice {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  font-style: italic;
+  padding: 8px 12px;
+  border: 1px dashed var(--color-border);
+  border-radius: 4px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+  .site-nav { gap: 1rem; font-size: 0.8rem; }
+  .post-item {
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+  }
+  .post-date { grid-row: 2; grid-column: 1; }
+  .post-item .tag { grid-row: 1; grid-column: 2; }
+}
+
+/* ── Skip link (accessibility) ── */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.skip-link:focus {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  padding: 10px 18px;
+  background: var(--color-text);
+  color: #fff;
+  border-radius: var(--radius);
+  z-index: 9999;
+  text-decoration: none;
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-title" href="../index.html">Vicky Teinaki</a>
+    <nav class="site-nav" aria-label="Site navigation">
+      <a href="../index.html">All posts</a>
+      <a href="../about-vicky.html">About Vicky</a>
+      <a href="../about.html">About this archive</a>
+    </nav>
+  </div>
+</header>
+<div class="back-wrap">
+  <a class="back-link" href="../index.html">&#8592; All posts</a>
+</div>
+
+<div class="featured-image"><img src="../images/4308e610da7c5d.webp" alt="" loading="lazy"></div>
+<main id="main-content" class="article-wrap">
+  <header class="article-header">
+    <div class="article-tag-row"><span class="tag tag-newsletter">Newsletter</span></div>
+    <h1 class="article-title">40. Imagination</h1>
+    <div class="article-meta">
+      <time>30 April 2024</time>
+      <span>&middot;</span>
+      <a href="https://www.vickyteinaki.com/newsletter/40-imagination/" target="_blank" rel="noopener">View original &#8599;</a>
+    </div>
+  </header>
+  <div class="article-content">
+<div class="single-content gh-content gh-canvas">
+<p>I celebrated my birthday this month. I had a week off and stayed local, which meant I was able to explore local spas and art installations (such as the Baltic's local community outreach work on imagining the future). It also meant that I had a chance to read books both at home and even at the spa with friends.</p><p>I was on a data visualisation binge and so revisited <a href="https://informationisbeautiful.net/2009/the-visual-miscellaneum/?ref=vickyteinaki.com" rel="noopener ugc nofollow">David McCandles’ 2009<u> </u><em>Visual Miscellany</em></a> for the first time since it came out (or at least when I had been avidly following the blog). What struck me more than anything from the book was how the late 2000s was a simpler time with hope for technology and hand-created visualisations. As part of this, I looked back at things I'd been writing about online back at the time, found out that infosthetics is no longer a thing (RIP), however Information Is Beautiful is still going strong and in fact has a <a href="https://www.tickettailor.com/events/informationisbeautiful/1190391?ref=vickyteinaki.com" rel="noopener ugc nofollow">London live show Tuesday 25 June and some online sessions</a>!)<em> </em>In comparison, <a href="https://mitpress.mit.edu/9780262545310/data-action/?ref=vickyteinaki.com" rel="noopener ugc nofollow"><em>Data Action</em></a> was released in 2022 and far more of this time, for example being at pains to highlight the power involved in making maps and how participants should be involved in the making of the work. As it turned out I was familiar with not only the classic examples (cholera map, tube map and so on) but also many of the newer ones (how online self-reporting of potholes skews to the privileged I believe was one),  it has new-to-me examples of data journalism such as mapping air pollution in China before the 2008 Olympics. </p><p>A few other books related to imagination and collective action.  The core conceit of Jon Alexander’s <a href="https://www.jonalexander.net/?ref=vickyteinaki.com" rel="noopener ugc nofollow"><em>Citizens</em></a> is that for centuries people were thought of as subjects, then recently consumers, but that we should be aiming to be citizens. The most interesting part for me was hearing about how Taiwan got to be where it was—not only were there democracy hackers like Audrey Tang, but the government also listened to them. (Speaking of which, Tang and others have an open source book called <a href="https://www.plurality.net/chapters/?ref=vickyteinaki.com" rel="noopener ugc nofollow"><em>Plurality</em></a>). Also related was David Delmar Senties’ <a href="https://www.harvard.com/book/what_we_build_with_power/?ref=vickyteinaki.com" rel="noopener ugc nofollow"><em>What We Build With Power</em></a><em> </em>and the need to organise (and, in links rather than books, Sarah Fathallah’s <a href="https://dscout.com/people-nerds/sarah-fathallah?ref=vickyteinaki.com" rel="noopener ugc nofollow">Every Space is Political</a> and <a href="https://systemic-design.org/contexts/vol2/methodological-pluralism/?ref=vickyteinaki.com" rel="noopener ugc nofollow">Haley Fitzpatrick, Tobias Luthe, and Birger Sevaldson’s methodological pluralism in practice</a> with a great diagram).</p><p>I also loved the Othering and Belonging Institute’s <a href="https://belonging.berkeley.edu/transformative-research-toolkit?emci=025ca291-28e6-ee11-aaf0-002248223794&amp;emdi=c9451d69-d3e6-ee11-aaf0-002248223794&amp;ceid=7512024&amp;ref=vickyteinaki.com" rel="noopener ugc nofollow"><em>Transformative Research Toolkit</em></a> and in particular the work on archival research as related to participatory action research (namely that it can be useful in countering myths of objectivity but also requires criticality as information may be missing). See also: <a href="https://cesta.stanford.edu/research/resources?ref=vickyteinaki.com" rel="noopener ugc nofollow">Stanford’s resources for digital humanities</a>. </p><h2 id="this-month-in-digital-government-and-design">This month in digital government and design</h2><p>I'm not sure if a lot has happened this month or that I've just been catching up on links…</p><ul><li>The interesting AI work in government (actually interesting!) continues, from <a href="https://www.linkedin.com/posts/timpaul_posting-this-again-as-it-got-a-fair-bit-of-activity-7186950757131112448-5B5G?utm_source=share&amp;utm_medium=member_desktop" rel="noreferrer">Tim Paul of GDS demoing how to use AI to transform paper forms to GOV.UK ones</a> to the FCDO triaging 80% of questions to the correct answer (though Tom Loosemore muses about <a href="https://tomloosemorework.wordpress.com/2024/04/18/ai-and-the-cost-of-failure/?ref=vickyteinaki.com" rel="noopener ugc nofollow">whether the failure demand from 20% of incorrect answers is good enough</a>). Tim also wrote about <a href="https://www.timpaul.co.uk/posts/automation-and-the-jevons-paradox/?ref=vickyteinaki.com" rel="noreferrer">automation and the Jevons paradox</a>. Somewhat related: <a href="https://thisisimportant.net/posts/docs-as-code-broken-promise/?ref=vickyteinaki.com" rel="noopener ugc nofollow">Docs as code is a broken promise</a> is also a good reminder of the gulf between an idea and actual working systems</li><li>On the hip thing before AI came along, James Higgott reflects on <a href="https://jiggott.medium.com/appy-now-4389c24997a6?ref=vickyteinaki.com" rel="noopener">apps in the public sector</a>. Meanwhile, Don Moyniham bemoans <a href="https://donmoynihan.substack.com/p/the-digital-tyranny-of-needing-an" rel="noopener ugc nofollow">the trend of all tasks done online requiring an account</a>.</li><li>“As a service designer, my role is often to try and help the team to think about the context that the product sits within and be the ‘glue’ between different products” <a href="https://digitalpublicservices.gov.wales/blog/service-manual-beta-some-lessons-learned?ref=vickyteinaki.com" rel="noopener ugc nofollow">Wales’ CPDS team on creating their service manual</a></li><li>Over on LinkedIn there has been a great discussion as kicked off by Andy Jones of DfE about <a href="https://www.linkedin.com/feed/update/urn:li:activity:7186422407283265536/?ref=vickyteinaki.com" rel="noopener ugc nofollow">the need to always baseline people on why we do user-centred design</a>. Speaking of baselining, Ben Cheetham has revived the <a href="https://verify-local-patterns.onrender.com/service-patterns/concessionary-travel/overview/code?ref=vickyteinaki.com" rel="noopener ugc nofollow">prototype for local gov service patterns</a> (even if it only has 2 at present), Emily Webber has written about <a href="https://emilywebber.co.uk/team-taxonomies-for-digital-data-and-technology-organisations/?ref=vickyteinaki.com" rel="noopener ugc nofollow">team taxonomies for digital, data and technology organisations</a> , and the <a href="https://www.publictechnology.net/2024/03/20/education-and-skills/do-you-have-the-right-skills-are-you-underestimating-the-work-required-naos-guide-to-the-digital-questions-senior-leaders-should-ask/?utm_medium=email&amp;utm_campaign=PT+Daily+newsletter+8th+of+April&amp;utm_content=PT+Daily+newsletter+8th+of+April+CID_2932cf1d62ef9e8a91b55175469723cd&amp;utm_source=Email+newsletters&amp;utm_term=Do+you+have+the+right+skills+Are+you+underestimating+the+work+required+NAOs+guide+to+the+digital+questions+senior+leaders+should+ask" rel="noopener ugc nofollow">NAO has made a guide to the digital questions senior leaders should ask</a></li><li>More generally relating to organisations and their histories: David Knott writes about <a href="https://www.linkedin.com/pulse/software-development-problem-akrasia-david-knott-tnrqe/?ref=vickyteinaki.com" rel="noopener ugc nofollow">akrasia (weakness of the will) and enterprise tech</a>, Millie Begovic writes about <a href="https://medium.com/@undp.innovation/illusion-of-control-institutional-artifacts-of-certainty-3788d2df61d8?ref=vickyteinaki.com" rel="noopener">the illusion of control with institutional artifacts of certainty</a>, <a href="https://www.linkedin.com/posts/johnpcutler_stop-trying-to-fix-things-write-a-new-story-activity-7179617147596275713-ZQXr/?ref=vickyteinaki.com" rel="noopener ugc nofollow">John Cutler talks fixes and histories</a> and Samantha Cohen describes <a href="https://medium.com/@samanthacohen294/the-cost-of-a-conways-defect-7999883441e0?ref=vickyteinaki.com" rel="noopener">The Cost of a Conway’s Defect</a> (referring to Conway’s Law in that IT inevitably reflects an organisation’s structures for better or worse and renaming it as Conway's Defect). And to finish things off with a card deck, the <a href="https://www.made-manifest.com/resources/barriers-to-service-design-in-government-card-deck?ref=vickyteinaki.com" rel="noopener ugc nofollow">Barriers to Service Design in Government — Card Deck</a> also looks good (if a bit too relatable)</li><li>Content posts: great blog post from <a href="https://medium.com/kainosxd/user-research-methods-for-testing-content-397cdba75aaa?ref=vickyteinaki.com" rel="noopener">Amy Noss and Małgorzata Sobecka on user research methods for testing content</a>—I’d love to see more tree tests and cloze tests used as they seem to have got lost in the rush to test prototypes. Meanwhite, Ema Thornhill writes about how <a href="https://medium.com/content-at-scope/content-designers-as-users-of-user-researchers-content-87c430a2fff0?ref=vickyteinaki.com" rel="noopener">tweaking user need formats to better help content designers</a> (bringing in more of jobs to be done formats though they don’t explicitly say this). Credit to the team for really trying out the format so that they could talk about their changes with confidence.</li><li>A bit of information architecture stuff: <a href="https://www.scroll.co.uk/scroll-blog/information-architecture?ref=vickyteinaki.com" rel="noopener ugc nofollow">David McComb talked about information architecture tasks</a> while <a href="https://www.figma.com/community/file/1365404361256438806/three-fun-activities-for-ia-projects?ref=vickyteinaki.com" rel="noopener ugc nofollow">Figma has created activities for doing information architecture</a> Speaking of architecture, <a href="http://pre-discovery%20and%20the%20challenge%20of%20the%20fuzzy%20front-end%20of%20digital%20transformation/" rel="noopener ugc nofollow">Gordon Ross talks about pre-discovery</a>, how it should really be exploration (which has been <a href="https://defradigital.blog.gov.uk/2017/08/07/what-weve-learned-about-preparing-for-discovery/?ref=vickyteinaki.com" rel="noopener ugc nofollow">mentioned by others</a>) but also most intriguingly about how it could be seen as defining the architecture of the problem.</li><li>Some accessibility links: The Government Digital Service (GDS) has written about <a href="https://accessibility.blog.gov.uk/2024/04/04/gov-uk-id-check-app-building-an-accessible-digital-identity-app/?ref=vickyteinaki.com" rel="noopener ugc nofollow">making the GOV.UK ID Check app accessible</a>. There's also an excellent piece on Michele Williams on Smashing Magazine about <a href="https://www.smashingmagazine.com/2024/04/conducting-accessibility-research-inaccessible-ecosystem/?ref=vickyteinaki.com" rel="noreferrer">doing accessibility research in an inaccessible ecosystem</a>. And Joel Stroheimer has a nice set guide for <a href="https://www.joelstrohmeier.co.uk/blog/forms-common-accessibility-issues-and-how-to-avoid-them/?ref=vickyteinaki.com" rel="noopener ugc nofollow">forms: common accessibility issues and ways to avoid them</a></li><li>Following the money: the Department of Levelling UP, Housing and Communities (DLUHC) has written about <a href="https://dluhcdigital.blog.gov.uk/2024/04/04/a-foot-in-the-digital-front-door-expanding-digital-thinking-in-policy-making/?ref=vickyteinaki.com" rel="noopener ugc nofollow">using user-centred design techniques to consider their digital spend control process</a>. Similarly, Rumman Amin talks about <a href="https://rummanamin.co.uk/digital-front-door-alternatives-to-a-business-case/?ref=vickyteinaki.com" rel="noopener ugc nofollow">making 'digital front doors' have a light touch and oucome focused pitch deck rather than a business case</a>.</li><li>Last month <a href="https://schoolofbeing.world/designers-listening-circle-reflections/?ref=vickyteinaki.com" rel="noopener ugc nofollow">the School of Being did a designers’ listening circle and wrote up what was discussed</a>- some interesting points about the misunderstanding of co-design and the extra pressures of designing with social crises</li><li>I liked this piece by Lynsey Jane about <a href="https://medium.com/ft-product-technology/going-beyond-good-our-product-principles-10b186de8ee6?ref=vickyteinaki.com" rel="noopener">going beyond good for product at the Financial Times</a>. I particularly liked the way of creating digital information radiators by making stickers, slack emoji and awarding best use of principles each sprint.</li><li>When I was working in London I tried one or two Amazon Fresh stores, and found it weird to just walk out. <a href="https://gizmodo.com/amazon-reportedly-ditches-just-walk-out-grocery-stores-1851381116?ref=vickyteinaki.com" rel="noopener ugc nofollow">The documentation on Amazon shutting it down has shown that in true Wizard of Oz style, it was not automated but in fact had people in India just watching shopper’s movements</a></li><li>Finally, <a href="https://creativebureaucracy.org/tickets/?ref=vickyteinaki.com" rel="noopener ugc nofollow">The Creative Bureaucracy Festival</a> is happening this June in Berlin—looks good.</li></ul><h2 id="miscellany">Miscellany</h2><ul><li>This month the <a href="https://www.npg.org.uk/whatson/exhibitions/2023/yevonde-life-and-colour/?ref=vickyteinaki.com" rel="noopener ugc nofollow"><em>Yevonde Life in Colour</em></a> exhibition was in Newcastle. I recommend it if only to see both how much filmed well in the 1930s look just like us, and to marvel at the craft of well executed photography. (I also liked Yevonde’s staunch feminism through suffragism). I also caught the dance <em>Edward Scissorhands</em> (interesting with great leads, though I felt that <a href="https://www.timeout.com/london/dance/edward-scissorhands-review?ref=vickyteinaki.com" rel="noopener ugc nofollow">Time Out last year was fair</a>) and the excellent <a href="https://www.sixchickflicks.com/?mc_cid=1e7d1a70ae&amp;mc_eid=UNIQID&amp;ref=vickyteinaki.com" rel="noreferrer">Six Chick Flicks parody show</a> (also touring the country - this was the first sold out show).</li><li>I had to travel for work, started watching TV in my hotel room and fell in love with Sky Arts shows, from the <a href="https://www.sky.com/watch/channel/sky-arts/portrait-artist-of-the-year/episodes/season-10/episode-1?ref=vickyteinaki.com" rel="noopener ugc nofollow">portrait</a> and <a href="https://www.telegraph.co.uk/tv/0/landscape-artist-year-celebrity-special-review-mixed-bag-vic/?ref=vickyteinaki.com" rel="noopener ugc nofollow">landscape painting</a> competitions hosted by Stephen Mangan, to <a href="https://www.sky.com/watch/title/series/36dc9057-5c87-4cfd-b511-b7ea15177acd?ref=vickyteinaki.com" rel="noopener ugc nofollow">Bill Bailey showing master crafters learning new techniques</a>. What struck me more than anything about these shows was the gentle critique of the works: thoughtful and considered but never mean. It reminded me of Dan Saffer’s wonderful ‘<a href="https://odannyboy.medium.com/everything-ive-ever-learned-about-giving-design-critiques-i-learned-from-tim-gunn-c1b7381e493a?ref=vickyteinaki.com" rel="noopener">everything I learned about design critique I learned from Tim Gunn [of Parsons and<u> </u><em>Project Runway</em>]</a>’.</li><li>Speaking of screens, <a href="https://thespinoff.co.nz/society/15-04-2024/staring-down-the-silent-epidemic-of-childrens-myopia?ref=vickyteinaki.com" rel="noopener ugc nofollow">too much screen time (and not enough looking at things far away) is causing childhood myopia</a></li><li><a href="https://www.nytimes.com/2024/04/03/movies/julia-stiles-10-things-interview.html?unlocked_article_code=1.mE0.k8nC.qvziqhICXZNf&amp;smid=url-share&amp;ref=vickyteinaki.com" rel="noopener ugc nofollow">25 years after the release of<u> </u><em>10 Things I Hate About You</em>, Julia Stiles reflects on the movie’s affect on her career</a></li><li>A reminder of the power of indigenous knowledge: <a href="https://www.sbs.com.au/nitv/article/the-stunning-accuracy-of-ancient-songlines-led-to-the-underwater-discovery-of-artefacts/0ofp4tqdu?ref=vickyteinaki.com" rel="noopener ugc nofollow">modern science discovered these ancient artefacts, confirming millennia-old Songlines</a></li><li>I love these <a href="https://www.presentandcorrect.com/blogs/blog/the-function-of-colour-in-schools-hospitals-1930?ref=vickyteinaki.com" rel="noopener ugc nofollow">1950s illustrations of how to use colour in hospitals, schools and factories</a></li><li>Also retrograde, but not in a good way: <a href="https://kifinfo.no/en/2024/03/women-end-doing-academic-housework?ref=vickyteinaki.com" rel="noopener ugc nofollow">women in academia end up doing the academic housework</a>. Studies show that men often deliberately avoid tasks that won’t affect their career.</li><li>And finally, you need the joy in this life of a <a href="https://www.instagram.com/reel/C52imT9rIO6/?igsh=MWhlcDBic3U2eHNuMA%3D%3D&amp;ref=vickyteinaki.com" rel="noreferrer">bulldog on a treadmill</a> (and follow the instructions)</li></ul>
+</div>
+  </div>
+</main>
+<footer class="site-footer">
+  <p>Archived from <a href="https://www.vickyteinaki.com" target="_blank" rel="noopener">vickyteinaki.com</a>
+  &mdash; all writing by Vicky Teinaki</p>
+</footer>
+<script async src="https://scripts.withcabin.com/hello.js"></script>
+</body>
+</html>

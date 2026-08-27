@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>22. Shy bairns get nowt — Vicky Teinaki</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --color-bg: #ffffff;
+  --color-text: #1a1a1a;
+  --color-secondary: #6b7280;
+  --color-border: #e5e7eb;
+  --color-accent: #4b6285;
+  --color-surface: #f9fafb;
+  --color-tag-blog: #dbeafe;
+  --color-tag-blog-text: #1e40af;
+  --color-tag-news: #fce7f3;
+  --color-tag-news-text: #9d174d;
+  --font-sans: 'Mulish', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
+  --content-width: 720px;
+  --wide-width: 1040px;
+  --radius: 6px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  line-height: 1.75;
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Header ── */
+.site-header {
+  border-bottom: 1px solid var(--color-border);
+  padding: 0 24px;
+  position: sticky;
+  top: 0;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(8px);
+  z-index: 100;
+}
+.site-header-inner {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  gap: 24px;
+}
+.site-title {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-text);
+  text-decoration: none;
+  letter-spacing: -0.015em;
+  flex-shrink: 0;
+}
+.site-title:hover { color: var(--color-accent); }
+
+.site-nav {
+  display: flex;
+  gap: 1.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.site-nav a {
+  color: var(--color-secondary);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.site-nav a:hover, .site-nav a.active { color: var(--color-text); }
+
+/* ── Tag pills ── */
+.tag {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 3px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.tag-blog    { background: var(--color-tag-blog);  color: var(--color-tag-blog-text); }
+.tag-newsletter { background: var(--color-tag-news); color: var(--color-tag-news-text); }
+
+/* ── Back link ── */
+.back-wrap {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 20px 24px 0;
+}
+.back-link {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--color-secondary);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.back-link:hover { color: var(--color-text); }
+
+/* ── Featured image ── */
+.featured-image {
+  max-width: var(--wide-width);
+  margin: 32px auto 0;
+  padding: 0 24px;
+}
+.featured-image img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  display: block;
+}
+
+/* ── Article page ── */
+.article-wrap {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 48px 24px 96px;
+}
+.article-header { margin-bottom: 48px; }
+.article-tag-row { margin-bottom: 14px; }
+.article-title {
+  font-family: var(--font-sans);
+  font-size: clamp(1.9rem, 5vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  margin-bottom: 18px;
+  color: var(--color-text);
+}
+.article-meta {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--color-secondary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.article-meta a {
+  color: var(--color-accent);
+  text-decoration: none;
+  font-size: 0.8rem;
+}
+.article-meta a:hover { text-decoration: underline; }
+
+/* ── Content ── */
+.article-content {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+.article-content > * + * { margin-top: 1.4em; }
+
+.article-content h1,
+.article-content h2,
+.article-content h3,
+.article-content h4,
+.article-content h5,
+.article-content h6 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin-top: 2.2em;
+  margin-bottom: 0.4em;
+  color: var(--color-text);
+}
+.article-content h2 { font-size: 1.5rem; }
+.article-content h3 { font-size: 1.25rem; }
+.article-content h4 { font-size: 1.1rem; }
+
+.article-content a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+}
+.article-content a:hover { color: var(--color-text); }
+
+.article-content blockquote {
+  border-left: 3px solid var(--color-border);
+  padding: 0.25em 0 0.25em 1.25em;
+  color: var(--color-secondary);
+  font-style: italic;
+}
+.article-content blockquote p { margin-top: 0; }
+
+.article-content ul, .article-content ol { padding-left: 1.6em; }
+.article-content li + li { margin-top: 0.35em; }
+
+.article-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  display: block;
+  margin: 1.5em auto;
+}
+.article-content figure { margin: 2em 0; }
+.article-content figcaption {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  text-align: center;
+  margin-top: 0.5em;
+}
+.article-content code {
+  font-family: ui-monospace, 'Courier New', monospace;
+  font-size: 0.875em;
+  background: var(--color-surface);
+  padding: 0.15em 0.4em;
+  border-radius: 3px;
+}
+.article-content pre {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  padding: 1.25rem;
+  border-radius: var(--radius);
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.article-content pre code { background: none; padding: 0; }
+.article-content hr {
+  border: none;
+  border-top: 1px solid var(--color-border);
+  margin: 2.5em 0;
+}
+.article-content table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  font-family: var(--font-sans);
+}
+.article-content th, .article-content td {
+  border: 1px solid var(--color-border);
+  padding: 8px 12px;
+  text-align: left;
+}
+.article-content th { background: var(--color-surface); font-weight: 600; }
+
+/* ── Index hero ── */
+.index-hero {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: 56px 24px 48px;
+  text-align: center;
+}
+.index-hero-name {
+  font-family: var(--font-sans);
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin-bottom: 10px;
+}
+.index-hero-sub {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  color: var(--color-secondary);
+  max-width: 560px;
+  margin: 0 auto 20px;
+  line-height: 1.5;
+}
+.index-hero-counts {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--color-secondary);
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+.index-hero-link {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--color-accent);
+  text-decoration: none;
+}
+.index-hero-link:hover { text-decoration: underline; }
+
+/* ── Filter bar ── */
+.filter-bar {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 20px 24px 0;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-family: var(--font-sans);
+  flex-wrap: wrap;
+}
+.filter-btn {
+  padding: 5px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  background: none;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-secondary);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.filter-btn:hover { border-color: var(--color-accent); color: var(--color-accent); }
+.filter-btn.active { background: var(--color-text); color: #fff; border-color: var(--color-text); }
+
+/* ── Index list ── */
+.index-main {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 40px 24px 96px;
+}
+.year-section { margin-bottom: 48px; }
+.year-section[hidden] { display: none; }
+.year-heading {
+  font-family: var(--font-sans);
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--color-text);
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.year-count {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--color-secondary);
+}
+.post-list { list-style: none; }
+.post-item {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: baseline;
+  gap: 12px 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.post-item:last-child { border-bottom: none; }
+.post-title {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  min-width: 0;
+}
+.post-title a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+.post-title a:hover {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.post-date {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  white-space: nowrap;
+}
+
+/* ── About page ── */
+.about-wrap {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 56px 24px 96px;
+}
+.about-wrap h1 {
+  font-family: var(--font-sans);
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin-bottom: 32px;
+  line-height: 1.2;
+}
+.about-content {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+.about-content > * + * { margin-top: 1.4em; }
+.about-content a { color: var(--color-accent); }
+.about-content a:hover { text-decoration: underline; }
+.about-content p:last-child { font-style: italic; color: var(--color-secondary); }
+
+/* ── Footer ── */
+.site-footer {
+  border-top: 1px solid var(--color-border);
+  padding: 28px 24px;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+}
+.site-footer a { color: var(--color-secondary); }
+.site-footer a:hover { color: var(--color-text); }
+
+/* ── Embedded content notice ── */
+.embed-notice {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  font-style: italic;
+  padding: 8px 12px;
+  border: 1px dashed var(--color-border);
+  border-radius: 4px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+  .site-nav { gap: 1rem; font-size: 0.8rem; }
+  .post-item {
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+  }
+  .post-date { grid-row: 2; grid-column: 1; }
+  .post-item .tag { grid-row: 1; grid-column: 2; }
+}
+
+/* ── Skip link (accessibility) ── */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.skip-link:focus {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  padding: 10px 18px;
+  background: var(--color-text);
+  color: #fff;
+  border-radius: var(--radius);
+  z-index: 9999;
+  text-decoration: none;
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-title" href="../index.html">Vicky Teinaki</a>
+    <nav class="site-nav" aria-label="Site navigation">
+      <a href="../index.html">All posts</a>
+      <a href="../about-vicky.html">About Vicky</a>
+      <a href="../about.html">About this archive</a>
+    </nav>
+  </div>
+</header>
+<div class="back-wrap">
+  <a class="back-link" href="../index.html">&#8592; All posts</a>
+</div>
+
+<div class="featured-image"><img src="../images/51005bff5d5928.jpg" alt="" loading="lazy"></div>
+<main id="main-content" class="article-wrap">
+  <header class="article-header">
+    <div class="article-tag-row"><span class="tag tag-newsletter">Newsletter</span></div>
+    <h1 class="article-title">22. Shy bairns get nowt</h1>
+    <div class="article-meta">
+      <time>30 October 2022</time>
+      <span>&middot;</span>
+      <a href="https://www.vickyteinaki.com/newsletter/23-shy-bairns-get-nowt/" target="_blank" rel="noopener">View original &#8599;</a>
+    </div>
+  </header>
+  <div class="article-content">
+<div class="single-content gh-content gh-canvas">
+<p>Last Thursday was my last working day at the Government Digital Service (GDS). As (I believe) the only civil servant in the department based in the North East, I decided to leave on an educational note, not just with a North East quiz (ranging from luxury clothing brands in the area to the PR antics of the bakery company Greggs) but with leaving stickers of the common Geordie phrase "shy bairns get nowt". For those that don't know the North East, "shy bairns get nowt" means "if you don't ask you don't get", and the sticker design is inspired by the Tyne and Wear Metro - which links it to GOV.UK thanks to a shared typographer, Margaret Calvert. (GDS folks, last I knew there were still some stickers available in the London office, go ask around for them!). </p><p>Speaking of "shy bairns get nowt", I specifically requested a leaving present of a magenta "Government Digital Service" lanyard as they're impossible to find - and after much searching, my colleagues found one! (I also got some other lovely leaving gifts but I'm particularly pleased with this one as I've been coveting that lanyard for years.)</p><p>I'm not starting my new job until late November, as I'm using up a lot of annual leave. In fact, I'm back from a week in Mallorca where I found out not just about <a href="https://miromallorca.com/en/?ref=vickyteinaki.com">the artist Joan Miró</a> but also, thanks to a <a href="https://www.march.es/es/cuenca/exposiciones/bruno-munari-museos?ref=vickyteinaki.com">temporary exhibition at the Juan March museum</a>, the I-should-know-more-about-him-really Italian designer and artist Bruno Munari.  </p><h3 id="this-month-in-digital-government-and-design">This month in digital government and design</h3><p>It's been a big month for GDS - <a href="https://twitter.com/cabinetofficeuk/status/1581972558760607744?ref=vickyteinaki.com">GOV.UK turned 10</a> and their <a href="https://gds.blog.gov.uk/2022/10/06/making-it-easy-to-create-and-publish-digital-forms-on-gov-uk/?ref=vickyteinaki.com">form builder was launched with its first service.</a> </p><p>Speaking of birthdays, the BBC also turned 100. At the <a href="https://www.brightideas.info/?ref=vickyteinaki.com">Bright Ideas g</a>athering in Durham earlier this month, <a href="twitter.com/cubicgarden">Ian Forrester</a> from the BBC R&amp;D department <a href="https://m.youtube.com/watch?v=gPVkfJa3dR4&amp;ref=vickyteinaki.com">spoke</a> about their future efforts to consider things like <a href="https://www.bbc.co.uk/rd/blog/2022-09-adaptive-podcasting?ref=vickyteinaki.com">adaptive podcasting</a>. I also want to read <em><a href="https://www.amazon.co.uk/Uncertain-Vision-Birt-Dyke-Reinvention/dp/0099428938?ref=vickyteinaki.com">Uncertain Vision</a></em> — the book that convinced Ian to join the BBC. (On a very different note, there's a wonderful twitter thread about <a href="https://twitter.com/David_Chippa/status/1582301465741127681?ref=vickyteinaki.com">'random camp moments'</a>: <a href="https://twitter.com/David_Chippa/status/1582301465741127681?ref=vickyteinaki.com">this one is my favourite</a>).</p><p>Earlier this year <a href="https://twitter.com/ad_greenway/status/1501833448163627009?ref=vickyteinaki.com">Andrew Greenaway tweeted some intriguing comments about a 1970s book on how decisions about money are made in government</a>. It turned out that this became a talk that he and Kate Tarling presented last month at the Service Design in Government conference. <a href="https://docs.google.com/presentation/d/1S5s3gDn50gJ3p5R6Eb39Tkv23-xfvv8mU5rv_8rpFy4/edit?ref=vickyteinaki.com">The slides are well worth a look</a>.</p><p>Speaking of the <a href="https://govservicedesign.net/?ref=vickyteinaki.com">Service Design in Government conference</a> - most of the slides are up for the talks! A few other talks that I enjoyed where the slides are now available were Katie French and Jude Webb's talk on <a href="https://govservicedesign.net/programme/if-you-build-it-they-wont-come-how-can-psychology-behaviour-change-shape-service-design?ref=vickyteinaki.com">using behaviour change models</a>, and <a href="https://govservicedesign.net/programme/going-beyond-planting-seeds-practical-advice-impacting-design-maturity?ref=vickyteinaki.com">Martha Edwards' talk on design maturity</a>. (Also not in the slides but on twitter, <a href="https://twitter.com/benunsworth/status/1575800940761731072?ref=vickyteinaki.com">proof that people really do say 'shy bairns get nowt'</a>).</p><p>I didn't go to Service Design in Government last year, but Fionn Tynan-O'Mahony has <a href="https://twitter.com/fionntom/status/1575940132666236929?ref=vickyteinaki.com">shared his slides from that conference</a> about <a href="https://docs.google.com/presentation/d/1PEqdxVd5cQShdXeOu9lX6sZiEOD5XjP9zTsSrSaqB0Y/edit?ref=vickyteinaki.com">paying lip service to co-creation in government</a>. I like that his team were honest enough to acknowledge that they weren't that high up the ladder of participation.</p><p>Sean Boots wrote about <a href="https://sboots.ca/2022/10/12/charbonneau-loops-and-government-it-contracting/?ref=vickyteinaki.com">“Charbonneau Loops” and government IT consulting</a> - the danger of a small pool of consultants doing work with insufficient (or insufficiently experienced) internal oversight.</p><p><a href="https://medium.com/agiledrive/from-agile-coach-to-the-military-officer-breaking-stereotypes-about-leadership-in-the-army-8887590994a0?ref=vickyteinaki.com">An agile coach brings his skills to the Ukrainian military</a>. (yes, Turn the Ship Around gets mentioned).</p><p>I've always struggled a little with the STAR model (Situation, Task, Action, Result) for job interviews, so like this alternative to better <a href="https://jackiebavaro.substack.com/p/use-pearl-instead-of-star-to-shine">show seniority through the PEARL framework</a> (Problem, Epiphany, Action, Result, Learning).</p><p>Here's a good introduction to <a href="https://dscout.com/people-nerds/ethical-problems-tech-design?ref=vickyteinaki.com">ethical problems in tech and design.</a></p><h3 id="miscellany">Miscellany </h3><p>In doing my research for the Tyne and Wear Metro sticker, I found a <a href="https://thebeautyoftransport.com/2017/04/19/m-is-for-metro-calvert-typeface-and-the-nexus-tyne-and-wear-public-transport-visual-identity/?ref=vickyteinaki.com">highly informative blog post on its branding</a>. Props to branding firm Gardiner Richardson for an excellent identity job in the late 2000s.</p><p>Speaking of the North East… </p><blockquote class="twitter-tweet"><p dir="ltr" lang="en">On the day Jack Charlton gets a statue in Ashington, here’s the big man going back to his childhood home on Beatrice Street in 1972. I love this clip so much. <a href="https://t.co/xyIiNLvBbC?ref=vickyteinaki.com">pic.twitter.com/xyIiNLvBbC</a></p>— Dan Jackson (@northumbriana) <a href="https://twitter.com/northumbriana/status/1586287613513584640?ref_src=twsrc%5Etfw&amp;ref=vickyteinaki.com">October 29, 2022</a></blockquote>
+<p class="embed-notice">[Embedded content — view original on vickyteinaki.com]</p>
+<p>Doctor Who finished for a season, announced its new Doctor (as well as bringing back an old one) but really that wasn't the most memorable thing from the episode</p><blockquote class="twitter-tweet"><p dir="ltr" lang="en">the master masquerading as rasputin, dancing to rasputin by boney m, whilst enacting his plan is my exact brand of camp and i am alive <a href="https://twitter.com/hashtag/DoctorWho?src=hash&amp;ref_src=twsrc%5Etfw&amp;ref=vickyteinaki.com">#DoctorWho</a> <a href="https://t.co/CxaB7moLPN?ref=vickyteinaki.com">pic.twitter.com/CxaB7moLPN</a></p>— i am tired ✌🏽 (@iambri_97) <a href="https://twitter.com/iambri_97/status/1584264321378373633?ref_src=twsrc%5Etfw&amp;ref=vickyteinaki.com">October 23, 2022</a></blockquote>
+<p class="embed-notice">[Embedded content — view original on vickyteinaki.com]</p>
+<p>In other TV: "<a href="https://www.theguardian.com/tv-and-radio/2022/sep/25/the-10-strangest-but-also-best-australian-kids-tv-shows-sorted?ref=vickyteinaki.com">The 10 strangest but also best Australian kids’ TV shows – sorted</a>". I guessed I knew what number 1 was and I was right.</p><p>I mentioned the Bright Ideas Gathering. There were some other interesting talks there, ranging from the sobering (Chris Stokel-Walker <a href="https://www.brightideas.info/speakers-2022-chris-stokel-walker/?ref=vickyteinaki.com">talking about the future of Tiktok</a>) to fascinating (<a href="https://www.brightideas.info/dr-chanuki-seresinhe/?ref=vickyteinaki.com">Dr. Chanuki Seresinhe explaining how AI can decide if a place is beautiful</a>) to inspiring (<a href="https://m.youtube.com/watch?v=Pfk6cnPEN0Qhttps://www.brightideas.info/paul-irwin/&amp;ref=vickyteinaki.com">Paul Irwin of interactive storytelling platform for teens Trylife on community in the pandemic</a>). <a href="https://www.brightideas.info/speakers-2022/?ref=vickyteinaki.com">Full list of videos.</a> </p><p><a href="https://www.theguardian.com/world/2022/oct/09/bruno-latour-french-philosopher-anthropologist-dies?ref=vickyteinaki.com">RIP Bruno Latour</a> (Guardian). I didn't realise that he came from a long line of wine makers and that the slow complicated process of winemaking influences his work. <a href="https://twitter.com/aepasek/status/1579092935106519041?ref=vickyteinaki.com">His diagrams were certainly something</a>. </p><p>Finally, for a palate cleanser:</p><blockquote class="twitter-tweet"><p dir="ltr" lang="en">what streaming can be <a href="https://t.co/hOXdaxAx2A?ref=vickyteinaki.com">pic.twitter.com/hOXdaxAx2A</a></p>— stuart (@punished_stu) <a href="https://twitter.com/punished_stu/status/1584850258814586882?ref_src=twsrc%5Etfw&amp;ref=vickyteinaki.com">October 25, 2022</a></blockquote>
+<p class="embed-notice">[Embedded content — view original on vickyteinaki.com]</p>
+<p>Until next time,</p><p>Vicky</p>
+</div>
+  </div>
+</main>
+<footer class="site-footer">
+  <p>Archived from <a href="https://www.vickyteinaki.com" target="_blank" rel="noopener">vickyteinaki.com</a>
+  &mdash; all writing by Vicky Teinaki</p>
+</footer>
+<script async src="https://scripts.withcabin.com/hello.js"></script>
+</body>
+</html>

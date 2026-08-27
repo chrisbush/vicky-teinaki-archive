@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>10 (plus extra) UX Changes for Every Drupal Site — Vicky Teinaki</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --color-bg: #ffffff;
+  --color-text: #1a1a1a;
+  --color-secondary: #6b7280;
+  --color-border: #e5e7eb;
+  --color-accent: #4b6285;
+  --color-surface: #f9fafb;
+  --color-tag-blog: #dbeafe;
+  --color-tag-blog-text: #1e40af;
+  --color-tag-news: #fce7f3;
+  --color-tag-news-text: #9d174d;
+  --font-sans: 'Mulish', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
+  --content-width: 720px;
+  --wide-width: 1040px;
+  --radius: 6px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  line-height: 1.75;
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Header ── */
+.site-header {
+  border-bottom: 1px solid var(--color-border);
+  padding: 0 24px;
+  position: sticky;
+  top: 0;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(8px);
+  z-index: 100;
+}
+.site-header-inner {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  gap: 24px;
+}
+.site-title {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-text);
+  text-decoration: none;
+  letter-spacing: -0.015em;
+  flex-shrink: 0;
+}
+.site-title:hover { color: var(--color-accent); }
+
+.site-nav {
+  display: flex;
+  gap: 1.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.site-nav a {
+  color: var(--color-secondary);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.site-nav a:hover, .site-nav a.active { color: var(--color-text); }
+
+/* ── Tag pills ── */
+.tag {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 3px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.tag-blog    { background: var(--color-tag-blog);  color: var(--color-tag-blog-text); }
+.tag-newsletter { background: var(--color-tag-news); color: var(--color-tag-news-text); }
+
+/* ── Back link ── */
+.back-wrap {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 20px 24px 0;
+}
+.back-link {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--color-secondary);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.back-link:hover { color: var(--color-text); }
+
+/* ── Featured image ── */
+.featured-image {
+  max-width: var(--wide-width);
+  margin: 32px auto 0;
+  padding: 0 24px;
+}
+.featured-image img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  display: block;
+}
+
+/* ── Article page ── */
+.article-wrap {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 48px 24px 96px;
+}
+.article-header { margin-bottom: 48px; }
+.article-tag-row { margin-bottom: 14px; }
+.article-title {
+  font-family: var(--font-sans);
+  font-size: clamp(1.9rem, 5vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  margin-bottom: 18px;
+  color: var(--color-text);
+}
+.article-meta {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--color-secondary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.article-meta a {
+  color: var(--color-accent);
+  text-decoration: none;
+  font-size: 0.8rem;
+}
+.article-meta a:hover { text-decoration: underline; }
+
+/* ── Content ── */
+.article-content {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+.article-content > * + * { margin-top: 1.4em; }
+
+.article-content h1,
+.article-content h2,
+.article-content h3,
+.article-content h4,
+.article-content h5,
+.article-content h6 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin-top: 2.2em;
+  margin-bottom: 0.4em;
+  color: var(--color-text);
+}
+.article-content h2 { font-size: 1.5rem; }
+.article-content h3 { font-size: 1.25rem; }
+.article-content h4 { font-size: 1.1rem; }
+
+.article-content a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+}
+.article-content a:hover { color: var(--color-text); }
+
+.article-content blockquote {
+  border-left: 3px solid var(--color-border);
+  padding: 0.25em 0 0.25em 1.25em;
+  color: var(--color-secondary);
+  font-style: italic;
+}
+.article-content blockquote p { margin-top: 0; }
+
+.article-content ul, .article-content ol { padding-left: 1.6em; }
+.article-content li + li { margin-top: 0.35em; }
+
+.article-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  display: block;
+  margin: 1.5em auto;
+}
+.article-content figure { margin: 2em 0; }
+.article-content figcaption {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  text-align: center;
+  margin-top: 0.5em;
+}
+.article-content code {
+  font-family: ui-monospace, 'Courier New', monospace;
+  font-size: 0.875em;
+  background: var(--color-surface);
+  padding: 0.15em 0.4em;
+  border-radius: 3px;
+}
+.article-content pre {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  padding: 1.25rem;
+  border-radius: var(--radius);
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.article-content pre code { background: none; padding: 0; }
+.article-content hr {
+  border: none;
+  border-top: 1px solid var(--color-border);
+  margin: 2.5em 0;
+}
+.article-content table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  font-family: var(--font-sans);
+}
+.article-content th, .article-content td {
+  border: 1px solid var(--color-border);
+  padding: 8px 12px;
+  text-align: left;
+}
+.article-content th { background: var(--color-surface); font-weight: 600; }
+
+/* ── Index hero ── */
+.index-hero {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: 56px 24px 48px;
+  text-align: center;
+}
+.index-hero-name {
+  font-family: var(--font-sans);
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin-bottom: 10px;
+}
+.index-hero-sub {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  color: var(--color-secondary);
+  max-width: 560px;
+  margin: 0 auto 20px;
+  line-height: 1.5;
+}
+.index-hero-counts {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--color-secondary);
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+.index-hero-link {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--color-accent);
+  text-decoration: none;
+}
+.index-hero-link:hover { text-decoration: underline; }
+
+/* ── Filter bar ── */
+.filter-bar {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 20px 24px 0;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-family: var(--font-sans);
+  flex-wrap: wrap;
+}
+.filter-btn {
+  padding: 5px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  background: none;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-secondary);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.filter-btn:hover { border-color: var(--color-accent); color: var(--color-accent); }
+.filter-btn.active { background: var(--color-text); color: #fff; border-color: var(--color-text); }
+
+/* ── Index list ── */
+.index-main {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 40px 24px 96px;
+}
+.year-section { margin-bottom: 48px; }
+.year-section[hidden] { display: none; }
+.year-heading {
+  font-family: var(--font-sans);
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--color-text);
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.year-count {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--color-secondary);
+}
+.post-list { list-style: none; }
+.post-item {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: baseline;
+  gap: 12px 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.post-item:last-child { border-bottom: none; }
+.post-title {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  min-width: 0;
+}
+.post-title a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+.post-title a:hover {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.post-date {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  white-space: nowrap;
+}
+
+/* ── About page ── */
+.about-wrap {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 56px 24px 96px;
+}
+.about-wrap h1 {
+  font-family: var(--font-sans);
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin-bottom: 32px;
+  line-height: 1.2;
+}
+.about-content {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+.about-content > * + * { margin-top: 1.4em; }
+.about-content a { color: var(--color-accent); }
+.about-content a:hover { text-decoration: underline; }
+.about-content p:last-child { font-style: italic; color: var(--color-secondary); }
+
+/* ── Footer ── */
+.site-footer {
+  border-top: 1px solid var(--color-border);
+  padding: 28px 24px;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+}
+.site-footer a { color: var(--color-secondary); }
+.site-footer a:hover { color: var(--color-text); }
+
+/* ── Embedded content notice ── */
+.embed-notice {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  font-style: italic;
+  padding: 8px 12px;
+  border: 1px dashed var(--color-border);
+  border-radius: 4px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+  .site-nav { gap: 1rem; font-size: 0.8rem; }
+  .post-item {
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+  }
+  .post-date { grid-row: 2; grid-column: 1; }
+  .post-item .tag { grid-row: 1; grid-column: 2; }
+}
+
+/* ── Skip link (accessibility) ── */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.skip-link:focus {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  padding: 10px 18px;
+  background: var(--color-text);
+  color: #fff;
+  border-radius: var(--radius);
+  z-index: 9999;
+  text-decoration: none;
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-title" href="../index.html">Vicky Teinaki</a>
+    <nav class="site-nav" aria-label="Site navigation">
+      <a href="../index.html">All posts</a>
+      <a href="../about-vicky.html">About Vicky</a>
+      <a href="../about.html">About this archive</a>
+    </nav>
+  </div>
+</header>
+<div class="back-wrap">
+  <a class="back-link" href="../index.html">&#8592; All posts</a>
+</div>
+
+<div class="featured-image"><img src="../images/4dd50457282310.jpeg" alt="" loading="lazy"></div>
+<main id="main-content" class="article-wrap">
+  <header class="article-header">
+    <div class="article-tag-row"><span class="tag tag-blog">Blog</span></div>
+    <h1 class="article-title">10 (plus extra) UX Changes for Every Drupal Site</h1>
+    <div class="article-meta">
+      <time>3 August 2014</time>
+      <span>&middot;</span>
+      <a href="https://www.vickyteinaki.com/blog/10-plus-extra-ux-changes-every-drupal-site/" target="_blank" rel="noopener">View original &#8599;</a>
+    </div>
+  </header>
+  <div class="article-content">
+<div class="single-content gh-content gh-canvas">
+<!--kg-card-begin: markdown--><p>Drupal is great, but UX wise, there are a few issues with it out of the box. I addressed these in my <a href="http://camp.drupalne.org/?ref=vickyteinaki.com">Drupal Camp North East</a> talk at Sunderland Software Centre last Saturday. My slides are <a href="http://www.slideshare.net/vickyteinaki/10-ux-changes-for-every-drupal-site-drupal-north-east-37381703?ref=vickyteinaki.com">available on slideshare</a>, but since the talk isn’t available as video (just quietly, *phew*) here are my notes that went with the talk.</p>
+<p>Damn you Slideshare for not letting me include speaker notes from anything apart from PPT, and not accepting a converted Google Slides document!</p><!--kg-card-end: markdown--><img alt="" class="kg-image" height="1125" loading="lazy" sizes="(min-width: 720px) 720px" src="../images/9bf50101d669f4.png" width="2000"/><!--kg-card-begin: markdown--><p><strong>Slide 1</strong></p>
+<p>Hello everyone, I’m Vicky. I’m a UX designer (at Orange Bus) a longtime Drupal designer and dev (since Drupal 6, I think my first Drupal site was in October 2008, a personal blog that I completely ruined. Luckily I learnt a bit more after that!).</p><!--kg-card-end: markdown--><img alt="" class="kg-image" height="704" loading="lazy" sizes="(min-width: 720px) 720px" src="../images/e5fd23b271db0d.png" width="1250"/><!--kg-card-begin: markdown--><p><strong>Slide 2</strong></p>
+<p>Drupal is great for a lot of things, but usability isn’t one of them. Admittedly, it’s a lot better than it used to be – for anyone who remembers Drupal 6 – but there are still a number of issues that are always worth ending up getting fixed: and in fact are often one of the things that makes it clear to me that a site has been built on Drupal. Well, that and that Webalyser on my computer shows it up as being Drupal.</p>
+<p>I’ll admit that there’s been a serious push on usability for Drupal 7 and that a lot of this is being actioned in Drupal 8, as Adam pointed out earlier today with a lot of the changes happening with Drupal 8. (I know that Leisa Reichelt, the head of gov.uk and one of the two designers involved in the Drupal UX project a few years ago, has noted that a lot of the things they pointed out have started getting pushed through now). I’ve seen that some things I’ll talk about today are going to get fixed (hopefully) in Drupal 8. However, most of us are still on Drupal 7, and will certainly be supporting them for a fair while.</p><!--kg-card-end: markdown--><img alt="" class="kg-image" height="1125" loading="lazy" sizes="(min-width: 720px) 720px" src="../images/41291069bb5d57.png" width="2000"/><!--kg-card-begin: html--><p><strong>Slide 3</strong></p>
+<p>I’ll admit that this is based on a combination of my own experience as a Drupal developer from the last few years, as well as some of the changes that our UX team at Orange Bus always implement on Drupal sites we build or end up picking up when clients have existing sites running on Drupal. However, our developers tend to custom code a lot of options, so the modules I suggest are often my own experience rather than our agencies. I have used most in the past and tested all of them, but I felt that it was important to provide easy options for site builders to implement rather than just saying ‘go talk to the devs’.</p>
+<p>I’ve also focused on front end options rather than back end, for that I recommend looking at the fantastic set of modules put together in Tasty Backend by Jenny Tehan.</p><!--kg-card-end: html--><img alt="" class="kg-image" height="1125" loading="lazy" sizes="(min-width: 720px) 720px" src="../images/8ea4b2393d970b.png" width="2000"/><!--kg-card-begin: markdown--><p><strong>Slide 4</strong></p>
+<p>On to the 10!</p>
+<!--kg-card-end: markdown--><img alt="" class="kg-image" height="591" loading="lazy" sizes="(min-width: 720px) 720px" src="../images/f652c40d1d5072.png" width="1050"/><!--kg-card-begin: markdown--><p><strong>Slide 5</strong></p>
+<p>I read a post from a few years ago complaining about why for some reason Dries had decided that usernames could have spaces rather than the standard ‘no spaces in username’ pattern. The entire issue of usernames is problematic when it comes to sites that you don’t go to very often: the old ‘what on earth did I register this as’?</p>
+<!--kg-card-end: markdown--><img alt="" class="kg-image" height="1125" loading="lazy" sizes="(min-width: 720px) 720px" src="../images/4e4fd0581d6ca8.png" width="2000"/><!--kg-card-begin: markdown--><p><strong>Slide 6</strong></p>
+<p>To be fair, this isn’t specific to Drupal. This is from a damning review of healthcare.gov (not a drupal site) where one of the many things they pointed out as being wrong was that people had to select a user name to register. This is a particular issue with ecommerce where not having a guest checkout is likely to make people leave.</p><!--kg-card-end: markdown--><img alt="" class="kg-image" height="585" loading="lazy" sizes="(min-width: 720px) 720px" src="../images/c19dd764e20950.png" width="1040"/><!--kg-card-begin: markdown--><p><strong>Slide 7</strong></p>
+<p>Luckily there’s a fairly well known and reliable answer to this: logintoboggan gives you a lot of options that all help with usability: it allows you to log in using an email address as well as a user name, and a lot of other great details that I’ll discuss later. Some other ones to think about are: email_registration: which completely removes the need to set up a username at start: it guesses at one based on your name which you can change later.</p><!--kg-card-end: markdown--><img alt="" class="kg-image" height="591" loading="lazy" sizes="(min-width: 720px) 720px" src="../images/acbf5512f267e3.png" width="1050"/><!--kg-card-begin: markdown--><p><strong>Slide 8</strong></p>
+<p>My colleague Joanne Rigby previously worked on the TV licencing site which was all about forms, and as a result we’re pretty thorough when it comes to checking them. However, out of the box the Drupal validation system is problematic: it shows errors on submit and at the top of the page. It’s not always the best languaging either.</p>
+<!--kg-card-end: markdown--><img alt="" class="kg-image" height="1125" loading="lazy" sizes="(min-width: 720px) 720px" src="../images/719fd6d3c73832.png" width="2000"/><!--kg-card-begin: markdown--><p><strong>Slide 9</strong></p>
+<p>Luke Wroblewski is the UX form guru (as well as possibly the mobile guru) and has done a lot of evangelising for form usability, and has shown that good validation makes a difference. We’ve also found this doing tests (namely that often sites without good validation were harder for participants to use and so they were slower).</p>
+<!--kg-card-end: markdown--><img alt="" class="kg-image" height="692" loading="lazy" sizes="(min-width: 720px) 720px" src="../images/97fe3e3a2e5efd.png" width="1230"/><!--kg-card-begin: markdown--><p><strong>Slide 10</strong></p>
+<p>In a lot of situations, we’d amend the theme and/or write this into a custom module with hooks. However, for site builders, inline form entity and clientside validation work well together (though you do have to turn on ‘on blur for all fields’. It’s also worth looking at tipsy, which moves the help text into a tooltip (though I would be careful with this and test as it can be overwhelming if you have lots of text), and dramatically string overrides which will let you change some of the text in the validation fields.</p><!--kg-card-end: markdown--><img alt="" class="kg-image" height="715" loading="lazy" sizes="(min-width: 720px) 720px" src="../images/e1035991ebc65e.png" width="1270"/><!--kg-card-begin: markdown--><p><strong>Slide 11</strong></p>
+<p>Drupal sites spitting out computer talk doesn’t exactly inspire confidence in someone using a site. There are different types of errors: the errors where a user may have made a mistake (e.g. 404s) and those where the computer has made a mistake.</p><!--kg-card-end: markdown--><img alt="" class="kg-image" height="1125" loading="lazy" sizes="(min-width: 720px) 720px" src="../images/36fee6e5a1fc2f.png" width="2000"/><!--kg-card-begin: markdown--><p><strong>Slide 12</strong></p>
+<p>For those that don’t know, Jakob Neilsen is the grumpy old man of usability (apparently wasn’t always grumpy, but that’s another story for later). However, NM Group gives a lot of useful guidelines.</p>
+<!--kg-card-end: markdown--><img alt="" class="kg-image" height="737" loading="lazy" sizes="(min-width: 720px) 720px" src="../images/73aed95a3da95e.png" width="1310"/><!--kg-card-begin: markdown--><p><strong>Slide 13</strong></p>
+<p>One element of making user elements visible and helpful is ensuring that they’re appropriate and feel like the site rather than the CMS is talking to you. I say this particularly because it’s easy for error messages to miss being themed. In this respect styleguide is useful in showing base UI elements that a theme uses to check for.</p>
+<!--kg-card-end: markdown--><img alt="" class="kg-image" height="540" loading="lazy" sizes="(min-width: 720px) 720px" src="../images/bf1af89c3b5b54.png" width="960"/><!--kg-card-begin: markdown--><p><strong>Slide 14</strong></p>
+<p>For those messages that shouldn’t be seen, you can either amend in your theme or use the disable messages module. I would use this carefully as it doesn’t always differentiate between user and system errors: and users can miss important information (though this is captured by the clientside_validation and ife modules).</p>
+<!--kg-card-end: markdown--><img alt="" class="kg-image" height="704" loading="lazy" sizes="(min-width: 720px) 720px" src="../images/23cd46ca4f2592.png" width="1250"/><!--kg-card-begin: markdown--><p><strong>Slide 15</strong></p>
+<p>I know that meta information can seem as much about SEO as UX.</p>
+<!--kg-card-end: markdown--><img alt="" class="kg-image" height="1125" loading="lazy" sizes="(min-width: 720px) 720px" src="../images/1c20ee6eafcbbe.png" width="2000"/><!--kg-card-begin: markdown--><p><strong>Slide 16</strong></p>
+<p>However, I bring this up as there are different things to consider when it comes to metadata. While some things such as page titles and page descriptions are part and parcel for Google, the game is shifting so much that they’re starting to become less important. We’ve always advised our clients that good content is good SEO. However, the rise of social media means it’s worth getting things looking good for the various networks.</p><!--kg-card-end: markdown--><img alt="" class="kg-image" height="855" loading="lazy" sizes="(min-width: 720px) 720px" src="../images/a7c7f99a3771d7.png" width="1520"/><!--kg-card-begin: markdown--><p><strong>Slide 17</strong></p>
+<p>The metatag module gives you good options for considering these things off the bat. I haven’t added is as I haven’t had a chance to investigate it yet (and am waiting for a Drupal project to investigate) but there’s a module for structured data on Drupal so that you can create a ‘content once publish everywhere’ COPE system.</p><!--kg-card-end: markdown--><img alt="" class="kg-image" height="608" loading="lazy" sizes="(min-width: 720px) 720px" src="../images/d41c466c5e7f4b.png" width="1080"/><!--kg-card-begin: markdown--><p><strong>Slide 18</strong></p>
+<p>Ah, drupal comments.</p>
+<!--kg-card-end: markdown--><img alt="" class="kg-image" height="1125" loading="lazy" sizes="(min-width: 720px) 720px" src="../images/b0798d971e6204.png" width="2000"/><!--kg-card-begin: markdown--><p><strong>Slide 19</strong></p>
+<p>I have to admit I added this from doing search on online as I know personally I’ve always hated that Drupal by default expects comments, and other people have been vocal about this too. For years. I don’t think I’ve ever done a wireframe that has a subject header for comments!</p><!--kg-card-end: markdown--><img alt="" class="kg-image" height="614" loading="lazy" sizes="(min-width: 720px) 720px" src="../images/5798415d871590.png" width="1090"/><!--kg-card-begin: markdown--><p><strong>Slide 20</strong></p>
+<p>Sadly this is the one example where as far as I know you do have to amend the theme. I have to admit it’s always an option that’s felt incredibly buried as well.</p>
+<p>There are also other options.</p><!--kg-card-end: markdown--><img alt="" class="kg-image" height="518" loading="lazy" sizes="(min-width: 720px) 720px" src="../images/13d7460843a15f.png" width="920"/><!--kg-card-begin: markdown--><p><strong>Slide 21</strong></p>
+<p>Menus and navigation for Drupal aren’t as logical out of the box as they could be (though they’re better than some such as WordPress).</p><!--kg-card-end: markdown--><img alt="" class="kg-image" height="1125" loading="lazy" sizes="(min-width: 720px) 720px" src="../images/546d7000764a42.png" width="2000"/><!--kg-card-begin: markdown--><p><strong>Slide 22</strong></p>
+<p>David Travis’s navigation and IA usability guidelines are a useful reference in general, but his point on relating to pages in particular is of relevance to Drupal.</p><!--kg-card-end: markdown--><img alt="" class="kg-image" height="675" loading="lazy" sizes="(min-width: 720px) 720px" src="../images/77bd4f3b37524d.png" width="1200"/><!--kg-card-begin: markdown--><p><strong>Slide 23</strong></p>
+<p>Of particular relevance here are the taxonomy menu module, menu block (which lets you see contextual menus), menu trail by path (which sets the parent navigation for a page), and of course pathauto.</p>
+<p>It’s also worth looking at the superfish module for supernavs, and up to top to let people get up to the top of a page.</p><!--kg-card-end: markdown--><img alt="" class="kg-image" height="422" loading="lazy" sizes="(min-width: 720px) 720px" src="../images/39cc73bdde09a0.png" width="750"/><!--kg-card-begin: markdown--><p><strong>Slide 24</strong></p>
+<p>For me block titles are a personal bugbear.</p><!--kg-card-end: markdown--><img alt="" class="kg-image" height="1125" loading="lazy" sizes="(min-width: 720px) 720px" src="../images/8a438a493f0903.png" width="2000"/><!--kg-card-begin: markdown--><p><strong>Slide 25</strong></p>
+<p>I put this quote more as an aside. As much as there’s a leaning towards removing sidebars on a lot of tech blogs: but this isn’t happening with a lot of more commercial ones. Sidebars are still here for now.</p><!--kg-card-end: markdown--><img alt="" class="kg-image" height="805" loading="lazy" sizes="(min-width: 720px) 720px" src="../images/f36892175fca6f.png" width="1430"/><!--kg-card-begin: markdown--><p><strong>Slide 26</strong></p>
+<p>If a block is a link to a particular page, the block title link module lets you link to it in the title. (If it shouldn’t have a title, good old will let you get rid of it.) Otherwise, views is a useful way of better controlling the titles.</p><!--kg-card-end: markdown--><img alt="" class="kg-image" height="619" loading="lazy" sizes="(min-width: 720px) 720px" src="../images/7bf0d9679bf0e8.png" width="1100"/><!--kg-card-begin: markdown--><p><strong>Slide 27</strong></p>
+<p>One of the things I notice with Drupal run sites is that the transactional emails that come from it out of the box are pretty robotic. It’s easy to forget about them, yet often it’s the first and primary way that people interact with your site.</p><!--kg-card-end: markdown--><img alt="" class="kg-image" height="1125" loading="lazy" sizes="(min-width: 720px) 720px" src="../images/cd72988968abb2.png" width="2000"/><!--kg-card-begin: markdown--><p><strong>Slide 28</strong></p>
+<p>A particular bugbear is people not paying attention to the sender name. It can also mean that it can get caught in spam filters.</p><!--kg-card-end: markdown--><img alt="" class="kg-image" height="636" loading="lazy" sizes="(min-width: 720px) 720px" src="../images/e906d9062f701d.png" width="1130"/><!--kg-card-begin: markdown--><p><strong>Slide 29</strong></p>
+<p>At the least I recommend making sure your system emails are checked when you set up the site (particularly the sender, as found in Admin &gt; Administration). For more general sends, it’s worth looking at the Mailchimp module (and Mailchimp) for other newsletter sends that will also pass spam filter laws.</p><!--kg-card-end: markdown--><img alt="" class="kg-image" height="777" loading="lazy" sizes="(min-width: 720px) 720px" src="../images/5c8aa823ac29e2.png" width="1380"/><!--kg-card-begin: markdown--><p><strong>Slide 30</strong></p>
+<p>The rise of ecommerce has made sort and filter more important. (Oh, for site builders who don’t know about it already, devel_generate is a great quick way to test sites using dummy content). However, this has also made them more sophisticated.</p><!--kg-card-end: markdown--><img alt="" class="kg-image" height="1125" loading="lazy" sizes="(min-width: 720px) 720px" src="../images/00732b4bbfd8ec.png" width="2000"/><!--kg-card-begin: markdown--><p><strong>Slide 31</strong></p>
+<p>In this quote, the author notes that being specific in terms of the filter results will also help people find what they need to buy. Booking.com is a great example for customised results.</p><!--kg-card-end: markdown--><img alt="" class="kg-image" height="799" loading="lazy" sizes="(min-width: 720px) 720px" src="../images/78ae4b9852f91f.png" width="1420"/><!--kg-card-begin: markdown--><p><strong>Slide 32</strong></p>
+<p>Better Exposed Filters is a great module for letting you customise (and remove extra) filters.</p><!--kg-card-end: markdown--><img alt="" class="kg-image" height="529" loading="lazy" sizes="(min-width: 720px) 720px" src="../images/d2c7f041ea2615.png" width="940"/><!--kg-card-begin: markdown--><p><strong>Slide 33</strong></p>
+<p>I’ve always hated the default user logged in page, as it’s not particularly useful for anyone.</p><!--kg-card-end: markdown--><img alt="" class="kg-image" height="1125" loading="lazy" sizes="(min-width: 720px) 720px" src="../images/36a96fb971cc45.png" width="2000"/><!--kg-card-begin: markdown--><p><strong>Slide 34</strong></p>
+<p>Andrew Maier of UX Booth makes a good summary of what to consider with user account pages.</p><!--kg-card-end: markdown--><img alt="" class="kg-image" height="777" loading="lazy" sizes="(min-width: 720px) 720px" src="../images/444bb8528a15c8.png" width="1380"/><!--kg-card-begin: markdown--><p><strong>Slide 35</strong></p>
+<p>Logintoboggan lets you bypass this page on login. There are a number of modules to help you make the landing page more useful.</p><!--kg-card-end: markdown--><img alt="" class="kg-image" height="1125" loading="lazy" sizes="(min-width: 720px) 720px" src="../images/d2c7e2382f2c44.png" width="2000"/><!--kg-card-begin: markdown--><p><strong>Slide 36</strong></p>
+<p>Beyond the 10, here are a few useful tips and modules to think about.</p><!--kg-card-end: markdown--><img alt="" class="kg-image" height="1080" loading="lazy" sizes="(min-width: 720px) 720px" src="../images/e2529de4b20fd4.png" width="1920"/><!--kg-card-begin: markdown--><p><strong>Slide 37</strong></p>
+<p>First of all: change your favicon! As much as I like the Druplicon, I shouldn’t see it on lots of sites.<br/>
+As I mentioned in another part, Back To Top is a nice way to let people better navigate long pages.<br/>
+For search, large sites that can justify the cost use Apache Solar (it needs Java and a lot of processing power). For smaller sites, look at Search API and Facet API.<br/>
+I’ve worked on sites where printing is a key need (such as one for modular furniture). In this case, the print module lets you completely customise the print view.<br/>
+For connecting things with each other there are a lot of modules such as references.<br/>
+I still haven’t found a good way with dealing with images: media is good in some ways but accessibilty isn’t one of them. Here’s waiting for Drupal 8.</p><!--kg-card-end: markdown--><img alt="" class="kg-image" height="1125" loading="lazy" sizes="(min-width: 720px) 720px" src="../images/10c30836b11d62.png" width="2000"/><!--kg-card-begin: markdown--><p><strong>Slide 38</strong></p>
+<p>Any questions?</p><!--kg-card-end: markdown-->
+</div>
+  </div>
+</main>
+<footer class="site-footer">
+  <p>Archived from <a href="https://www.vickyteinaki.com" target="_blank" rel="noopener">vickyteinaki.com</a>
+  &mdash; all writing by Vicky Teinaki</p>
+</footer>
+<script async src="https://scripts.withcabin.com/hello.js"></script>
+</body>
+</html>

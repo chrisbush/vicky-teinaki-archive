@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Service Design in Government 2024 — Vicky Teinaki</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --color-bg: #ffffff;
+  --color-text: #1a1a1a;
+  --color-secondary: #6b7280;
+  --color-border: #e5e7eb;
+  --color-accent: #4b6285;
+  --color-surface: #f9fafb;
+  --color-tag-blog: #dbeafe;
+  --color-tag-blog-text: #1e40af;
+  --color-tag-news: #fce7f3;
+  --color-tag-news-text: #9d174d;
+  --font-sans: 'Mulish', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
+  --content-width: 720px;
+  --wide-width: 1040px;
+  --radius: 6px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  line-height: 1.75;
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Header ── */
+.site-header {
+  border-bottom: 1px solid var(--color-border);
+  padding: 0 24px;
+  position: sticky;
+  top: 0;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(8px);
+  z-index: 100;
+}
+.site-header-inner {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  gap: 24px;
+}
+.site-title {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-text);
+  text-decoration: none;
+  letter-spacing: -0.015em;
+  flex-shrink: 0;
+}
+.site-title:hover { color: var(--color-accent); }
+
+.site-nav {
+  display: flex;
+  gap: 1.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.site-nav a {
+  color: var(--color-secondary);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.site-nav a:hover, .site-nav a.active { color: var(--color-text); }
+
+/* ── Tag pills ── */
+.tag {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 3px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.tag-blog    { background: var(--color-tag-blog);  color: var(--color-tag-blog-text); }
+.tag-newsletter { background: var(--color-tag-news); color: var(--color-tag-news-text); }
+
+/* ── Back link ── */
+.back-wrap {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 20px 24px 0;
+}
+.back-link {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--color-secondary);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.back-link:hover { color: var(--color-text); }
+
+/* ── Featured image ── */
+.featured-image {
+  max-width: var(--wide-width);
+  margin: 32px auto 0;
+  padding: 0 24px;
+}
+.featured-image img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  display: block;
+}
+
+/* ── Article page ── */
+.article-wrap {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 48px 24px 96px;
+}
+.article-header { margin-bottom: 48px; }
+.article-tag-row { margin-bottom: 14px; }
+.article-title {
+  font-family: var(--font-sans);
+  font-size: clamp(1.9rem, 5vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  margin-bottom: 18px;
+  color: var(--color-text);
+}
+.article-meta {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--color-secondary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.article-meta a {
+  color: var(--color-accent);
+  text-decoration: none;
+  font-size: 0.8rem;
+}
+.article-meta a:hover { text-decoration: underline; }
+
+/* ── Content ── */
+.article-content {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+.article-content > * + * { margin-top: 1.4em; }
+
+.article-content h1,
+.article-content h2,
+.article-content h3,
+.article-content h4,
+.article-content h5,
+.article-content h6 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin-top: 2.2em;
+  margin-bottom: 0.4em;
+  color: var(--color-text);
+}
+.article-content h2 { font-size: 1.5rem; }
+.article-content h3 { font-size: 1.25rem; }
+.article-content h4 { font-size: 1.1rem; }
+
+.article-content a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+}
+.article-content a:hover { color: var(--color-text); }
+
+.article-content blockquote {
+  border-left: 3px solid var(--color-border);
+  padding: 0.25em 0 0.25em 1.25em;
+  color: var(--color-secondary);
+  font-style: italic;
+}
+.article-content blockquote p { margin-top: 0; }
+
+.article-content ul, .article-content ol { padding-left: 1.6em; }
+.article-content li + li { margin-top: 0.35em; }
+
+.article-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  display: block;
+  margin: 1.5em auto;
+}
+.article-content figure { margin: 2em 0; }
+.article-content figcaption {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  text-align: center;
+  margin-top: 0.5em;
+}
+.article-content code {
+  font-family: ui-monospace, 'Courier New', monospace;
+  font-size: 0.875em;
+  background: var(--color-surface);
+  padding: 0.15em 0.4em;
+  border-radius: 3px;
+}
+.article-content pre {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  padding: 1.25rem;
+  border-radius: var(--radius);
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.article-content pre code { background: none; padding: 0; }
+.article-content hr {
+  border: none;
+  border-top: 1px solid var(--color-border);
+  margin: 2.5em 0;
+}
+.article-content table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  font-family: var(--font-sans);
+}
+.article-content th, .article-content td {
+  border: 1px solid var(--color-border);
+  padding: 8px 12px;
+  text-align: left;
+}
+.article-content th { background: var(--color-surface); font-weight: 600; }
+
+/* ── Index hero ── */
+.index-hero {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: 56px 24px 48px;
+  text-align: center;
+}
+.index-hero-name {
+  font-family: var(--font-sans);
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin-bottom: 10px;
+}
+.index-hero-sub {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  color: var(--color-secondary);
+  max-width: 560px;
+  margin: 0 auto 20px;
+  line-height: 1.5;
+}
+.index-hero-counts {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--color-secondary);
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+.index-hero-link {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--color-accent);
+  text-decoration: none;
+}
+.index-hero-link:hover { text-decoration: underline; }
+
+/* ── Filter bar ── */
+.filter-bar {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 20px 24px 0;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-family: var(--font-sans);
+  flex-wrap: wrap;
+}
+.filter-btn {
+  padding: 5px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  background: none;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-secondary);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.filter-btn:hover { border-color: var(--color-accent); color: var(--color-accent); }
+.filter-btn.active { background: var(--color-text); color: #fff; border-color: var(--color-text); }
+
+/* ── Index list ── */
+.index-main {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 40px 24px 96px;
+}
+.year-section { margin-bottom: 48px; }
+.year-section[hidden] { display: none; }
+.year-heading {
+  font-family: var(--font-sans);
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--color-text);
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.year-count {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--color-secondary);
+}
+.post-list { list-style: none; }
+.post-item {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: baseline;
+  gap: 12px 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.post-item:last-child { border-bottom: none; }
+.post-title {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  min-width: 0;
+}
+.post-title a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+.post-title a:hover {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.post-date {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  white-space: nowrap;
+}
+
+/* ── About page ── */
+.about-wrap {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 56px 24px 96px;
+}
+.about-wrap h1 {
+  font-family: var(--font-sans);
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin-bottom: 32px;
+  line-height: 1.2;
+}
+.about-content {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+.about-content > * + * { margin-top: 1.4em; }
+.about-content a { color: var(--color-accent); }
+.about-content a:hover { text-decoration: underline; }
+.about-content p:last-child { font-style: italic; color: var(--color-secondary); }
+
+/* ── Footer ── */
+.site-footer {
+  border-top: 1px solid var(--color-border);
+  padding: 28px 24px;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+}
+.site-footer a { color: var(--color-secondary); }
+.site-footer a:hover { color: var(--color-text); }
+
+/* ── Embedded content notice ── */
+.embed-notice {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  font-style: italic;
+  padding: 8px 12px;
+  border: 1px dashed var(--color-border);
+  border-radius: 4px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+  .site-nav { gap: 1rem; font-size: 0.8rem; }
+  .post-item {
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+  }
+  .post-date { grid-row: 2; grid-column: 1; }
+  .post-item .tag { grid-row: 1; grid-column: 2; }
+}
+
+/* ── Skip link (accessibility) ── */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.skip-link:focus {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  padding: 10px 18px;
+  background: var(--color-text);
+  color: #fff;
+  border-radius: var(--radius);
+  z-index: 9999;
+  text-decoration: none;
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-title" href="../index.html">Vicky Teinaki</a>
+    <nav class="site-nav" aria-label="Site navigation">
+      <a href="../index.html">All posts</a>
+      <a href="../about-vicky.html">About Vicky</a>
+      <a href="../about.html">About this archive</a>
+    </nav>
+  </div>
+</header>
+<div class="back-wrap">
+  <a class="back-link" href="../index.html">&#8592; All posts</a>
+</div>
+
+<div class="featured-image"><img src="../images/2d97be9b73535a.png" alt="" loading="lazy"></div>
+<main id="main-content" class="article-wrap">
+  <header class="article-header">
+    <div class="article-tag-row"><span class="tag tag-blog">Blog</span></div>
+    <h1 class="article-title">Service Design in Government 2024</h1>
+    <div class="article-meta">
+      <time>30 September 2024</time>
+      <span>&middot;</span>
+      <a href="https://www.vickyteinaki.com/blog/service-design-in-government-2024/" target="_blank" rel="noopener">View original &#8599;</a>
+    </div>
+  </header>
+  <div class="article-content">
+<div class="single-content gh-content gh-canvas">
+<p>In mid-September I attended Service Design in Government for the second time. I headed up early for the book launch of <em>Platformland</em> (a book I have already read and written about)  and then was around for the 3 days.</p><h2 id="keynotes">Keynotes</h2><h3 id="rachel-coldicutt">Rachel Coldicutt </h3><p>Rachel has been “mucking around on the internet” for 30 years, with work including an incredibly millennial artefact: digitally creating the room Dawson Creek's titular character. More recently she's the unusual person in policy who ‘makes things’. </p><p>Some points from her talk:</p><ul><li>There are tensions between centralised ‘Mission Control boards’ (as leaked to the Times) compared to devolution.</li><li>Risks of moving in parallel between hype, missions, and delivery. Some things like AI can live in the hype line - and these things get handed down in a magical way. More generally, technology isn’t free - every technology choice is choosing not to do something else - and FOMO is not a strategy. </li><li>It’s important to hold the difference between what a bureaucrat wants compared to people going about everyday life. Similarly, policy is often influenced by famous technologists who don’t understand policy</li><li>Service design can be be the little things - the bins, the apps for schools - sometimes it’s better to make smaller things rather than just map all of the things</li><li>We're also moving away from universals to fragmented publics (or at least being more aware of it, maybe it was always there) groups. This is combined with younger people expecting things to come to them via social media rather than looking for it. This could also apply to government as well as people.</li></ul><p><strong>Book reference:</strong> <em>The Unaccountability Machine </em>by Dan Davies “the regrettable tendency of complex systems to have opaque and volatile dynamics” </p><h3 id="co-designka-mckercher"><strong>Co-design - KA McKercher</strong></h3><p>I've been following KA's work from afar, and in what I think is a well known moment for book lovers, I lent my copy of <em>Beyond Sticky Notes</em> to someone 2 years ago and still have not got it back…</p><p>KA offered a healthy challenge to the room about terminology, reminding people that 'a mission is a place that kept Aboriginal people away from their kin', important given that much of KA's work referenced First Nations people in Australia.</p><p>They also reminded the room that co-design isn’t right for every project, we may not be skilful or open-hearted enough to lead, and we can have gaps between what we want to offer and what can be done in the constraints, and some places can be one of harm. What's more, people with lived experience becoming more discerning about the “Promises about co-design” as trust can be easily lost. Often if we don’t have a bureaucracy whisperer all stuff stalls</p><p>They spoke a lot about co-design rigidities (related to <a href="https://www.fastcompany.com/90854287/has-design-become-too-dogmatic?ref=vickyteinaki.com" rel="noreferrer">Alba villamil's 'Has design become too dogmatic?'</a>:</p><ul><li>maintaining a duty of care (paternalism is near enemy of care and to be allowed the dignity of risk)</li><li>doing group work (individual work is good too - before and in-between is powerful. Sometimes people may not want to keep co-designing, they may be tired and happy to hand over for work and then check)</li><li>doing co-design (can use other means too like consultation - consultation can still be good. If we’re not good at consultation, how can we do co-design? )</li><li>getting work done (communities want to be listened to and have solidarity, as well as just producing. Allow a first session about solidarity, let people have goals - give spaces for processing and integration)</li><li>furthering self-determination (don’t just throw things to the community, stay involved) </li></ul><p>Some other things I took from the talk:</p><ul><li>'the maintenance of shared will' (like a daisy-chain) - any no breaks the chain</li><li>queering work and “Writing into the wound” (Roxanne gay)</li><li>some creative examples of doing things, like deep work generative usability testing and co-writing, which is showing someone a thing and the facilitator editing in real time based on comments, asking for feedback and then sharing to the others. These sorts of 'tactile and playful practices' can also help when co-designers are tired</li><li>ending things- via Cassie Robison, talking about shifts, and seasons of participation - asking more times, and checking in at point of writing reports and asking people if they want to be thanked </li></ul><p>In a bit of meta-review, I also admired KA's approach to explicitly defining the relationship between presenter and audience. They both gave explicit instructions both verbally and on screen as to what images could be photographed 'there is a second problem of designers copying without attribution', and instructed people to chat about the talk later after they'd had a few hours to decompress! </p><p><strong>Book and link references</strong>:  <a href="https://www.sciencedirect.com/science/article/pii/S2405872623000370?ref=vickyteinaki.com" rel="noreferrer">Noel et al - Pluriversal Futures for Design Education</a></p><h2 id="government-360-whitney-quesenbery">Government 360: Whitney Quesenbery</h2><p>When I got to chat with Whitney I said "I met you in New Zealand back in the 00s". I later had a moment of panic that perhaps I'd got it wrong but checking my email shows that there was in fact a UPA (now UXPA) Auckland lunch meetup in November 2007 when she came along. It was fair for both of us to not remember though, she says she had red hair back then and I had (natural) black hair in a  pixie cut!</p><p>Since then Whitney has spent over a decade at the Center for Civic Design. At the beginning 'officials didn't know how to say usability let alone spell it'.</p><p>What is civic design? I liked her explanation  - creating and experience that invites everyone to participate by bridging the gap between the complexities of government and the needs of people. It also requires a sincere desire to make things better: Whitney often does not know the political persuasions of colleagues, merely they’re just trying to do a good job. “If you can’t understand something, you can’t trust it”. Similarly, different people worry about different things with forms - for some making it better was enough, also other officials were more worried about someone not getting a form and sued.</p><p>Notes: </p><ul><li>look for trusted messengers - doing a good project with people, who then can vouch for your work (departments copying others)</li><li>the people who care about legislation and do close readings are often at both edges - low end with people who have experienced dysfunctional government and high end trying to unpick the details. The middle may not care.</li><li>Making quality explicit: the team are working on a <a href="https://electionexcellence.org/standards-for-excellence/?ref=vickyteinaki.com#ballots-and-audits" rel="noreferrer">ballots and audits self-certification for excellence</a>. League table are also helpful for things like rejected voter forms as no one wants to be near the bottom of the league table!</li><li>watch out for accidental inconsistency. The team created consistent ‘mail, drop-off box, vote centre' materials that everyone used, but didn’t think about translation so the spanish versions were varied leading work later.</li><li>If Elections 360 is connections to the community co-ordinated outreach, consistent voice, meaning better websites mean communities will use them; then  Government 360 is to surround yourself with many perspectives (include advocated and practical experts but don’t force consensus), get up close and interactive, extend your reach with collaborations, go where the people are  </li><li><a href="http://vote.gov/?ref=vickyteinaki.com">Vote.gov</a>  is “a single location for access to voter registration  no matter their background, language spoken, physical capabilities, or geography - the federal government can provide a fail-safe that has never before existed in this country. It has language provision is often localised based on statistics so people that move can lose access. The team worked on having consistent language and to support it - also looking at non-written languages and how to keep video updated. Text size and contrast is deliberately visible. The voting form used to have 2 pages and 52 pages to questions - now changed into a form with filter question about state, and then populates a print and send form (making fully digital is still being worked on). </li><li>work ahead looking at policies and infusing some thoughts relating to disabilities. This got 9 added. Some prioritisation (high/med/low), new or existing question and risk and reasons - worked as people wanted to improve. Whitney shared examples of dealing with a challenge of long list by doing concepts, and by starting from accessibility first realised that just saying the number of candidates helped</li><li>Mix up backgrounds, explore together, work on ideas, not solutions. The team ran workshops making designers, officials and people with disabilities work together (with industrial design students as sketchers) - book was ’50 ideas for more accessible voting’  - creating a space for people who are either normally in a bubble or in fractious asking for things. 4 key ideas from the workshops became ‘LA voting system for all people’ ideas (partly as key person was there) <a href="http://lavote.net/vsap?ref=vickyteinaki.com">lavote.net/vsap</a> - also had idea of letting people do practice online, and then bring this pre-filled version as a pass onto the system. it also sped up the voting process and people just thought it had always been like that </li><li>I loved the phrase “Pre-bunking”: getting right information out early to stop needing to ‘debunk’ it</li><li>Think about how to share bits of information – they have the <a href="https://civicdesign.org/fieldguides/how-to-design-impactful-voter-education-materials/?ref=vickyteinaki.com" rel="noreferrer">'bite, snack, meal</a>,  and also 'find, understand, use' - and create tools to help work with complex materials that can’t be changed (yet)</li><li>Go where the people are - pop-up research in libraries, community colleges, and other place </li><li>Expand your view, bring more voices into your work, bridge the gaps between service and users, create relationships that foster trust and transparency, and support users in 360 <a href="http://civicdesign.org/?ref=vickyteinaki.com">civicdesign.org</a> </li><li>Don’t ask for the big thing, ask for small steps and be OK with it not being amazingly implemented at first</li></ul><h2 id="other-notable-mentions"><strong>Other notable mentions</strong></h2><p>I'd love to add more, and may do this later, but this is a start.</p><h3 id="designing-truly-accessible-forms-caroline-jarrett-and-me"><strong>Designing truly accessible forms: Caroline Jarrett and me</strong></h3><p>Going through my notes, I went… why is there a big gap? Oh, I was running a workshop, oops. </p><p>Caroline ran an <a href="https://www.effortmark.co.uk/ladies-that-ux-seattle-accessible-forms/?ref=vickyteinaki.com" rel="noreferrer">earlier version of this workshop at Ladies that UX</a>. This time around, I added a few extra things relating to accessibility as well as QR codes for the activities. </p><p>It was great to work with such an experienced facilitator like Caroline, she picked up things like the groups being too big to enable a lot of chat meaning that needed to split them up! </p><h3 id="talks-about-games">Talks about games</h3><p>One of my favourite talks of the conference was <a href="https://govservicedesign.net/programme/tax-and-ladders-using-serious-games-prototype-anti-fraud-policy-proposals?ref=vickyteinaki.com" rel="noreferrer">Jemima Higgins' Tax and Ladders</a>. Faced with making stakeholders understand an unresearchable user group (fraudster), the method had to encourage creativity, incentivise rule-breaking, facilitate open but structured discussion. After thinking about roleplay before discarding it as too scary, she settled on games. She started with mapping journeys and using the ’snakes and ladders’ sense of tension provided with ‘choose your own adventure’ </p><p>Making the game showed some gaps in the policy, and playing the game showed that none of the solutions worked and that the workaround would be outside the scope of the initial work. It also helped the stakeholders think in a different way, the team now have the board and use it as a training activity.</p><p>Some tips she had:</p><ul><li>Test the full game - make sure there are mechanics to keep things fun</li><li>don’t overcomplicate it - try to shorten areas and keep it engaging. Doing it again Jemima might have done ‘choose your own adventure’ - and test existing mechanism  </li><li>it can be best not to tell people beforehand, just call it a ‘structured walkthrough of the user journey’ </li><li>the value is in the playing, not the playback</li><li>Games are hard to use and play - can get some buy in, other things like roleplay and <a href="https://beautifultrouble.org/toolbox/tool/legislative-theatre?ref=vickyteinaki.com" rel="noreferrer">legislative theatre</a> can also work, </li><li>Using game techniques like co-drawing can help, or if you have to use it use an existing game mechanic e.g. <a href="https://openpolicy.blog.gov.uk/2023/11/15/launching-systemic-a-game-for-applying-systems-change-thinking-to-policy/?ref=vickyteinaki.com" rel="noreferrer">Policy Lab's systemic</a>  </li></ul><p>Interestingly other talks also mentioned games, such <a href="https://govservicedesign.net/programme/prioritising-patients-using-responsible-ai-support-healthcare-services?ref=vickyteinaki.com" rel="noreferrer">Anna Lay's on using AI for prescriptions</a>. Her team made a Guess Who game to play with stakeholders and even made some data not work to show the need for good data.</p><h3 id="futuring-and-prototyping"><strong>Futuring and prototyping</strong></h3><p>There were a few talks about discoveries, futures and prototyping. It has made me realise that I think there's a missing conversation about using discoveries to actually explore other contexts and concepts… more on that maybe another time.</p><p></p>
+</div>
+  </div>
+</main>
+<footer class="site-footer">
+  <p>Archived from <a href="https://www.vickyteinaki.com" target="_blank" rel="noopener">vickyteinaki.com</a>
+  &mdash; all writing by Vicky Teinaki</p>
+</footer>
+<script async src="https://scripts.withcabin.com/hello.js"></script>
+</body>
+</html>

@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>34. Spooky — Vicky Teinaki</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --color-bg: #ffffff;
+  --color-text: #1a1a1a;
+  --color-secondary: #6b7280;
+  --color-border: #e5e7eb;
+  --color-accent: #4b6285;
+  --color-surface: #f9fafb;
+  --color-tag-blog: #dbeafe;
+  --color-tag-blog-text: #1e40af;
+  --color-tag-news: #fce7f3;
+  --color-tag-news-text: #9d174d;
+  --font-sans: 'Mulish', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
+  --content-width: 720px;
+  --wide-width: 1040px;
+  --radius: 6px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  line-height: 1.75;
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Header ── */
+.site-header {
+  border-bottom: 1px solid var(--color-border);
+  padding: 0 24px;
+  position: sticky;
+  top: 0;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(8px);
+  z-index: 100;
+}
+.site-header-inner {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  gap: 24px;
+}
+.site-title {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-text);
+  text-decoration: none;
+  letter-spacing: -0.015em;
+  flex-shrink: 0;
+}
+.site-title:hover { color: var(--color-accent); }
+
+.site-nav {
+  display: flex;
+  gap: 1.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.site-nav a {
+  color: var(--color-secondary);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.site-nav a:hover, .site-nav a.active { color: var(--color-text); }
+
+/* ── Tag pills ── */
+.tag {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 3px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.tag-blog    { background: var(--color-tag-blog);  color: var(--color-tag-blog-text); }
+.tag-newsletter { background: var(--color-tag-news); color: var(--color-tag-news-text); }
+
+/* ── Back link ── */
+.back-wrap {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 20px 24px 0;
+}
+.back-link {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--color-secondary);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.back-link:hover { color: var(--color-text); }
+
+/* ── Featured image ── */
+.featured-image {
+  max-width: var(--wide-width);
+  margin: 32px auto 0;
+  padding: 0 24px;
+}
+.featured-image img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  display: block;
+}
+
+/* ── Article page ── */
+.article-wrap {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 48px 24px 96px;
+}
+.article-header { margin-bottom: 48px; }
+.article-tag-row { margin-bottom: 14px; }
+.article-title {
+  font-family: var(--font-sans);
+  font-size: clamp(1.9rem, 5vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  margin-bottom: 18px;
+  color: var(--color-text);
+}
+.article-meta {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--color-secondary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.article-meta a {
+  color: var(--color-accent);
+  text-decoration: none;
+  font-size: 0.8rem;
+}
+.article-meta a:hover { text-decoration: underline; }
+
+/* ── Content ── */
+.article-content {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+.article-content > * + * { margin-top: 1.4em; }
+
+.article-content h1,
+.article-content h2,
+.article-content h3,
+.article-content h4,
+.article-content h5,
+.article-content h6 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin-top: 2.2em;
+  margin-bottom: 0.4em;
+  color: var(--color-text);
+}
+.article-content h2 { font-size: 1.5rem; }
+.article-content h3 { font-size: 1.25rem; }
+.article-content h4 { font-size: 1.1rem; }
+
+.article-content a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+}
+.article-content a:hover { color: var(--color-text); }
+
+.article-content blockquote {
+  border-left: 3px solid var(--color-border);
+  padding: 0.25em 0 0.25em 1.25em;
+  color: var(--color-secondary);
+  font-style: italic;
+}
+.article-content blockquote p { margin-top: 0; }
+
+.article-content ul, .article-content ol { padding-left: 1.6em; }
+.article-content li + li { margin-top: 0.35em; }
+
+.article-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  display: block;
+  margin: 1.5em auto;
+}
+.article-content figure { margin: 2em 0; }
+.article-content figcaption {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  text-align: center;
+  margin-top: 0.5em;
+}
+.article-content code {
+  font-family: ui-monospace, 'Courier New', monospace;
+  font-size: 0.875em;
+  background: var(--color-surface);
+  padding: 0.15em 0.4em;
+  border-radius: 3px;
+}
+.article-content pre {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  padding: 1.25rem;
+  border-radius: var(--radius);
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.article-content pre code { background: none; padding: 0; }
+.article-content hr {
+  border: none;
+  border-top: 1px solid var(--color-border);
+  margin: 2.5em 0;
+}
+.article-content table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  font-family: var(--font-sans);
+}
+.article-content th, .article-content td {
+  border: 1px solid var(--color-border);
+  padding: 8px 12px;
+  text-align: left;
+}
+.article-content th { background: var(--color-surface); font-weight: 600; }
+
+/* ── Index hero ── */
+.index-hero {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: 56px 24px 48px;
+  text-align: center;
+}
+.index-hero-name {
+  font-family: var(--font-sans);
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin-bottom: 10px;
+}
+.index-hero-sub {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  color: var(--color-secondary);
+  max-width: 560px;
+  margin: 0 auto 20px;
+  line-height: 1.5;
+}
+.index-hero-counts {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--color-secondary);
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+.index-hero-link {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--color-accent);
+  text-decoration: none;
+}
+.index-hero-link:hover { text-decoration: underline; }
+
+/* ── Filter bar ── */
+.filter-bar {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 20px 24px 0;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-family: var(--font-sans);
+  flex-wrap: wrap;
+}
+.filter-btn {
+  padding: 5px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  background: none;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-secondary);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.filter-btn:hover { border-color: var(--color-accent); color: var(--color-accent); }
+.filter-btn.active { background: var(--color-text); color: #fff; border-color: var(--color-text); }
+
+/* ── Index list ── */
+.index-main {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 40px 24px 96px;
+}
+.year-section { margin-bottom: 48px; }
+.year-section[hidden] { display: none; }
+.year-heading {
+  font-family: var(--font-sans);
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--color-text);
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.year-count {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--color-secondary);
+}
+.post-list { list-style: none; }
+.post-item {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: baseline;
+  gap: 12px 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.post-item:last-child { border-bottom: none; }
+.post-title {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  min-width: 0;
+}
+.post-title a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+.post-title a:hover {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.post-date {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  white-space: nowrap;
+}
+
+/* ── About page ── */
+.about-wrap {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 56px 24px 96px;
+}
+.about-wrap h1 {
+  font-family: var(--font-sans);
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin-bottom: 32px;
+  line-height: 1.2;
+}
+.about-content {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+.about-content > * + * { margin-top: 1.4em; }
+.about-content a { color: var(--color-accent); }
+.about-content a:hover { text-decoration: underline; }
+.about-content p:last-child { font-style: italic; color: var(--color-secondary); }
+
+/* ── Footer ── */
+.site-footer {
+  border-top: 1px solid var(--color-border);
+  padding: 28px 24px;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+}
+.site-footer a { color: var(--color-secondary); }
+.site-footer a:hover { color: var(--color-text); }
+
+/* ── Embedded content notice ── */
+.embed-notice {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  font-style: italic;
+  padding: 8px 12px;
+  border: 1px dashed var(--color-border);
+  border-radius: 4px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+  .site-nav { gap: 1rem; font-size: 0.8rem; }
+  .post-item {
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+  }
+  .post-date { grid-row: 2; grid-column: 1; }
+  .post-item .tag { grid-row: 1; grid-column: 2; }
+}
+
+/* ── Skip link (accessibility) ── */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.skip-link:focus {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  padding: 10px 18px;
+  background: var(--color-text);
+  color: #fff;
+  border-radius: var(--radius);
+  z-index: 9999;
+  text-decoration: none;
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-title" href="../index.html">Vicky Teinaki</a>
+    <nav class="site-nav" aria-label="Site navigation">
+      <a href="../index.html">All posts</a>
+      <a href="../about-vicky.html">About Vicky</a>
+      <a href="../about.html">About this archive</a>
+    </nav>
+  </div>
+</header>
+<div class="back-wrap">
+  <a class="back-link" href="../index.html">&#8592; All posts</a>
+</div>
+
+<div class="featured-image"><img src="../images/db6e62db5ab1bb.jpeg" alt="" loading="lazy"></div>
+<main id="main-content" class="article-wrap">
+  <header class="article-header">
+    <div class="article-tag-row"><span class="tag tag-newsletter">Newsletter</span></div>
+    <h1 class="article-title">34. Spooky</h1>
+    <div class="article-meta">
+      <time>29 October 2023</time>
+      <span>&middot;</span>
+      <a href="https://www.vickyteinaki.com/newsletter/34-spooky/" target="_blank" rel="noopener">View original &#8599;</a>
+    </div>
+  </header>
+  <div class="article-content">
+<div class="single-content gh-content gh-canvas">
+<p>In Michael Herr's superb sort-of Vietnam memoir <a href="https://en.wikipedia.org/wiki/Dispatches_(book)?ref=vickyteinaki.com" rel="noreferrer"><em>Dispatches</em></a>, one refrain is the word 'spooky'. As Mary Karr expertly explains in her book <a href="https://www.marykarr.com/the-art-of-memoir.html?ref=vickyteinaki.com" rel="noreferrer"><em>The Art of Memoir</em></a>, the word not only refers to then-popular pop song, but the lack of certainty about anything at the time—truth, morality, life and death. It feels appropriate for this Halloween month of warring wars.</p><p>More benignly, 'spooky' also sums up not only my seeing the US's North East in full Halloween getup (I visited Boston and Cape Cod earlier this month) but also some of my reading and even a conference talk I gave this month. </p><p>I thought about how much history gets flattened into a single heroic narrative not only in <a href="https://www.vickyteinaki.com/blog/design-pattern-histories/" rel="noreferrer">my talk on design pattern histories</a>, but also when touristing in the US, be it when Henry Wadsworth Longfellow fictionalised much of Paul Revere's ride (and sidelined another rider!), to the author of Jaws realising after the success of his book sharks actually would never kill as they did in his novel, to how the statue of John Harvard is known as "<a href="https://summer.harvard.edu/blog/the-3-lies-of-harvard/?ref=vickyteinaki.com" rel="noreferrer">the statue of three lies</a>" as basically all parts of "John Harvard, founder, 1838" are incorrect. It also came up in one of my books of this month (<a href="https://www.amazon.co.uk/Innovating-Emergent-Futures-Innovation-Worldmaking/dp/1737673207?ref=vickyteinaki.com" rel="noreferrer"><em>Innovating Emergent Futures</em></a>) namely in how we fundamentally misunderstand creativity due to our historical take on it.</p><p>And to push out the spookiness metaphor just a bit more, some of the more outrageous elements of the Beat Poets—namely Scottish expatriate Helen Adam and her satirical <a href="https://www.youtube.com/live/WWxi7_YMiOY?si=RDfrUpY0gUc2Twtf&amp;ref=vickyteinaki.com" rel="noreferrer">'Cheerless Junkie's Song'</a>—got the close reading approach when renowned free online course <a href="https://modpo.org/?ref=vickyteinaki.com" rel="noopener ugc nofollow">Modern and Contemporary Poetry (ModPo) did a webcast</a>, usually based in Pittsburgh USA, <a href="https://modpo.org/2023/09/02/modpo-is-coming-to-scotland/?ref=vickyteinaki.com" rel="noreferrer">did a webcast at Edinburgh's Scottish Poetry Library</a>. I did a slightly ridiculous there-and-back-in-a-day from Newcastle for the taping (even more so since I'd done a similar there-and-back 2 days before for Design System Day) just because it is such a marvel of interactivity. I did ModPo at the start of the pandemic but hadn't engaged as much in following years (and there is so much that it's possible to repeat is for years as a practice—many have and travel to various tapings to hang out. I wish I had been able to stay for the pub chat afterwards, but even just going to the event and seeing the technical wizardry of panels and dial ins was well worth the trip. You can <a href="https://www.youtube.com/live/WWxi7_YMiOY?si=-DwhbixZk3erfZIw&amp;ref=vickyteinaki.com" rel="noreferrer">watch the ModPo webcast on Youtube</a>.</p><h2 id="this-month-in-digital-government-and-design">This month in digital government and design</h2><h3 id="books">Books</h3><ul><li>I’ve been meaning to read <a href="https://www.amazon.com/Trustworthy-Smartest-Brands-Cynicism-Bridge/dp/1989603920?ref=vickyteinaki.com" rel="noopener ugc nofollow">Margot Bloomstein’s<u> </u><em>Trustworthy</em></a> for ages and finally got around to finishing it while on holiday. While the initial examples are more about consumer products (such as Banana Republic) others were relevant to work, such as the Mailchimp change in language to consider that people might be sending a newsletter on their worst day, to companies like Zoom talking about their mistakes. It also features GOV.UK and other government organisations.</li><li>Also an excellent read (as earlier mentioned): <a href="https://www.amazon.co.uk/Innovating-Emergent-Futures-Innovation-Worldmaking/dp/1737673207?ref=vickyteinaki.com" rel="noopener ugc nofollow"><em>Innovating Emergent Futures</em><u> </u>by Iain Kerr and Jason Frasca</a> of Emergent Futures Lab. I’ve been subscribed to their newsletter for a while and both love the blog posts but struggle to digest the dense material in my email inbox. However, the book is a far better medium for their ideas. Kerr and Frasca challenge our understanding of creativity as something innate and instead shows how it’s embedded and emergent, a “process to develop novelty” either in kind or degree. And it’s not just human, crows can do it! It has a form of double loop of engage, disclose, deviate and emerge (with different types of creativity requiring different stops on the loop). I also liked their riffing off poet William Carlos Willians to create the mantra “no ideas but in making”. It’s hard for me to quickly do justice to the book: while it does have some pretty heady ideas, it is refreshingly accessible (unlike some similar texts <em>cough</em> <a href="https://en.wikipedia.org/wiki/Designs_for_the_Pluriverse?ref=vickyteinaki.com" rel="noopener ugc nofollow"><em>Designs for the Pluralverse</em></a>) with a lot of looks-like-Procreate sketches. I could do a whole post on the book and am considering how to integrate this into other things that I’m writing.</li><li>I got the <a href="https://www.audible.co.uk/pd/Why-We-Get-The-Wrong-Politicians-Audiobook/B07H8LXMXY?ref=vickyteinaki.com" rel="noopener ugc nofollow">audiobook of Isabel Hardman’s<u> </u><em>Why We Get the Wrong Politicians</em></a> based on <a href="https://www.theguardian.com/books/2018/sep/02/why-we-get-the-wrong-politicians-isabel-hardman-review?ref=vickyteinaki.com" rel="noopener ugc nofollow">its good Guardian review</a>. The title is a bit clickbait-y: the book is levelheaded in its interviews with MPs and in fact has a lot of sympathy for them. They have to spend tens of thousands of pounds of their own money to campaign (which, if they lose, they will not get back), go to parliament and then have to make a lot of quick decisions on legislation while also being expected to do regular surgeries! It was something of an eye opener (I’m still not entirely sure how much of this is the same in my native NZ) but it’s definitely done with care.</li><li>I also finished <a href="https://www.amazon.co.uk/Right-Kind-Wrong-Learning-Thrive-ebook/dp/B0BW3DDXY6?ref=vickyteinaki.com" rel="noopener ugc nofollow">Amy Edmondson’s<u> </u><em>The Right Type of Wrong</em></a>. I think I’m hitting saturation point on learning organisation literature (and listening to the book start to finish did mean there was some repetition), but it was helpful in talking about intelligent failure as something that happens in novel areas where there are opportunities for hypotheses.</li></ul><h3 id="links">Links</h3><ul><li>as mentioned I did a talk at <a href="https://design-system.service.gov.uk/community/design-system-day-2023/session-information/?ref=vickyteinaki.com" rel="noreferrer">Design System Day 2023</a>. Actually I did a panel talk on contributing on the in-person day (video will come at some point, eek) and the keynote for the virtual day (not recorded, but <a href="https://www.vickyteinaki.com/blog/design-pattern-histories/" rel="noreferrer">I have written up the talk on design pattern histories as a blog post</a>). I also captured some thoughts about the other thoughts of the talks in <a href="https://medium.com/@vickytnz/a-weeknote-starting-9-october-2023-413ef4dcf2a2?ref=vickyteinaki.com" rel="noreferrer">my weeknote of that week</a></li><li>In sync with my talk earlier this month about design histories: <a href="https://mechanicalsurvival.com/blog/get-an-historian/?ref=vickyteinaki.com" rel="noopener ugc nofollow">Duncan Brown suggests that systems need historians</a>… and that perhaps delivery managers are the people to do it. Meanwhile, <a href="https://www.quarterinchhole.com/p/uxrs-go-public?ref=vickyteinaki.com" rel="noopener ugc nofollow">Lawton Pybus suggests that researchers should go public with their research findings</a>. Tenuously related: I liked this piece on the <a href="https://journal.sciencemuseum.ac.uk/article/we-lost-a-type-of-job-for-a-type-of-person-in-this-country-changing-expectations-of-working-in-the-uk-scientific-civil-service/?ref=vickyteinaki.com#abstract" rel="noopener ugc nofollow">disappearing role of scientists in the civil service</a></li><li>I got mentioned in <a href="https://www.dxw.com/2023/10/celebrating-ada-lovelace-day-2023/?ref=vickyteinaki.com" rel="noopener ugc nofollow">dxw’s Ada Lovelace blog post about inspiring women</a>. Aww, shucks, thanks Alice for mentioning me.</li><li>A few things on blogging: <a href="https://www.bigtown.star-one.org.uk/localgov-digital-strategy-and-manifesto/2023/blogging-organisation?ref=vickyteinaki.com" rel="noopener ugc nofollow">Big Town Council unpacks the different types of organisational blogging</a>. Yet another person has returned to blogging after a break: <a href="https://neilojwilliams.net/on-starting-this-24-october-2023/?ref=vickyteinaki.com" rel="noopener ugc nofollow">Neil Williams explains why he’s blogging again</a>. There is also an <a href="https://docs.google.com/forms/d/e/1FAIpQLSe7VqUItXOEBdT8VROn4iXATr_zRh6QMSEQiAd0FsOH7qhXOg/viewform?ref=vickyteinaki.com" rel="noopener ugc nofollow">‘innovation igloo’ on blogging and working in the open</a> Friday 3 November at 1pm (were I not away that day I’d go!)</li><li>Org-related stuff: Abby Covert’s <a href="https://abbycovert.com/writing/incentive-architecture/?ref=vickyteinaki.com" rel="noopener ugc nofollow">‘incentive architecture before information architecture’</a> and Sean Boots's explanation of ‘Coasian hells’ (or the more family-friendly ‘Coasian hecks’)—when an organisation can’t change even though the leadership wants it to. Also: Brian Arao and Kristi Clemens' discussion about the need for learning in <a href="https://www.anselm.edu/sites/default/files/Documents/Center%20for%20Teaching%20Excellence/From%20Safe%20Spaces%20to%20Brave%20Spaces.pdf?ref=vickyteinaki.com" rel="noopener ugc nofollow">Safe Spaces to Brave Spaces</a> </li><li>Accessibility: WCAG 2.2 is out. Love this <a href="https://www.linkedin.com/feed/update/urn:li:activity:7115719794280038401/?ref=vickyteinaki.com" rel="noopener ugc nofollow">infographic of what is in WCAG 2.2</a>. And <a href="https://daverupert.com/2023/10/nine-a11y-jobs-where-robots-suck/?ref=vickyteinaki.com" rel="noopener ugc nofollow">Dave Rupert reports on 9 accessibility tasks where automation can’t do it</a> — the focus states one is one I’ve come across recently)</li><li><a href="https://flexiblevisualsystems.info/resources/conversationaldesign/?ref=vickyteinaki.com" rel="noopener ugc nofollow">From communication design to conversation design</a>—sometimes we should be adding friction rather than removing it.</li><li>Language: <a href="https://jakobnielsenphd.substack.com/p/ux-vocabulary-inflation" rel="noopener ugc nofollow">Jakob Nielsen talks about UX and vocabulary inflation</a>. And Emily Bender suggests to always replace ‘AI’ with ‘automation’ (<a href="https://simonwillison.net/2023/Oct/2/emily-m-bender/?ref=vickyteinaki.com" rel="noopener ugc nofollow">hattip Simon Collison</a>).</li><li><a href="https://www.tandfonline.com/doi/full/10.1080/14606925.2023.2215422?src=&amp;ref=vickyteinaki.com" rel="noopener ugc nofollow">John Knight has a journal paper about how designers deal with doing sprint-based work</a> (it takes resilience)</li><li>The <a href="https://www.designethically.com/toolkit?ref=vickyteinaki.com" rel="noopener ugc nofollow">Designing Ethically Toolkit</a> looks interesting. Speaking of ethics: <a href="https://www.newyorker.com/magazine/2023/10/09/they-studied-dishonesty-was-their-work-a-lie?ref=vickyteinaki.com" rel="noopener ugc nofollow">Dan Ariely and Francesca Gino researched lying and now—oh the irony—they’ve both been accused of fabricating data</a>.</li><li>And finally, <a href="https://newsletter.thejorgemedina.com/p/youre-not-lacking-creativity-youre?ref=vickyteinaki.com" rel="noopener ugc nofollow">Jorge Medina suggests that creatives curate to create</a> (i.e. let go of just capturing stuff)—I do this to an extent, and have learned to be OK with trusting myself to find sources again should I need them! (Though this newsletter also helps with my knowledge management…)</li></ul><h2 id="miscellany">Miscellany</h2><ul><li>Could go in the earlier books section but this was just fun: I finished the audiobook of <a href="https://www.audible.co.uk/pd/Good-Pop-Bad-Pop-Audiobook/B09LHV1RB3?ref=vickyteinaki.com" rel="noopener ugc nofollow">Jarvis Cocker’s<u> </u><em>Good Pop, Bad Pop</em></a> after starting it last June (in a vivid memory of waiting at North Tyneside Hospital for 8 hours to get a suspicious looking mole removed–good news, it was benign). It’s a lovely unpretentious memoir (actually less a memoir but a literal rummage around his loft finding things and deciding whether to keep or ‘cob’—chuck out—good low-effort framing device there, Cocker) and a reminder at how success takes a lot of hard work, in Cocker’s case, decades. And of course he narrates it.</li><li>Another shoutout to the amazing Modern and Contemporary Poetry (ModPo) programme. Check it out on <a href="https://modpo.org/?ref=vickyteinaki.com" rel="noreferrer">the ModPo websitee</a> (to browse) or <a href="https://www.coursera.org/learn/modpo?ref=vickyteinaki.com" rel="noreferrer">Coursera</a> (when you feel more committed). Something that people don't always understand: ModPo Plus is free, it's really more like the deep-dive track. </li><li>I relistened to the audiobook of Phillip Lopate's <a href="https://www.amazon.co.uk/Show-Tell-Craft-Literary-Nonfiction/dp/1451696329?ref=vickyteinaki.com"><em>To Show and To Tell: The Art of Literary Non-Fiction</em></a>. I tend to relisten to this maybe every 6 months, partly for the close reading of various essays from James Baldwin to Montagne, and partly as a reminder that it's possible to use writing to figure things out and bring the reader along whilst doing said figuring out. (With some editing, of course).</li><li><a href="https://wholeearth.info/?ref=vickyteinaki.com" rel="noopener ugc nofollow">The Whole Earth Catalogue</a> is now (pretty much) all online—the internet before there was the internet, kinda</li><li>On the way to the US I rewatched the film <em>The Big Chill</em>. It's just turned 40, and there's a <a href="https://www.rogerebert.com/features/its-ok-boomer-the-big-chill-turns-40?ref=vickyteinaki.com" rel="noreferrer">great retrospective of the film by Brandon David Wilson on RogerEbert.com</a>. </li><li>On a far more lowbrow note, before my holiday started I tracked down and watched the infamous episode of Real Housewives of Salt Lake City (yes it is a thing) described by <em>The Daily Beast</em> as '<a href="https://www.thedailybeast.com/obsessed/real-housewives-of-salt-lake-city-dinner-from-hell-was-epic-tv-chaos?ref=vickyteinaki.com" rel="noreferrer">this year's most gloriously chaotic hour of TV</a>'. It was utterly worth it, even as someone like me going in having never seen any of the franchise. Apparently the next two episodes are just as messy.</li><li>Finally, I really liked the <a href="https://www.creativereview.co.uk/bbc-campaign-not-just-telly/?ref=vickyteinaki.com" rel="noopener ugc nofollow">BBC campaign of doing meme-like inserts of BBC apps into BBC shows as reported by Creative Review</a>. I particularly liked the Eastenders one.</li></ul><p>Until next time, </p><p>Vicky</p>
+</div>
+  </div>
+</main>
+<footer class="site-footer">
+  <p>Archived from <a href="https://www.vickyteinaki.com" target="_blank" rel="noopener">vickyteinaki.com</a>
+  &mdash; all writing by Vicky Teinaki</p>
+</footer>
+<script async src="https://scripts.withcabin.com/hello.js"></script>
+</body>
+</html>

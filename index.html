@@ -1,0 +1,1901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vicky Teinaki — Archive</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --color-bg: #ffffff;
+  --color-text: #1a1a1a;
+  --color-secondary: #6b7280;
+  --color-border: #e5e7eb;
+  --color-accent: #4b6285;
+  --color-surface: #f9fafb;
+  --color-tag-blog: #dbeafe;
+  --color-tag-blog-text: #1e40af;
+  --color-tag-news: #fce7f3;
+  --color-tag-news-text: #9d174d;
+  --font-sans: 'Mulish', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
+  --content-width: 720px;
+  --wide-width: 1040px;
+  --radius: 6px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  line-height: 1.75;
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Header ── */
+.site-header {
+  border-bottom: 1px solid var(--color-border);
+  padding: 0 24px;
+  position: sticky;
+  top: 0;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(8px);
+  z-index: 100;
+}
+.site-header-inner {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  gap: 24px;
+}
+.site-title {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-text);
+  text-decoration: none;
+  letter-spacing: -0.015em;
+  flex-shrink: 0;
+}
+.site-title:hover { color: var(--color-accent); }
+
+.site-nav {
+  display: flex;
+  gap: 1.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.site-nav a {
+  color: var(--color-secondary);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.site-nav a:hover, .site-nav a.active { color: var(--color-text); }
+
+/* ── Tag pills ── */
+.tag {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 3px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.tag-blog    { background: var(--color-tag-blog);  color: var(--color-tag-blog-text); }
+.tag-newsletter { background: var(--color-tag-news); color: var(--color-tag-news-text); }
+
+/* ── Back link ── */
+.back-wrap {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 20px 24px 0;
+}
+.back-link {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--color-secondary);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.back-link:hover { color: var(--color-text); }
+
+/* ── Featured image ── */
+.featured-image {
+  max-width: var(--wide-width);
+  margin: 32px auto 0;
+  padding: 0 24px;
+}
+.featured-image img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  display: block;
+}
+
+/* ── Article page ── */
+.article-wrap {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 48px 24px 96px;
+}
+.article-header { margin-bottom: 48px; }
+.article-tag-row { margin-bottom: 14px; }
+.article-title {
+  font-family: var(--font-sans);
+  font-size: clamp(1.9rem, 5vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  margin-bottom: 18px;
+  color: var(--color-text);
+}
+.article-meta {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--color-secondary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.article-meta a {
+  color: var(--color-accent);
+  text-decoration: none;
+  font-size: 0.8rem;
+}
+.article-meta a:hover { text-decoration: underline; }
+
+/* ── Content ── */
+.article-content {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+.article-content > * + * { margin-top: 1.4em; }
+
+.article-content h1,
+.article-content h2,
+.article-content h3,
+.article-content h4,
+.article-content h5,
+.article-content h6 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin-top: 2.2em;
+  margin-bottom: 0.4em;
+  color: var(--color-text);
+}
+.article-content h2 { font-size: 1.5rem; }
+.article-content h3 { font-size: 1.25rem; }
+.article-content h4 { font-size: 1.1rem; }
+
+.article-content a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+}
+.article-content a:hover { color: var(--color-text); }
+
+.article-content blockquote {
+  border-left: 3px solid var(--color-border);
+  padding: 0.25em 0 0.25em 1.25em;
+  color: var(--color-secondary);
+  font-style: italic;
+}
+.article-content blockquote p { margin-top: 0; }
+
+.article-content ul, .article-content ol { padding-left: 1.6em; }
+.article-content li + li { margin-top: 0.35em; }
+
+.article-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  display: block;
+  margin: 1.5em auto;
+}
+.article-content figure { margin: 2em 0; }
+.article-content figcaption {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  text-align: center;
+  margin-top: 0.5em;
+}
+.article-content code {
+  font-family: ui-monospace, 'Courier New', monospace;
+  font-size: 0.875em;
+  background: var(--color-surface);
+  padding: 0.15em 0.4em;
+  border-radius: 3px;
+}
+.article-content pre {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  padding: 1.25rem;
+  border-radius: var(--radius);
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.article-content pre code { background: none; padding: 0; }
+.article-content hr {
+  border: none;
+  border-top: 1px solid var(--color-border);
+  margin: 2.5em 0;
+}
+.article-content table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  font-family: var(--font-sans);
+}
+.article-content th, .article-content td {
+  border: 1px solid var(--color-border);
+  padding: 8px 12px;
+  text-align: left;
+}
+.article-content th { background: var(--color-surface); font-weight: 600; }
+
+/* ── Index hero ── */
+.index-hero {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: 56px 24px 48px;
+  text-align: center;
+}
+.index-hero-name {
+  font-family: var(--font-sans);
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin-bottom: 10px;
+}
+.index-hero-sub {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  color: var(--color-secondary);
+  max-width: 560px;
+  margin: 0 auto 20px;
+  line-height: 1.5;
+}
+.index-hero-counts {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--color-secondary);
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+.index-hero-link {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--color-accent);
+  text-decoration: none;
+}
+.index-hero-link:hover { text-decoration: underline; }
+
+/* ── Filter bar ── */
+.filter-bar {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 20px 24px 0;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-family: var(--font-sans);
+  flex-wrap: wrap;
+}
+.filter-btn {
+  padding: 5px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  background: none;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-secondary);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.filter-btn:hover { border-color: var(--color-accent); color: var(--color-accent); }
+.filter-btn.active { background: var(--color-text); color: #fff; border-color: var(--color-text); }
+
+/* ── Index list ── */
+.index-main {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 40px 24px 96px;
+}
+.year-section { margin-bottom: 48px; }
+.year-section[hidden] { display: none; }
+.year-heading {
+  font-family: var(--font-sans);
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--color-text);
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.year-count {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--color-secondary);
+}
+.post-list { list-style: none; }
+.post-item {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: baseline;
+  gap: 12px 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.post-item:last-child { border-bottom: none; }
+.post-title {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  min-width: 0;
+}
+.post-title a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+.post-title a:hover {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.post-date {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  white-space: nowrap;
+}
+
+/* ── About page ── */
+.about-wrap {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 56px 24px 96px;
+}
+.about-wrap h1 {
+  font-family: var(--font-sans);
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin-bottom: 32px;
+  line-height: 1.2;
+}
+.about-content {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+.about-content > * + * { margin-top: 1.4em; }
+.about-content a { color: var(--color-accent); }
+.about-content a:hover { text-decoration: underline; }
+.about-content p:last-child { font-style: italic; color: var(--color-secondary); }
+
+/* ── Footer ── */
+.site-footer {
+  border-top: 1px solid var(--color-border);
+  padding: 28px 24px;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+}
+.site-footer a { color: var(--color-secondary); }
+.site-footer a:hover { color: var(--color-text); }
+
+/* ── Embedded content notice ── */
+.embed-notice {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  font-style: italic;
+  padding: 8px 12px;
+  border: 1px dashed var(--color-border);
+  border-radius: 4px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+  .site-nav { gap: 1rem; font-size: 0.8rem; }
+  .post-item {
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+  }
+  .post-date { grid-row: 2; grid-column: 1; }
+  .post-item .tag { grid-row: 1; grid-column: 2; }
+}
+
+/* ── Skip link (accessibility) ── */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.skip-link:focus {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  padding: 10px 18px;
+  background: var(--color-text);
+  color: #fff;
+  border-radius: var(--radius);
+  z-index: 9999;
+  text-decoration: none;
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-title" href="index.html">Vicky Teinaki</a>
+    <nav class="site-nav" aria-label="Site navigation">
+      <a href="index.html">All posts</a>
+      <a href="about-vicky.html">About Vicky</a>
+      <a href="about.html">About this archive</a>
+    </nav>
+  </div>
+</header>
+<div class="index-hero">
+  <h1 class="index-hero-name">Vicky Teinaki</h1>
+  <p class="index-hero-sub">Designer, writer, community builder.<br>
+  This archive preserves her blog and newsletter writing.</p>
+  <div class="index-hero-counts">
+    <span>212 blog posts</span>
+    <span>&middot;</span>
+    <span>49 newsletters</span>
+    <span>&middot;</span>
+    <a class="index-hero-link" href="about.html">About this archive</a>
+  </div>
+</div>
+
+<div class="filter-bar">
+  <button class="filter-btn active" data-filter="all" aria-pressed="true">All (261)</button>
+  <button class="filter-btn" data-filter="blog" aria-pressed="false">Blog (212)</button>
+  <button class="filter-btn" data-filter="newsletter" aria-pressed="false">Newsletter (49)</button>
+</div>
+
+<main id="main-content" class="index-main">
+
+  <section class="year-section" id="year-2024">
+    <h2 class="year-heading">2024 <span class="year-count">19 posts</span></h2>
+    <ul class="post-list">
+      <li class="post-item" data-section="newsletter">
+        <span class="post-title"><a href="newsletter/48-advent.html">48. Advent</a></span>
+        <span class="post-date">31 December 2024</span>
+        <span class="tag tag-newsletter">Newsletter</span>
+      </li>
+      <li class="post-item" data-section="newsletter">
+        <span class="post-title"><a href="newsletter/47-translation.html">47. Translation</a></span>
+        <span class="post-date">30 November 2024</span>
+        <span class="tag tag-newsletter">Newsletter</span>
+      </li>
+      <li class="post-item" data-section="newsletter">
+        <span class="post-title"><a href="newsletter/46-regeneration.html">46. Regeneration</a></span>
+        <span class="post-date">31 October 2024</span>
+        <span class="tag tag-newsletter">Newsletter</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/international-design-in-government-2024.html">International Design in Government 2024</a></span>
+        <span class="post-date">6 October 2024</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/service-design-in-government-2024.html">Service Design in Government 2024</a></span>
+        <span class="post-date">30 September 2024</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="newsletter">
+        <span class="post-title"><a href="newsletter/45-sisu.html">45. Sisu</a></span>
+        <span class="post-date">30 September 2024</span>
+        <span class="tag tag-newsletter">Newsletter</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/platformland-and-thoughts-about-trust-and-legibility.html">Platformland and thoughts about trust and legibility</a></span>
+        <span class="post-date">8 September 2024</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/gov-uk-design-system-day-2.html">GOV.UK Design System Day 2</a></span>
+        <span class="post-date">8 September 2024</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="newsletter">
+        <span class="post-title"><a href="newsletter/44-assembling.html">44. Assembling</a></span>
+        <span class="post-date">31 August 2024</span>
+        <span class="tag tag-newsletter">Newsletter</span>
+      </li>
+      <li class="post-item" data-section="newsletter">
+        <span class="post-title"><a href="newsletter/43-rest.html">43. Rest</a></span>
+        <span class="post-date">31 July 2024</span>
+        <span class="tag tag-newsletter">Newsletter</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/a-plea-for-the-lost-practice-of-information-architecture.html">A plea for the lost practice of information architecture</a></span>
+        <span class="post-date">1 July 2024</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="newsletter">
+        <span class="post-title"><a href="newsletter/42-group-chat.html">42. Group chat</a></span>
+        <span class="post-date">30 June 2024</span>
+        <span class="tag tag-newsletter">Newsletter</span>
+      </li>
+      <li class="post-item" data-section="newsletter">
+        <span class="post-title"><a href="newsletter/41-changeable.html">41. Changeable</a></span>
+        <span class="post-date">31 May 2024</span>
+        <span class="tag tag-newsletter">Newsletter</span>
+      </li>
+      <li class="post-item" data-section="newsletter">
+        <span class="post-title"><a href="newsletter/40-imagination.html">40. Imagination</a></span>
+        <span class="post-date">30 April 2024</span>
+        <span class="tag tag-newsletter">Newsletter</span>
+      </li>
+      <li class="post-item" data-section="newsletter">
+        <span class="post-title"><a href="newsletter/39-paths.html">39. Paths</a></span>
+        <span class="post-date">31 March 2024</span>
+        <span class="tag tag-newsletter">Newsletter</span>
+      </li>
+      <li class="post-item" data-section="newsletter">
+        <span class="post-title"><a href="newsletter/38-fluke.html">38. Fluke</a></span>
+        <span class="post-date">29 February 2024</span>
+        <span class="tag tag-newsletter">Newsletter</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/design-and-uncertainty.html">Design and uncertainty</a></span>
+        <span class="post-date">3 February 2024</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="newsletter">
+        <span class="post-title"><a href="newsletter/37-delays.html">37. Delays</a></span>
+        <span class="post-date">31 January 2024</span>
+        <span class="tag tag-newsletter">Newsletter</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/when-the-team-isnt-following-the-standards.html">When the team isn't following the standards</a></span>
+        <span class="post-date">2 January 2024</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+    </ul>
+  </section>
+  <section class="year-section" id="year-2023">
+    <h2 class="year-heading">2023 <span class="year-count">18 posts</span></h2>
+    <ul class="post-list">
+      <li class="post-item" data-section="newsletter">
+        <span class="post-title"><a href="newsletter/36.html">36. Consuming</a></span>
+        <span class="post-date">31 December 2023</span>
+        <span class="tag tag-newsletter">Newsletter</span>
+      </li>
+      <li class="post-item" data-section="newsletter">
+        <span class="post-title"><a href="newsletter/35-humanist.html">35. Humanist</a></span>
+        <span class="post-date">26 November 2023</span>
+        <span class="tag tag-newsletter">Newsletter</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/getting-ucd-work-into-agile-workflows.html">Getting user-centred design work into agile planning increments</a></span>
+        <span class="post-date">21 November 2023</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="newsletter">
+        <span class="post-title"><a href="newsletter/34-spooky.html">34. Spooky</a></span>
+        <span class="post-date">29 October 2023</span>
+        <span class="tag tag-newsletter">Newsletter</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/design-pattern-histories.html">Design pattern histories</a></span>
+        <span class="post-date">15 October 2023</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="newsletter">
+        <span class="post-title"><a href="newsletter/33-entangled.html">33. Entangled</a></span>
+        <span class="post-date">30 September 2023</span>
+        <span class="tag tag-newsletter">Newsletter</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/responsible-interaction-design.html">Responsible interaction design</a></span>
+        <span class="post-date">26 September 2023</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="newsletter">
+        <span class="post-title"><a href="newsletter/32.html">32. Archaeology</a></span>
+        <span class="post-date">31 August 2023</span>
+        <span class="tag tag-newsletter">Newsletter</span>
+      </li>
+      <li class="post-item" data-section="newsletter">
+        <span class="post-title"><a href="newsletter/32-pretty-in-pink.html">31. Pretty in pink</a></span>
+        <span class="post-date">31 July 2023</span>
+        <span class="tag tag-newsletter">Newsletter</span>
+      </li>
+      <li class="post-item" data-section="newsletter">
+        <span class="post-title"><a href="newsletter/30-pace-layers.html">30. Pace cycles</a></span>
+        <span class="post-date">30 June 2023</span>
+        <span class="tag tag-newsletter">Newsletter</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/approaching-interaction-design-in-government.html">Approaching interaction design in government</a></span>
+        <span class="post-date">17 June 2023</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="newsletter">
+        <span class="post-title"><a href="newsletter/29-theory.html">29. Theory</a></span>
+        <span class="post-date">30 May 2023</span>
+        <span class="tag tag-newsletter">Newsletter</span>
+      </li>
+      <li class="post-item" data-section="newsletter">
+        <span class="post-title"><a href="newsletter/28-tales-from-the-field.html">28. Tales from the field</a></span>
+        <span class="post-date">30 April 2023</span>
+        <span class="tag tag-newsletter">Newsletter</span>
+      </li>
+      <li class="post-item" data-section="newsletter">
+        <span class="post-title"><a href="newsletter/27-mess.html">27. Mess</a></span>
+        <span class="post-date">31 March 2023</span>
+        <span class="tag tag-newsletter">Newsletter</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/service-assessment-bingo-2023-edition.html">Service assessment bingo - 2023 edition!</a></span>
+        <span class="post-date">25 March 2023</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="newsletter">
+        <span class="post-title"><a href="newsletter/26-reunions.html">26. Connections</a></span>
+        <span class="post-date">26 February 2023</span>
+        <span class="tag tag-newsletter">Newsletter</span>
+      </li>
+      <li class="post-item" data-section="newsletter">
+        <span class="post-title"><a href="newsletter/25-plans.html">25. Plans</a></span>
+        <span class="post-date">29 January 2023</span>
+        <span class="tag tag-newsletter">Newsletter</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/user-centred-design-the-gov-uk-service-standard-and-agile.html">User-centred design, Agile, and government</a></span>
+        <span class="post-date">12 January 2023</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+    </ul>
+  </section>
+  <section class="year-section" id="year-2022">
+    <h2 class="year-heading">2022 <span class="year-count">15 posts</span></h2>
+    <ul class="post-list">
+      <li class="post-item" data-section="newsletter">
+        <span class="post-title"><a href="newsletter/24-the-process.html">24. The process</a></span>
+        <span class="post-date">25 December 2022</span>
+        <span class="tag tag-newsletter">Newsletter</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/being-a-responsible-service-assessor.html">Being a responsible Service Standard assessor</a></span>
+        <span class="post-date">7 December 2022</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="newsletter">
+        <span class="post-title"><a href="newsletter/23-leave.html">23. Drift</a></span>
+        <span class="post-date">27 November 2022</span>
+        <span class="tag tag-newsletter">Newsletter</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/3-things-about-moving-from-the-private-to-the-public-sector-as-a-designer.html">3 tips on moving from the private to the public sector as a designer</a></span>
+        <span class="post-date">8 November 2022</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/a-brief-history-of-the-service-standard.html">A brief history of the Service Standard</a></span>
+        <span class="post-date">2 November 2022</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="newsletter">
+        <span class="post-title"><a href="newsletter/23-shy-bairns-get-nowt.html">22. Shy bairns get nowt</a></span>
+        <span class="post-date">30 October 2022</span>
+        <span class="tag tag-newsletter">Newsletter</span>
+      </li>
+      <li class="post-item" data-section="newsletter">
+        <span class="post-title"><a href="newsletter/21-posession.html">21. Possession</a></span>
+        <span class="post-date">25 September 2022</span>
+        <span class="tag tag-newsletter">Newsletter</span>
+      </li>
+      <li class="post-item" data-section="newsletter">
+        <span class="post-title"><a href="newsletter/20-history.html">20. History</a></span>
+        <span class="post-date">28 August 2022</span>
+        <span class="tag tag-newsletter">Newsletter</span>
+      </li>
+      <li class="post-item" data-section="newsletter">
+        <span class="post-title"><a href="newsletter/19-the-edit.html">19. The edit</a></span>
+        <span class="post-date">31 July 2022</span>
+        <span class="tag tag-newsletter">Newsletter</span>
+      </li>
+      <li class="post-item" data-section="newsletter">
+        <span class="post-title"><a href="newsletter/18-the-future.html">18. The future</a></span>
+        <span class="post-date">10 July 2022</span>
+        <span class="tag tag-newsletter">Newsletter</span>
+      </li>
+      <li class="post-item" data-section="newsletter">
+        <span class="post-title"><a href="newsletter/17-the-messy-middle.html">17. The messy middle</a></span>
+        <span class="post-date">5 June 2022</span>
+        <span class="tag tag-newsletter">Newsletter</span>
+      </li>
+      <li class="post-item" data-section="newsletter">
+        <span class="post-title"><a href="newsletter/16-youve-come-a-long-way-baby.html">16. You’ve come a long way, baby</a></span>
+        <span class="post-date">1 May 2022</span>
+        <span class="tag tag-newsletter">Newsletter</span>
+      </li>
+      <li class="post-item" data-section="newsletter">
+        <span class="post-title"><a href="newsletter/15-when-in-england.html">15. When in England…</a></span>
+        <span class="post-date">27 March 2022</span>
+        <span class="tag tag-newsletter">Newsletter</span>
+      </li>
+      <li class="post-item" data-section="newsletter">
+        <span class="post-title"><a href="newsletter/vantage-point.html">14. Vantage point</a></span>
+        <span class="post-date">27 February 2022</span>
+        <span class="tag tag-newsletter">Newsletter</span>
+      </li>
+      <li class="post-item" data-section="newsletter">
+        <span class="post-title"><a href="newsletter/13-diaries.html">13. Diaries</a></span>
+        <span class="post-date">30 January 2022</span>
+        <span class="tag tag-newsletter">Newsletter</span>
+      </li>
+    </ul>
+  </section>
+  <section class="year-section" id="year-2021">
+    <h2 class="year-heading">2021 <span class="year-count">15 posts</span></h2>
+    <ul class="post-list">
+      <li class="post-item" data-section="newsletter">
+        <span class="post-title"><a href="newsletter/12-adventures-with-books.html">12. Adventures with books</a></span>
+        <span class="post-date">26 December 2021</span>
+        <span class="tag tag-newsletter">Newsletter</span>
+      </li>
+      <li class="post-item" data-section="newsletter">
+        <span class="post-title"><a href="newsletter/11-back-to-the-future.html">11. Back to the future</a></span>
+        <span class="post-date">28 November 2021</span>
+        <span class="tag tag-newsletter">Newsletter</span>
+      </li>
+      <li class="post-item" data-section="newsletter">
+        <span class="post-title"><a href="newsletter/10-could-it-be-magic.html">10. Could it be magic?</a></span>
+        <span class="post-date">31 October 2021</span>
+        <span class="tag tag-newsletter">Newsletter</span>
+      </li>
+      <li class="post-item" data-section="newsletter">
+        <span class="post-title"><a href="newsletter/9-this-is-just-to-say.html">9. This is just to say</a></span>
+        <span class="post-date">26 September 2021</span>
+        <span class="tag tag-newsletter">Newsletter</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/looking-backward-to-look-forward.html">Looking backward to look forward</a></span>
+        <span class="post-date">14 September 2021</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="newsletter">
+        <span class="post-title"><a href="newsletter/8-she-blinded-me-with-science.html">8. She blinded me with science!</a></span>
+        <span class="post-date">12 September 2021</span>
+        <span class="tag tag-newsletter">Newsletter</span>
+      </li>
+      <li class="post-item" data-section="newsletter">
+        <span class="post-title"><a href="newsletter/7-writing-in-conversation.html">7. Writing in conversation</a></span>
+        <span class="post-date">1 August 2021</span>
+        <span class="tag tag-newsletter">Newsletter</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/5-things-i-learned-about-design-writing-and-research-2.html">5 things I learned about design writing and research</a></span>
+        <span class="post-date">31 July 2021</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="newsletter">
+        <span class="post-title"><a href="newsletter/6-sense-and-sensitivity.html">6. Sense and sensitivity</a></span>
+        <span class="post-date">30 June 2021</span>
+        <span class="tag tag-newsletter">Newsletter</span>
+      </li>
+      <li class="post-item" data-section="newsletter">
+        <span class="post-title"><a href="newsletter/5-speak-memory.html">5. Speak, Memory</a></span>
+        <span class="post-date">31 May 2021</span>
+        <span class="tag tag-newsletter">Newsletter</span>
+      </li>
+      <li class="post-item" data-section="newsletter">
+        <span class="post-title"><a href="newsletter/3-here-comes-the-sun.html">4. Here comes the sun</a></span>
+        <span class="post-date">25 April 2021</span>
+        <span class="tag tag-newsletter">Newsletter</span>
+      </li>
+      <li class="post-item" data-section="newsletter">
+        <span class="post-title"><a href="newsletter/some-other-beginnings-end.html">3. Some other beginning’s end…</a></span>
+        <span class="post-date">28 March 2021</span>
+        <span class="tag tag-newsletter">Newsletter</span>
+      </li>
+      <li class="post-item" data-section="newsletter">
+        <span class="post-title"><a href="newsletter/2-growth-is-messy.html">2. Growth is messy</a></span>
+        <span class="post-date">28 February 2021</span>
+        <span class="tag tag-newsletter">Newsletter</span>
+      </li>
+      <li class="post-item" data-section="newsletter">
+        <span class="post-title"><a href="newsletter/1.html">1. New beginnings?</a></span>
+        <span class="post-date">31 January 2021</span>
+        <span class="tag tag-newsletter">Newsletter</span>
+      </li>
+      <li class="post-item" data-section="newsletter">
+        <span class="post-title"><a href="newsletter/0-before-you-start.html">0. Before you start</a></span>
+        <span class="post-date">30 January 2021</span>
+        <span class="tag tag-newsletter">Newsletter</span>
+      </li>
+    </ul>
+  </section>
+  <section class="year-section" id="year-2020">
+    <h2 class="year-heading">2020 <span class="year-count">4 posts</span></h2>
+    <ul class="post-list">
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/the-ux-designer-and-copywriter-anti-pattern.html">The “UX designer and copywriter” anti-pattern</a></span>
+        <span class="post-date">21 October 2020</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/doing-a-service-demo.html">Doing a service demo: how to tell the story of your service</a></span>
+        <span class="post-date">18 September 2020</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/more-efficient-prototyping-with-the-gov-uk-prototype-kit-step-by-step.html">More efficient prototyping with the GOV.UK prototype kit: step by step (updated January 2024)</a></span>
+        <span class="post-date">31 March 2020</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/so-youve-been-put-on-a-challenging-project-now-what.html">So you’ve been put on a ‘challenging project’. Now what?</a></span>
+        <span class="post-date">2 February 2020</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+    </ul>
+  </section>
+  <section class="year-section" id="year-2019">
+    <h2 class="year-heading">2019 <span class="year-count">6 posts</span></h2>
+    <ul class="post-list">
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/service-teams-and-monocropping.html">Service teams and monocropping</a></span>
+        <span class="post-date">3 November 2019</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/putting-the-design-in-content-design.html">Putting the ‘design’ in content design</a></span>
+        <span class="post-date">27 October 2019</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/explaining-the-creative-rollercoaster.html">Explaining the creative rollercoaster</a></span>
+        <span class="post-date">21 October 2019</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/learning-to-design-services-for-deaf-and-deaf-people.html">Learning to design services for Deaf (and deaf) people</a></span>
+        <span class="post-date">13 October 2019</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/government-service-standard-assessment-bingo.html">Government service standard assessment bingo</a></span>
+        <span class="post-date">4 October 2019</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/working-on-government-communication-and-collaboration-services.html">Working on government communication and collaboration services</a></span>
+        <span class="post-date">29 September 2019</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+    </ul>
+  </section>
+  <section class="year-section" id="year-2017">
+    <h2 class="year-heading">2017 <span class="year-count">2 posts</span></h2>
+    <ul class="post-list">
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/grooming-heir-spare.html">Grooming an Heir and a Spare</a></span>
+        <span class="post-date">8 October 2017</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/scott-berkun-design-vs-world.html">Design vs. The World</a></span>
+        <span class="post-date">7 October 2017</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+    </ul>
+  </section>
+  <section class="year-section" id="year-2016">
+    <h2 class="year-heading">2016 <span class="year-count">4 posts</span></h2>
+    <ul class="post-list">
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/changing-values-selling-work.html">Changing values and selling our work</a></span>
+        <span class="post-date">3 July 2016</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/affinity-mapping-digitally.html">Affinity mapping, digitally</a></span>
+        <span class="post-date">3 July 2016</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/agile-local-government.html">Educating and selling Agile in government</a></span>
+        <span class="post-date">12 June 2016</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/common-ground-scrum-master-ux-designer.html">Scrum Master, UX Designer: Common Ground?</a></span>
+        <span class="post-date">10 February 2016</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+    </ul>
+  </section>
+  <section class="year-section" id="year-2015">
+    <h2 class="year-heading">2015 <span class="year-count">34 posts</span></h2>
+    <ul class="post-list">
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/everybody-hurts-content-for-kindness.html">Everybody Hurts: Content for Kindness</a></span>
+        <span class="post-date">25 October 2015</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/co-design-group-therapy-to-bridge-the-client-user-gap.html">Co-design: group therapy to bridge the client-user gap</a></span>
+        <span class="post-date">25 October 2015</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/clients-are-not-the-enemy.html">Clients are not the enemy</a></span>
+        <span class="post-date">25 October 2015</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/outcomes-that-matter.html">Outcomes that matter</a></span>
+        <span class="post-date">25 October 2015</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/connecting-the-digital-to-analog.html">Connecting The Digital To Analog</a></span>
+        <span class="post-date">25 October 2015</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/facebook-of-note-taking-tomer-sharon.html">The Facebook of note-taking: A story about an app that nobody needs</a></span>
+        <span class="post-date">25 October 2015</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/interusability-designing-a-coherent-system-ux-for-connected-products.html">Interusability: Designing a coherent system UX for connected products</a></span>
+        <span class="post-date">25 October 2015</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/strategy-to-execution.html">Strategy to Execution</a></span>
+        <span class="post-date">5 July 2015</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/1-to-10-growing-a-design-team-in-a-product-driven-company.html">1-to-10: growing a design team in a product-driven company</a></span>
+        <span class="post-date">5 July 2015</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/workshop-ux.html">Workshop UX</a></span>
+        <span class="post-date">18 June 2015</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/designing-engaging-products.html">Designing Engaging Products</a></span>
+        <span class="post-date">18 June 2015</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/effective-collaboration-awesome-testing.html">Effective collaboration = Awesome Testing</a></span>
+        <span class="post-date">18 June 2015</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/transforming-the-gv-5-day-design-sprint-into-a-product-discovery-ultra-marathon.html">Transforming the GV 5 day design sprint into a product discovery ultra marathon</a></span>
+        <span class="post-date">18 June 2015</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/remote-user-testing-the-good-the-bad-and-the-ugly.html">Remote User Testing: The Good, The Bad and The Ugly</a></span>
+        <span class="post-date">18 June 2015</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/confessions-of-an-ex-unicorn.html">Confessions Of An Ex Unicorn</a></span>
+        <span class="post-date">17 June 2015</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/practical-creativity.html">Practical Creativity</a></span>
+        <span class="post-date">12 June 2015</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/user-experience-branding.html">User Experience Branding</a></span>
+        <span class="post-date">12 June 2015</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/designing-great-user-on-boarding-experiences.html">Designing Great User On-boarding Experiences</a></span>
+        <span class="post-date">2 June 2015</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/how-to-test-your-mobile-site-without-spending-a-fortune.html">How to test your mobile site without spending a fortune</a></span>
+        <span class="post-date">11 May 2015</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/style-guides-pattern-libraries-a-foundation-to-consistency.html">Style Guides & Pattern Libraries: A Foundation to Consistency</a></span>
+        <span class="post-date">10 May 2015</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/digital-diary-studies.html">Digital Diary Studies</a></span>
+        <span class="post-date">10 May 2015</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/data-visualization-for-humans.html">Data Visualization for Humans</a></span>
+        <span class="post-date">10 May 2015</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/designers-guilty-by-association.html">Designers: Guilty by association</a></span>
+        <span class="post-date">22 March 2015</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/designing-for-virtual-reality.html">Designing for Virtual Reality</a></span>
+        <span class="post-date">22 March 2015</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/accessability-access-a-wider-audience-make-your-digital-voice-heard.html">AccessAbility – access a wider audience, make your digital voice heard</a></span>
+        <span class="post-date">22 March 2015</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/300-seconds-lightning-talks.html">300 Seconds lightning talks</a></span>
+        <span class="post-date">22 March 2015</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/this-eternal-digital-afterlife.html">This Eternal (Digital) Afterlife</a></span>
+        <span class="post-date">22 March 2015</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/applying-user-centred-design-to-complex-data-structures.html">Applying user centred design to complex data structures</a></span>
+        <span class="post-date">22 March 2015</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/ux-for-exponential-growth-labour-party-case-study.html">UX for Exponential Growth: Labour Party Case Study</a></span>
+        <span class="post-date">20 March 2015</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/customer-experience-and-data-measuring-experience.html">Customer Experience and Data: Measuring Experience</a></span>
+        <span class="post-date">19 March 2015</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/cards-for-discovery.html">Cards for discovery</a></span>
+        <span class="post-date">18 March 2015</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/building-blocks-of-ux-design-designing-engaging-experiences-for-children.html">Building blocks of UX design – designing engaging experiences for children</a></span>
+        <span class="post-date">18 March 2015</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/the-uncommon-denominator-bloomberg-for-mobile.html">The Uncommon Denominator : Bloomberg for Mobile</a></span>
+        <span class="post-date">17 March 2015</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/ocd-orchestrated-consistent-deterministic-product-deployment.html">OCD (orchestrated, consistent, deterministic) product deployment</a></span>
+        <span class="post-date">2 March 2015</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+    </ul>
+  </section>
+  <section class="year-section" id="year-2014">
+    <h2 class="year-heading">2014 <span class="year-count">33 posts</span></h2>
+    <ul class="post-list">
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/wicked-problems-design-thinking.html">Wicked Problems and Design Thinking</a></span>
+        <span class="post-date">26 November 2014</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/coworking-present-future.html">Coworking: present and future</a></span>
+        <span class="post-date">19 November 2014</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/projects-attack.html">When projects attack!</a></span>
+        <span class="post-date">18 November 2014</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/apps-tv-tellybug-second-screen.html">Apps for TV: How Tellybug does second screen</a></span>
+        <span class="post-date">25 October 2014</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/born-digital-app-design-kids.html">Born Digital? App Design for Kids</a></span>
+        <span class="post-date">14 September 2014</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/singing-contest-politics-gender-eurovision.html">More than a singing contest: politics and gender in Eurovision</a></span>
+        <span class="post-date">22 August 2014</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/10-plus-extra-ux-changes-every-drupal-site.html">10 (plus extra) UX Changes for Every Drupal Site</a></span>
+        <span class="post-date">3 August 2014</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/livetweet-conferences-2014.html">How To Livetweet Conferences (in 2014)</a></span>
+        <span class="post-date">6 July 2014</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/ux-scotland-lightning-talks.html">UX Scotland: Lightning Talks</a></span>
+        <span class="post-date">22 June 2014</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/design-thinking-accessible-user-experiences-david-sloan.html">Design Thinking For Accessible User Experiences, David Sloan</a></span>
+        <span class="post-date">22 June 2014</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/joshua-marshall-digital-services-accessibility.html">Joshua Marshall, Digital Services and Accessibility</a></span>
+        <span class="post-date">21 June 2014</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/time-money-managing-financial-clients-aras-bilgen.html">Time is Money: Managing Financial Clients, Aras Bilgen</a></span>
+        <span class="post-date">21 June 2014</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/right-tool-job-abi-reynolds.html">The Right Tool for the Job, Abi Reynolds</a></span>
+        <span class="post-date">21 June 2014</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/tin-kadoic-foraging-creativity.html">Tin Kadoic, Foraging for Creativity</a></span>
+        <span class="post-date">21 June 2014</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/teaching-elephant-room-dance-lorraine-patterson-mike-jefferson.html">Teaching the Elephant in the Room To Dance, Lorraine Patterson and Mike Jefferson</a></span>
+        <span class="post-date">21 June 2014</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/shortening-goalposts-chris-clarke-guardian.html">Shortening the Goalposts, Chris Clarke</a></span>
+        <span class="post-date">21 June 2014</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/mapping-way-forward-richard-ingram.html">Mapping the Way Forward, Richard Ingram</a></span>
+        <span class="post-date">21 June 2014</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/stupid-stupid-eewei-chen.html">Stupid Is As Stupid Does, Eewei Chen</a></span>
+        <span class="post-date">20 June 2014</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/ux-scotland-2014-interview-tin-kadoic.html">UX Scotland 2014: Interview with Tin Kadoic</a></span>
+        <span class="post-date">11 June 2014</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/site-building-drupal-7.html">Site building with Drupal 7, Dan Harper</a></span>
+        <span class="post-date">3 June 2014</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/building-registration-site-drupal.html">Building a registration site with Drupal, Paul Driver</a></span>
+        <span class="post-date">3 June 2014</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/using-behat-behaviour-driven-development.html">Behat for Behaviour-driven development, Konstantin Kudryashov</a></span>
+        <span class="post-date">2 June 2014</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/learning-achievements-badges-mozillas-openbadges-initiative.html">Learning and Mozilla OpenBadges, Rachel Lawson</a></span>
+        <span class="post-date">2 June 2014</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/usability-testing-responsive-drupal-sites-shoestring.html">Usability Testing for Responsive Drupal Sites on a Shoestring, Tom Woolley</a></span>
+        <span class="post-date">31 May 2014</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/drupal-apprenticeships-open-drupal-project.html">Open Drupal & Drupal Apprenticeships, Crispin Read</a></span>
+        <span class="post-date">31 May 2014</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/building-a-tasty-backend-jennifer-tehan.html">Building a Tasty Backend, Jennifer Tehan</a></span>
+        <span class="post-date">31 May 2014</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/ux-scotland-2014-preview.html">What I'm Looking Forward To At UX Scotland 2014</a></span>
+        <span class="post-date">25 May 2014</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/bulk-change-url-paths-using-sql.html">Bulk change URL paths using SQL</a></span>
+        <span class="post-date">22 May 2014</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/drupal-camp-scotland.html">Drupal Camp Scotland</a></span>
+        <span class="post-date">11 May 2014</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/so-you-want-to-set-up-a-business-twitter-account.html">Twitter for business</a></span>
+        <span class="post-date">7 March 2014</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/integrated-travel-weather-information-pilot-sunderland-software-city.html">Integrated Travel and Weather Information Pilot</a></span>
+        <span class="post-date">28 February 2014</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/multilingual-multidisciplinary-drupal-northeast-gds.html">Multilingual, Multidisciplinary: Drupal Northeast, GDS</a></span>
+        <span class="post-date">27 February 2014</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/cms-supermondays.html">CMS Supermondays</a></span>
+        <span class="post-date">24 February 2014</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+    </ul>
+  </section>
+  <section class="year-section" id="year-2013">
+    <h2 class="year-heading">2013 <span class="year-count">80 posts</span></h2>
+    <ul class="post-list">
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/html-prototyping.html">HTML Prototyping</a></span>
+        <span class="post-date">15 December 2013</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/magical-orange-bus-tour.html">The Magical Orange Bus Tour</a></span>
+        <span class="post-date">29 October 2013</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/dr-whoovian-coder-or-how-i-learned-to-stop-worrying-and-love-github-and-javascript.html">Doctor Who Lorem Ipsum Regenerations, by Github Pages and Javascript</a></span>
+        <span class="post-date">17 October 2013</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/using-online-basement.html">Having—and Using—an Online Basement</a></span>
+        <span class="post-date">16 October 2013</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/90-percent-of-life-is-showing-up.html">90 Percent of Life is Showing Up</a></span>
+        <span class="post-date">13 October 2013</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/how-to-turn-off-comments-in-wordpress.html">How To Turn Off Comments in Wordpress</a></span>
+        <span class="post-date">12 October 2013</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/maureen-johnson-newcastle.html">An Evening With Maureen Johnson: Newcastle upon Tyne</a></span>
+        <span class="post-date">3 October 2013</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/super-mondays-lightning-talks.html">Super Mondays: Lightning Talks</a></span>
+        <span class="post-date">30 September 2013</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/one-year-wikimedian.html">One Year a Wikimedian</a></span>
+        <span class="post-date">22 September 2013</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/praxis-and-poetics-research-design-conference.html">Praxis and Poetics</a></span>
+        <span class="post-date">7 September 2013</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/750-days-of-750-words.html">750 Days of 750 Words</a></span>
+        <span class="post-date">2 September 2013</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/design-fiction-getting-the-story-out.html">Design Fiction Workshop: Getting the Story Out</a></span>
+        <span class="post-date">23 August 2013</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/newcastle-mozilla-maker-party.html">Newcastle Mozilla Maker Party</a></span>
+        <span class="post-date">17 August 2013</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/the-unbearable-lightness-of-twitterbots.html">The Unbearable Lightness of Twitterbots</a></span>
+        <span class="post-date">6 August 2013</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/previewing-the-fringe.html">Previewing the Fringe</a></span>
+        <span class="post-date">1 August 2013</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/speedy-mondays-super-mondays-july-2013.html">Speedy Mondays (Super Mondays July 2013)</a></span>
+        <span class="post-date">30 July 2013</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/ios-newcastle.html">iOS Newcastle: Optimising Objective-C and North East App Showcase</a></span>
+        <span class="post-date">9 July 2013</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/experience-led-open-source.html">Experience-led open source?</a></span>
+        <span class="post-date">2 July 2013</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/wordpress-northeast.html">Wordpress North East</a></span>
+        <span class="post-date">2 July 2013</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/twitter-jetpack-for-wordpress-plugin-doesnt-work-anymore.html">Aaaaaah! The Twitter Jetpack for Wordpress plugin doesn't work anymore!</a></span>
+        <span class="post-date">13 June 2013</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/sparks-north-east-hackday.html">Sparks North East Hackday</a></span>
+        <span class="post-date">10 June 2013</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/google-visual-guidelines-and-branding.html">Google Visual Guidelines and Branding</a></span>
+        <span class="post-date">9 June 2013</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/writing-posts.html">Writing Posts</a></span>
+        <span class="post-date">8 June 2013</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/a-history-of-design.html">A History Of Design</a></span>
+        <span class="post-date">7 June 2013</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/drupal-northeast-may-2013-drupal-commerce.html">Drupal Northeast May 2013: Drupal Commerce</a></span>
+        <span class="post-date">30 May 2013</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/refresh-teesside-april-2013.html">Refresh Teesside April 2013</a></span>
+        <span class="post-date">15 April 2013</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/open-design-mozilla-london.html">Open Design: Mozilla London</a></span>
+        <span class="post-date">14 April 2013</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/making-the-fastcodesign-title-generator-the-co-designinator.html">Making The Fastcodesign Title Generator 'The Co.designinator'</a></span>
+        <span class="post-date">13 April 2013</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/phd-writing-hacks.html">PhD Writing Hacks</a></span>
+        <span class="post-date">9 April 2013</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/write-like-ebert.html">Write Like Ebert</a></span>
+        <span class="post-date">6 April 2013</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/editorially-first-look.html">Editorially: First Look</a></span>
+        <span class="post-date">4 April 2013</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/i-edit-wikipedia.html">"I Edit Wikipedia"</a></span>
+        <span class="post-date">2 April 2013</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/moving-from-drupal-to-wordpress.html">Moving from Drupal to Wordpress</a></span>
+        <span class="post-date">2 April 2013</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/bits-2-blogs-2013.html">Bits2Blogs 2013</a></span>
+        <span class="post-date">19 March 2013</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/designer-as-writer.html">Designer as Writer</a></span>
+        <span class="post-date">17 March 2013</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/technical-and-non-technical-tech-peeps.html">Technical and Non-Technical Tech Peeps</a></span>
+        <span class="post-date">16 March 2013</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/adventures-in-notetaking-and-conference-reporting.html">Live-Blogging Conferences, Sketchnoting, Live-tweeting: What's Best?</a></span>
+        <span class="post-date">16 March 2013</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/the-cluetrain-manifesto.html">The Cluetrain Manifesto</a></span>
+        <span class="post-date">15 March 2013</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/typography-beyond-the-web.html">Typography Beyond the Web</a></span>
+        <span class="post-date">14 March 2013</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/more-web-typography.html">More Web Typography</a></span>
+        <span class="post-date">13 March 2013</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/how-to-write-a-wikipedia-article.html">How to Write a Wikipedia Article</a></span>
+        <span class="post-date">13 March 2013</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/the-pros-and-cons-of-hackdays.html">The Pros and Cons of Hackdays</a></span>
+        <span class="post-date">11 March 2013</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/the-only-way-to-go-fast-is-to-go-well.html">The Only Way To Go Fast Is To Go Well</a></span>
+        <span class="post-date">10 March 2013</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/the-devil-is-in-the-execution.html">The Devil is in the Execution</a></span>
+        <span class="post-date">6 March 2013</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/visualising-visualisations.html">Bad Data is worse than Big Data</a></span>
+        <span class="post-date">5 March 2013</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/good-looking-blogs.html">Good Looking Blogs</a></span>
+        <span class="post-date">4 March 2013</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/theming-wordpress-multisite.html">Theming With Wordpress Multisite</a></span>
+        <span class="post-date">4 March 2013</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/vector-and-beyond.html">Vector and Beyond</a></span>
+        <span class="post-date">22 February 2013</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/life-learning-failure-and-mentors.html">Life Learning, Failure and Mentors</a></span>
+        <span class="post-date">21 February 2013</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/startup-life-and-purposeful-hackdays.html">Startup Life and Purposeful Hackdays</a></span>
+        <span class="post-date">20 February 2013</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/workshops-going-viral.html">Workshops and Going Viral</a></span>
+        <span class="post-date">20 February 2013</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/meanwhile-over-in-academia.html">Meanwhile, over in Academia…</a></span>
+        <span class="post-date">19 February 2013</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/house-of-cards.html">House of Cards: Design Edition</a></span>
+        <span class="post-date">18 February 2013</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/pixel-perfection.html">Pixel Perfection</a></span>
+        <span class="post-date">17 February 2013</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/write-like-a-designer-or-coder.html">Write Like a Designer? Or Coder?</a></span>
+        <span class="post-date">16 February 2013</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/python-northeast-scientist-programmer.html">Python Northeast: The Scientist-Programmer</a></span>
+        <span class="post-date">16 February 2013</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/design-and-education.html">Design And Education</a></span>
+        <span class="post-date">15 February 2013</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/simple-is-hard.html">Simple is Hard</a></span>
+        <span class="post-date">14 February 2013</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/blogging-inspired-by-blogging.html">Blogging inspired by Blogging</a></span>
+        <span class="post-date">13 February 2013</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/life-on-the-design-gang.html">Life on the Design Gang</a></span>
+        <span class="post-date">12 February 2013</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/back-to-business.html">Back to Business</a></span>
+        <span class="post-date">11 February 2013</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/oh-look-its-the-discussions-about-ucd-again.html">You Say UCD, I Say UX…</a></span>
+        <span class="post-date">10 February 2013</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/coding-data-designers.html">Coding, Data, Designers</a></span>
+        <span class="post-date">9 February 2013</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/adventures-in-html5.html">Adventures in HTML5</a></span>
+        <span class="post-date">9 February 2013</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/the-careers-issue.html">The Careers Issue</a></span>
+        <span class="post-date">6 February 2013</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/everything-you-always-wanted-know-about-presentations-were-afraid-ask.html">Everything You Always Wanted To Know About Presentations But Were Afraid To Ask</a></span>
+        <span class="post-date">6 February 2013</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/firefighting-mistakes-and-bucket-lists.html">Firefighting, Mistakes, and Bucket Lists</a></span>
+        <span class="post-date">5 February 2013</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/typography-on-the-web.html">Typography on the Web</a></span>
+        <span class="post-date">4 February 2013</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/back-basics-kinda-hardcoding-one-page-responsive-site.html">Back to Basics, Kinda: Hardcoding A One Page Responsive Site</a></span>
+        <span class="post-date">3 February 2013</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/scaling-your-ux-strategy.html">UX On The Rise</a></span>
+        <span class="post-date">2 February 2013</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/journalists-in-transition-miranda-mulligan.html">Journalists in Transition: Miranda Mulligan</a></span>
+        <span class="post-date">1 February 2013</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/graphic-design-criticism-as-a-spectator-sport.html">Graphic Design: Criticism as a Spectator Sport</a></span>
+        <span class="post-date">29 January 2013</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/how-do-i-improve-my-social-media-presence.html">How Do I Improve My Social Media Presence?</a></span>
+        <span class="post-date">11 January 2013</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/board-games-are-alive-and-well-and-innovating-in-germany.html">Board games are alive and well (and innovating) … in Germany</a></span>
+        <span class="post-date">10 January 2013</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/design-forums.html">Design Forums</a></span>
+        <span class="post-date">9 January 2013</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/top-five-career-regrets.html">Top Five Career Regrets</a></span>
+        <span class="post-date">9 January 2013</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/the-eisenhower-method.html">The Eisenhower Method</a></span>
+        <span class="post-date">8 January 2013</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/are-designers-crazy-no-they-bump-the-lamp.html">Are designers crazy? No, they "bump the lamp"</a></span>
+        <span class="post-date">4 January 2013</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/this-american-life-five-ways-of-mapping-the-world.html">This American Life: Five Ways of Mapping The World</a></span>
+        <span class="post-date">3 January 2013</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/ending-code-year.html">Code Year in Review</a></span>
+        <span class="post-date">2 January 2013</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+    </ul>
+  </section>
+  <section class="year-section" id="year-2012">
+    <h2 class="year-heading">2012 <span class="year-count">12 posts</span></h2>
+    <ul class="post-list">
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/content-strategy-nerdery-erin-kissane.html">Content Strategy Nerdery: Erin Kissane</a></span>
+        <span class="post-date">23 December 2012</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/the-shape-of-design.html">The Shape of Design</a></span>
+        <span class="post-date">22 December 2012</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/5-ways-to-begin-designing-your-life-in-2013.html">5 Ways to Begin Designing Your Life in 2013</a></span>
+        <span class="post-date">21 December 2012</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/infographics-done-right-cards-against-humanity.html">Infographics Done Right: Cards Against Humanity</a></span>
+        <span class="post-date">21 December 2012</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/my-podcast-subscriptions-2012.html">My Podcast Subscriptions: 2012</a></span>
+        <span class="post-date">16 December 2012</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/johnny-holland-good-night-and-good-luck.html">Johnny Holland: Good Night, And Good Luck</a></span>
+        <span class="post-date">5 December 2012</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/northumbria-pgr-conference-september-2012.html">Northumbria PGR Conference (September 2012)</a></span>
+        <span class="post-date">7 September 2012</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/culture-code-11.html">Culture Code 1.1</a></span>
+        <span class="post-date">6 September 2012</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/adventures-gif-land.html">Adventures in GIF Land</a></span>
+        <span class="post-date">22 July 2012</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/app-breadcrumbs.html">App Breadcrumbs</a></span>
+        <span class="post-date">3 June 2012</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/interaction-tyneside-periodically-transitioning-families-and-designing-stereoscope.html">Interaction Tyneside: Periodically Transitioning Families and Designing in Stereoscope</a></span>
+        <span class="post-date">22 May 2012</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/talk-andrew-byrom.html">Talk: Andrew Byrom</a></span>
+        <span class="post-date">15 May 2012</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+    </ul>
+  </section>
+  <section class="year-section" id="year-2011">
+    <h2 class="year-heading">2011 <span class="year-count">18 posts</span></h2>
+    <ul class="post-list">
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/ux-bookclub-edinburgh-understanding-comics-scott-mccloud.html">UX Bookclub Edinburgh: Understanding Comics, Scott McCloud</a></span>
+        <span class="post-date">11 November 2011</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/designers-hackdays-want-and-need-you.html">Designers, Hackdays Want (and Need) You.</a></span>
+        <span class="post-date">7 November 2011</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/community-engagement-and-what-greeks-taught-us-professor-robert-young.html">Community Engagement and What the Greeks Taught Us: Professor Robert Young</a></span>
+        <span class="post-date">13 October 2011</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/question-design-steven-kyffin.html">The Question of Design: Steven Kyffin</a></span>
+        <span class="post-date">13 October 2011</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/programming-languages-coldfusion-js-server-frameworks-and-r-at-supermondays.html">Programming Languages: Coldfusion, JS Server Frameworks and R at Supermondays</a></span>
+        <span class="post-date">26 September 2011</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/improv-notes-week-two.html">Improv: Notes from Week Two</a></span>
+        <span class="post-date">15 September 2011</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/startups-and-gangsters-refresh-edinburgh.html">Startups and Gangsters: Refresh Edinburgh</a></span>
+        <span class="post-date">11 September 2011</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/supermondays-games-state-play.html">SuperMondays: Games – The State of Play</a></span>
+        <span class="post-date">1 September 2011</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/barcamp-north-east-review.html">Barcamp North East: Review</a></span>
+        <span class="post-date">17 August 2011</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/free-and-cheap-apps-digital-researcher.html">Free and Cheap Apps for the Digital Researcher</a></span>
+        <span class="post-date">31 July 2011</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/turning-clicks-sales-review.html">Turning Clicks to Sales: Review</a></span>
+        <span class="post-date">29 July 2011</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/age-centred-computing-steve-howard.html">Age Centred Computing: Steve Howard</a></span>
+        <span class="post-date">15 July 2011</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/30-days-creativity-recap.html">30 Days of Creativity: A Recap</a></span>
+        <span class="post-date">14 July 2011</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/jayne-wallace.html">Jayne Wallace</a></span>
+        <span class="post-date">13 July 2011</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/design-phd-conference.html">Design PhD Conference</a></span>
+        <span class="post-date">8 July 2011</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/british-hci-digi-sketchnotes-day-2.html">British HCI: Digi-Sketchnotes (Day 2)</a></span>
+        <span class="post-date">7 July 2011</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/british-hci-digi-sketchnotes.html">British HCI: Digi-Sketchnotes</a></span>
+        <span class="post-date">6 July 2011</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/the-second-international-symposium-on-culture-creativity-and-interaction-design-notes.html">The Second International Symposium on Culture, Creativity, and Interaction Design: Notes</a></span>
+        <span class="post-date">6 July 2011</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+    </ul>
+  </section>
+  <section class="year-section" id="year-2008">
+    <h2 class="year-heading">2008 <span class="year-count">1 post</span></h2>
+    <ul class="post-list">
+      <li class="post-item" data-section="blog">
+        <span class="post-title"><a href="blog/videos-gel-conferences-online.html">Videos from GEL conferences online</a></span>
+        <span class="post-date">3 December 2008</span>
+        <span class="tag tag-blog">Blog</span>
+      </li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>Archived from <a href="https://www.vickyteinaki.com" target="_blank" rel="noopener">vickyteinaki.com</a>
+  &mdash; all writing by Vicky Teinaki</p>
+</footer>
+
+<script>
+const btns = document.querySelectorAll('.filter-btn');
+btns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const f = btn.dataset.filter;
+    btns.forEach(b => { b.classList.toggle('active', b===btn); b.setAttribute('aria-pressed', b===btn ? 'true' : 'false'); });
+    document.querySelectorAll('.post-item').forEach(li => {
+      li.style.display = (f==='all' || li.dataset.section===f) ? '' : 'none';
+    });
+    document.querySelectorAll('.year-section').forEach(sec => {
+      const visible = sec.querySelectorAll('.post-item:not([style*="none"])');
+      sec.hidden = visible.length === 0;
+    });
+  });
+});
+</script>
+<script async src="https://scripts.withcabin.com/hello.js"></script>
+</body>
+</html>

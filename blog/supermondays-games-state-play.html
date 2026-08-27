@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SuperMondays: Games – The State of Play — Vicky Teinaki</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --color-bg: #ffffff;
+  --color-text: #1a1a1a;
+  --color-secondary: #6b7280;
+  --color-border: #e5e7eb;
+  --color-accent: #4b6285;
+  --color-surface: #f9fafb;
+  --color-tag-blog: #dbeafe;
+  --color-tag-blog-text: #1e40af;
+  --color-tag-news: #fce7f3;
+  --color-tag-news-text: #9d174d;
+  --font-sans: 'Mulish', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
+  --content-width: 720px;
+  --wide-width: 1040px;
+  --radius: 6px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  line-height: 1.75;
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Header ── */
+.site-header {
+  border-bottom: 1px solid var(--color-border);
+  padding: 0 24px;
+  position: sticky;
+  top: 0;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(8px);
+  z-index: 100;
+}
+.site-header-inner {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  gap: 24px;
+}
+.site-title {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-text);
+  text-decoration: none;
+  letter-spacing: -0.015em;
+  flex-shrink: 0;
+}
+.site-title:hover { color: var(--color-accent); }
+
+.site-nav {
+  display: flex;
+  gap: 1.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.site-nav a {
+  color: var(--color-secondary);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.site-nav a:hover, .site-nav a.active { color: var(--color-text); }
+
+/* ── Tag pills ── */
+.tag {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 3px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.tag-blog    { background: var(--color-tag-blog);  color: var(--color-tag-blog-text); }
+.tag-newsletter { background: var(--color-tag-news); color: var(--color-tag-news-text); }
+
+/* ── Back link ── */
+.back-wrap {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 20px 24px 0;
+}
+.back-link {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--color-secondary);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.back-link:hover { color: var(--color-text); }
+
+/* ── Featured image ── */
+.featured-image {
+  max-width: var(--wide-width);
+  margin: 32px auto 0;
+  padding: 0 24px;
+}
+.featured-image img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  display: block;
+}
+
+/* ── Article page ── */
+.article-wrap {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 48px 24px 96px;
+}
+.article-header { margin-bottom: 48px; }
+.article-tag-row { margin-bottom: 14px; }
+.article-title {
+  font-family: var(--font-sans);
+  font-size: clamp(1.9rem, 5vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  margin-bottom: 18px;
+  color: var(--color-text);
+}
+.article-meta {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--color-secondary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.article-meta a {
+  color: var(--color-accent);
+  text-decoration: none;
+  font-size: 0.8rem;
+}
+.article-meta a:hover { text-decoration: underline; }
+
+/* ── Content ── */
+.article-content {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+.article-content > * + * { margin-top: 1.4em; }
+
+.article-content h1,
+.article-content h2,
+.article-content h3,
+.article-content h4,
+.article-content h5,
+.article-content h6 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin-top: 2.2em;
+  margin-bottom: 0.4em;
+  color: var(--color-text);
+}
+.article-content h2 { font-size: 1.5rem; }
+.article-content h3 { font-size: 1.25rem; }
+.article-content h4 { font-size: 1.1rem; }
+
+.article-content a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+}
+.article-content a:hover { color: var(--color-text); }
+
+.article-content blockquote {
+  border-left: 3px solid var(--color-border);
+  padding: 0.25em 0 0.25em 1.25em;
+  color: var(--color-secondary);
+  font-style: italic;
+}
+.article-content blockquote p { margin-top: 0; }
+
+.article-content ul, .article-content ol { padding-left: 1.6em; }
+.article-content li + li { margin-top: 0.35em; }
+
+.article-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  display: block;
+  margin: 1.5em auto;
+}
+.article-content figure { margin: 2em 0; }
+.article-content figcaption {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  text-align: center;
+  margin-top: 0.5em;
+}
+.article-content code {
+  font-family: ui-monospace, 'Courier New', monospace;
+  font-size: 0.875em;
+  background: var(--color-surface);
+  padding: 0.15em 0.4em;
+  border-radius: 3px;
+}
+.article-content pre {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  padding: 1.25rem;
+  border-radius: var(--radius);
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.article-content pre code { background: none; padding: 0; }
+.article-content hr {
+  border: none;
+  border-top: 1px solid var(--color-border);
+  margin: 2.5em 0;
+}
+.article-content table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  font-family: var(--font-sans);
+}
+.article-content th, .article-content td {
+  border: 1px solid var(--color-border);
+  padding: 8px 12px;
+  text-align: left;
+}
+.article-content th { background: var(--color-surface); font-weight: 600; }
+
+/* ── Index hero ── */
+.index-hero {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: 56px 24px 48px;
+  text-align: center;
+}
+.index-hero-name {
+  font-family: var(--font-sans);
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin-bottom: 10px;
+}
+.index-hero-sub {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  color: var(--color-secondary);
+  max-width: 560px;
+  margin: 0 auto 20px;
+  line-height: 1.5;
+}
+.index-hero-counts {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--color-secondary);
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+.index-hero-link {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--color-accent);
+  text-decoration: none;
+}
+.index-hero-link:hover { text-decoration: underline; }
+
+/* ── Filter bar ── */
+.filter-bar {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 20px 24px 0;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-family: var(--font-sans);
+  flex-wrap: wrap;
+}
+.filter-btn {
+  padding: 5px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  background: none;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-secondary);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.filter-btn:hover { border-color: var(--color-accent); color: var(--color-accent); }
+.filter-btn.active { background: var(--color-text); color: #fff; border-color: var(--color-text); }
+
+/* ── Index list ── */
+.index-main {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 40px 24px 96px;
+}
+.year-section { margin-bottom: 48px; }
+.year-section[hidden] { display: none; }
+.year-heading {
+  font-family: var(--font-sans);
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--color-text);
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.year-count {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--color-secondary);
+}
+.post-list { list-style: none; }
+.post-item {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: baseline;
+  gap: 12px 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.post-item:last-child { border-bottom: none; }
+.post-title {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  min-width: 0;
+}
+.post-title a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+.post-title a:hover {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.post-date {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  white-space: nowrap;
+}
+
+/* ── About page ── */
+.about-wrap {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 56px 24px 96px;
+}
+.about-wrap h1 {
+  font-family: var(--font-sans);
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin-bottom: 32px;
+  line-height: 1.2;
+}
+.about-content {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+.about-content > * + * { margin-top: 1.4em; }
+.about-content a { color: var(--color-accent); }
+.about-content a:hover { text-decoration: underline; }
+.about-content p:last-child { font-style: italic; color: var(--color-secondary); }
+
+/* ── Footer ── */
+.site-footer {
+  border-top: 1px solid var(--color-border);
+  padding: 28px 24px;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+}
+.site-footer a { color: var(--color-secondary); }
+.site-footer a:hover { color: var(--color-text); }
+
+/* ── Embedded content notice ── */
+.embed-notice {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  font-style: italic;
+  padding: 8px 12px;
+  border: 1px dashed var(--color-border);
+  border-radius: 4px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+  .site-nav { gap: 1rem; font-size: 0.8rem; }
+  .post-item {
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+  }
+  .post-date { grid-row: 2; grid-column: 1; }
+  .post-item .tag { grid-row: 1; grid-column: 2; }
+}
+
+/* ── Skip link (accessibility) ── */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.skip-link:focus {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  padding: 10px 18px;
+  background: var(--color-text);
+  color: #fff;
+  border-radius: var(--radius);
+  z-index: 9999;
+  text-decoration: none;
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-title" href="../index.html">Vicky Teinaki</a>
+    <nav class="site-nav" aria-label="Site navigation">
+      <a href="../index.html">All posts</a>
+      <a href="../about-vicky.html">About Vicky</a>
+      <a href="../about.html">About this archive</a>
+    </nav>
+  </div>
+</header>
+<div class="back-wrap">
+  <a class="back-link" href="../index.html">&#8592; All posts</a>
+</div>
+
+<div class="featured-image"><img src="../images/4dd50457282310.jpeg" alt="" loading="lazy"></div>
+<main id="main-content" class="article-wrap">
+  <header class="article-header">
+    <div class="article-tag-row"><span class="tag tag-blog">Blog</span></div>
+    <h1 class="article-title">SuperMondays: Games – The State of Play</h1>
+    <div class="article-meta">
+      <time>1 September 2011</time>
+      <span>&middot;</span>
+      <a href="https://www.vickyteinaki.com/blog/supermondays-games-state-play/" target="_blank" rel="noopener">View original &#8599;</a>
+    </div>
+  </header>
+  <div class="article-content">
+<div class="single-content gh-content gh-canvas">
+<!--kg-card-begin: html--><p>If you follow the news in technology, you'll have seen that games (and specifically gamification) is a big thing right now. This month <a href="http://supermondays.org/?ref=vickyteinaki.com">Supermondays</a> (or Super MonTuesdays thanks to the Monday Bank Holiday) took the subject head-on with talks from various angles in the industry, ranging from Java-based gladiator cricket games, to running games at conferences.</p>
+<p>
+	[EDIT: Videos are now available on the <a href="http://www.supermondays.org/2011/09/01/review-games-the-state-of-play/?ref=vickyteinaki.com">Supermondays blog</a>, who also link back to me … careful! Don't cross the streams!]</p>
+<h2>
+	Gladiator Kricket — Andy Banks</h2>
+<p>
+<!--kg-card-end: html--><img alt="Picture of 2 people in gladiator gear playing cricket" class="kg-image" height="348" loading="lazy" src="../images/c64cb763218c19.png" width="620"/><figcaption>Gladiator cricket - yes really!</figcaption><p><em>Real life Gladiator Kricket. Yes, sometimes truth is stranger than fiction.</em></p><p>If there was one thing to be taken from Andy Banks’ talk on <a href="http://foofproductions.co.uk/?ref=vickyteinaki.com">Foof Production’s</a> <a href="http://gladiatorkricket.com/?ref=vickyteinaki.com">Gladiator Cricket </a>game, it’s that taking the plunge may get you far farther than you ever dreamed. Fed up with the expensive (and hokey) mobile games that their kids downloaded, Banks and friend John Carnell decided to start creating mobile games. Their initial idea, Gladiator Cricket (yes, it really is gladiators playing cricket), went through a winding but ultimately rewarding process (they pitched to Durham Cricket club, who were interested but ran out of money during the initial development time, then had the luck of their India-based developer sitting at a networking dinner next to a high-up person in Disney India, who was, yes, looking for a cricket java based game).</p><p>Banks also talked about some of the challenges they’ve faced in a foreign market (Indian networks demand 75% of all download fees, astoundingly higher than the worldwide 27%), knockoffs (unfortunately Java isn’t very secure, so they know that over 40,000 copies have been downloaded from clone sites), as well as outsourcing developers (while the team had a bad experience with a South Korean company, the current one in India has been great for them, though they recommend vetting thoroughly).</p><p>Banks also brought up a wonderful <em>rule of (literal) thumb</em> — their game has apparently received great reviews from mobile gaming magazines because you can play it one-handed on a bumpy bus ride while you use the other hand to hold the handrail.</p><h2 id="for-play-lessons-learnt-from-years-of-hard-practice-jeremiah-alexander">For Play, lessons learnt from years of hard practice — Jeremiah Alexander</h2><img alt="" class="kg-image" height="379" loading="lazy" src="../images/18da07eafbc173.png" width="620"/><figcaption><em><em>Demonstrating some of the details of the every1speaks game</em></em></figcaption><p>Jeremiah Alexander of <a href="http://www.ideonic.com/?ref=vickyteinaki.com">Ideonic</a> talked the concept of gaming and how it relates to gamification, as well as the work his company has done in the field.</p><ul><li><em>Gaming is about … pleasure and pain.</em><br/>		Above all, what you want to achieve is achievement giving pleasure, and not achieving (or not playing) some form of pain. One example of this was the game <a href="http://playf.es/?ref=vickyteinaki.com">playf.es</a> that Ideonic ran at two conferences. Part of the fun of the game was secrecy (they never officially announced it at any conference, so the pain for attendees was realising they were missing out), also later tangible rewards (badges etc).</li><li><em>The Law of Attachment — the more/time effort you've put in defines pleasure or pain.</em><br/>		The more difficult it is to achieve a certain level, the more attached a person is if they gain it (or lose it). Their school game <a href="http://every1speaks.ideonic.com/?ref=vickyteinaki.com">Every1speaks</a> needed to encourage students to keep on playing, so points were given for being social and connecting. This later gave students certain privileges about how they could have input in school events and issues, so became more attractive to obtain.</li><li><em>Toys, Games and Doing It : they're all different.</em><br/>		Alexander was pointed that many things described as games or game-like are actually just toys as they don’t have game rules associated with them. One example is <a href="http://thefuntheory.com/piano-staircase?ref=vickyteinaki.com">the Fun Theory piano stairs</a> — while it seems like a game, it isn’t really one unless you’re challenged to play a specific song or similar (which would turn it into musical hopscotch, come to think of it).<br/>		That said, it doesn’t take much to turn something into a game, as the game mechanic just has to be a verb (running, moving, clicking, tweeting), in other words any word that you can put an -ing on can become a game mechanic.</li></ul><p>To sum up:<em> Reward + engagement + challenge = games</em></p><p>He finished up with a word of warning on those who’d like to ‘gamify’ one of their business offerings: don't gamify a boring process, strip it back to basics then consider very carefully how you might be able to add game mechanics to it.</p><p><strong><a href="http://www.slideshare.net/supermondays/for-play-lessons-learnt-from-years-of-hard-practice?ref=vickyteinaki.com">For Play, lessons learnt from years of hard practice</a></strong><br/></p><h2 id="the-future-of-the-gaming-industry-andrew-willians">The Future of the Gaming Industry — Andrew Willians</h2><img alt="" class="kg-image" height="367" loading="lazy" src="../images/683d4855201aa3.png" width="620"/><figcaption><em><em>We have seen the future. And it has a lot of threes.</em></em></figcaption><p>Andrew Willians of <a href="http://en.wikipedia.org/wiki/Ubisoft_Reflections?ref=vickyteinaki.com">Ubisoft Reflections</a> brought the big game angle to the evening (I had to Google what AAA game meant, to find out that depending on who you read, it’s apparently either the triple threat of being cutting edge, innovative, and expensive … or just the gaming equivalent of a Hollywood blockbuster) with a combination of cynical and hopeful thoughts about the state of the industry.</p><ul><li><em>This year’s Christmas Game Selection: Brought to you by the number 3.</em><br/>		 Willians noted a frustrating trend in AAA software titles — many of the highly anticipated titles for this Christmas also had a 3 tacked on the end. This can be frustrating as (again, like Hollywood films), it suggests the industry is busy keeping franchises going rather than innovating.</li><li><em>… Or the number infinity.</em><br/>		Annual updates to franchises like FIFA (now on the 11 edition) may not bring anything new to the genre or platform, but help companies fund their new work.</li><li><em>The new guns and game releases took extra time to develop? Yeah right.</em><br/>		One of the big issues that franchises have to deal with is keeping communities engaged between the annual releases, so the extra guns and paid unlocks staggered out can help retain interest. ( Willians was asked if this was fair, given players had already paid for the game. He felt they weren’t as objects such as guns are usually optional, though you may be pressured into buying it if you’re playing with your friends, and the money paid for the unlocks is an exchange for having to spend hours aiming at shooting a characters helmet or similar. I did think of the Oatmeal comic <a href="http://theoatmeal.com/comics/online_gaming?ref=vickyteinaki.com">on gaming as a grownup</a> here).</li><li><em>New franchises are often developed for new IPs to help franchise the latter. </em><br/>		New platforms require titles to encourage use — and often have different ways of playing. Examples of this include <a href="http://angrybirds.com/?ref=vickyteinaki.com">Angry Birds</a> , <a href="http://www.minecraft.net/?ref=vickyteinaki.com">Minecraft</a>, <a href="http://www.farmville.com/?ref=vickyteinaki.com">Farmville</a>, and <a href="http://itunes.apple.com/gb/app/cover-orange/id405229260?mt=8&amp;ref=vickyteinaki.com">CoverOrange</a>.</li><li><em>A successful ‘simple’ game may still require a reasonably sized team to make. </em><br/>		Games like Angry Birds may appear deceptively simple, but a lot of work has gone into the quality of the experience. Many of what seem like simple games have large development team credits. So if you think you can make a simple iPhone game yourself that is a runaway hit, you may be in for a shock.</li><li><em>The Apple market is saturated with clones. </em><br/>		For every Angry Birds there is an Angry Farm. Again, just don’t do it. (The Android market isn’t so bad).</li><li><em>Mobile does not have to be cartoon. </em><br/>		The flipside of the success of games like Angry Birds is the assumption that mobile game need to be vector cartoons. The platform is highly capable of advanced graphics, and there are in fact a number of games with amazing rendering and effects.</li><li><em>It's all about balance.</em><br/>		Balancing money (franchise releases) and inspiration (original ideas) can be key to both keeping game design teams sane and also helping the company. <a href="http://www.doublefine.com/?ref=vickyteinaki.com">Double Fine</a> Productions' “<a href="http://www.gamasutra.com/view/news/29450/Develop_Double_Fines_Schafer_On_Amnesia_Fortnights_And_The_Pitfalls_Of_AAA.php?ref=vickyteinaki.com">Amnesia Fortnight</a>” where they made the most of time after a project ended by splitting the company up into four teams to come up with innovative game ideas, has been seen as an initiative that reinvigorated the company and also arguably saved the industry. While those involved with large game corporations don’t get much say on new ideas, it does suggest that allowing time for new ideas can help keep company morale and reputation in the market.</li></ul><p>I had to snap the picture of the so-called pipeline. Who can't relate to this one?</p><img alt="Pipecurve… i mean pipeline. If you were really drunk. Or working on a project." class="kg-image" height="457" loading="lazy" src="../images/b6f626ac053763.png" width="620"/><figcaption><em><em>The course of projects, like love, never run smooth.</em></em></figcaption><p><em>The course of projects, like love, never run smooth.</em></p><p>The night was also an unusually interactive one (perhaps taking from the spirit of the night), with calls to the floor about future topics people wanted to hear about. They ranged from Arduino to making money from ioS apps, so it looks as if the next year is going to be an interesting set of SuperMondays!</p>
+</p></div>
+  </div>
+</main>
+<footer class="site-footer">
+  <p>Archived from <a href="https://www.vickyteinaki.com" target="_blank" rel="noopener">vickyteinaki.com</a>
+  &mdash; all writing by Vicky Teinaki</p>
+</footer>
+<script async src="https://scripts.withcabin.com/hello.js"></script>
+</body>
+</html>

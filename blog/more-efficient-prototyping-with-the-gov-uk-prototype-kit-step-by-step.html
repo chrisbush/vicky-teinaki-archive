@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>More efficient prototyping with the GOV.UK prototype kit: step by step (updated January 2024) — Vicky Teinaki</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --color-bg: #ffffff;
+  --color-text: #1a1a1a;
+  --color-secondary: #6b7280;
+  --color-border: #e5e7eb;
+  --color-accent: #4b6285;
+  --color-surface: #f9fafb;
+  --color-tag-blog: #dbeafe;
+  --color-tag-blog-text: #1e40af;
+  --color-tag-news: #fce7f3;
+  --color-tag-news-text: #9d174d;
+  --font-sans: 'Mulish', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
+  --content-width: 720px;
+  --wide-width: 1040px;
+  --radius: 6px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  line-height: 1.75;
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Header ── */
+.site-header {
+  border-bottom: 1px solid var(--color-border);
+  padding: 0 24px;
+  position: sticky;
+  top: 0;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(8px);
+  z-index: 100;
+}
+.site-header-inner {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  gap: 24px;
+}
+.site-title {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-text);
+  text-decoration: none;
+  letter-spacing: -0.015em;
+  flex-shrink: 0;
+}
+.site-title:hover { color: var(--color-accent); }
+
+.site-nav {
+  display: flex;
+  gap: 1.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.site-nav a {
+  color: var(--color-secondary);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.site-nav a:hover, .site-nav a.active { color: var(--color-text); }
+
+/* ── Tag pills ── */
+.tag {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 3px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.tag-blog    { background: var(--color-tag-blog);  color: var(--color-tag-blog-text); }
+.tag-newsletter { background: var(--color-tag-news); color: var(--color-tag-news-text); }
+
+/* ── Back link ── */
+.back-wrap {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 20px 24px 0;
+}
+.back-link {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--color-secondary);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.back-link:hover { color: var(--color-text); }
+
+/* ── Featured image ── */
+.featured-image {
+  max-width: var(--wide-width);
+  margin: 32px auto 0;
+  padding: 0 24px;
+}
+.featured-image img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  display: block;
+}
+
+/* ── Article page ── */
+.article-wrap {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 48px 24px 96px;
+}
+.article-header { margin-bottom: 48px; }
+.article-tag-row { margin-bottom: 14px; }
+.article-title {
+  font-family: var(--font-sans);
+  font-size: clamp(1.9rem, 5vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  margin-bottom: 18px;
+  color: var(--color-text);
+}
+.article-meta {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--color-secondary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.article-meta a {
+  color: var(--color-accent);
+  text-decoration: none;
+  font-size: 0.8rem;
+}
+.article-meta a:hover { text-decoration: underline; }
+
+/* ── Content ── */
+.article-content {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+.article-content > * + * { margin-top: 1.4em; }
+
+.article-content h1,
+.article-content h2,
+.article-content h3,
+.article-content h4,
+.article-content h5,
+.article-content h6 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin-top: 2.2em;
+  margin-bottom: 0.4em;
+  color: var(--color-text);
+}
+.article-content h2 { font-size: 1.5rem; }
+.article-content h3 { font-size: 1.25rem; }
+.article-content h4 { font-size: 1.1rem; }
+
+.article-content a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+}
+.article-content a:hover { color: var(--color-text); }
+
+.article-content blockquote {
+  border-left: 3px solid var(--color-border);
+  padding: 0.25em 0 0.25em 1.25em;
+  color: var(--color-secondary);
+  font-style: italic;
+}
+.article-content blockquote p { margin-top: 0; }
+
+.article-content ul, .article-content ol { padding-left: 1.6em; }
+.article-content li + li { margin-top: 0.35em; }
+
+.article-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  display: block;
+  margin: 1.5em auto;
+}
+.article-content figure { margin: 2em 0; }
+.article-content figcaption {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  text-align: center;
+  margin-top: 0.5em;
+}
+.article-content code {
+  font-family: ui-monospace, 'Courier New', monospace;
+  font-size: 0.875em;
+  background: var(--color-surface);
+  padding: 0.15em 0.4em;
+  border-radius: 3px;
+}
+.article-content pre {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  padding: 1.25rem;
+  border-radius: var(--radius);
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.article-content pre code { background: none; padding: 0; }
+.article-content hr {
+  border: none;
+  border-top: 1px solid var(--color-border);
+  margin: 2.5em 0;
+}
+.article-content table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  font-family: var(--font-sans);
+}
+.article-content th, .article-content td {
+  border: 1px solid var(--color-border);
+  padding: 8px 12px;
+  text-align: left;
+}
+.article-content th { background: var(--color-surface); font-weight: 600; }
+
+/* ── Index hero ── */
+.index-hero {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: 56px 24px 48px;
+  text-align: center;
+}
+.index-hero-name {
+  font-family: var(--font-sans);
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin-bottom: 10px;
+}
+.index-hero-sub {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  color: var(--color-secondary);
+  max-width: 560px;
+  margin: 0 auto 20px;
+  line-height: 1.5;
+}
+.index-hero-counts {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--color-secondary);
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+.index-hero-link {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--color-accent);
+  text-decoration: none;
+}
+.index-hero-link:hover { text-decoration: underline; }
+
+/* ── Filter bar ── */
+.filter-bar {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 20px 24px 0;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-family: var(--font-sans);
+  flex-wrap: wrap;
+}
+.filter-btn {
+  padding: 5px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  background: none;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-secondary);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.filter-btn:hover { border-color: var(--color-accent); color: var(--color-accent); }
+.filter-btn.active { background: var(--color-text); color: #fff; border-color: var(--color-text); }
+
+/* ── Index list ── */
+.index-main {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 40px 24px 96px;
+}
+.year-section { margin-bottom: 48px; }
+.year-section[hidden] { display: none; }
+.year-heading {
+  font-family: var(--font-sans);
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--color-text);
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.year-count {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--color-secondary);
+}
+.post-list { list-style: none; }
+.post-item {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: baseline;
+  gap: 12px 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.post-item:last-child { border-bottom: none; }
+.post-title {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  min-width: 0;
+}
+.post-title a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+.post-title a:hover {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.post-date {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  white-space: nowrap;
+}
+
+/* ── About page ── */
+.about-wrap {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 56px 24px 96px;
+}
+.about-wrap h1 {
+  font-family: var(--font-sans);
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin-bottom: 32px;
+  line-height: 1.2;
+}
+.about-content {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+.about-content > * + * { margin-top: 1.4em; }
+.about-content a { color: var(--color-accent); }
+.about-content a:hover { text-decoration: underline; }
+.about-content p:last-child { font-style: italic; color: var(--color-secondary); }
+
+/* ── Footer ── */
+.site-footer {
+  border-top: 1px solid var(--color-border);
+  padding: 28px 24px;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+}
+.site-footer a { color: var(--color-secondary); }
+.site-footer a:hover { color: var(--color-text); }
+
+/* ── Embedded content notice ── */
+.embed-notice {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  font-style: italic;
+  padding: 8px 12px;
+  border: 1px dashed var(--color-border);
+  border-radius: 4px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+  .site-nav { gap: 1rem; font-size: 0.8rem; }
+  .post-item {
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+  }
+  .post-date { grid-row: 2; grid-column: 1; }
+  .post-item .tag { grid-row: 1; grid-column: 2; }
+}
+
+/* ── Skip link (accessibility) ── */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.skip-link:focus {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  padding: 10px 18px;
+  background: var(--color-text);
+  color: #fff;
+  border-radius: var(--radius);
+  z-index: 9999;
+  text-decoration: none;
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-title" href="../index.html">Vicky Teinaki</a>
+    <nav class="site-nav" aria-label="Site navigation">
+      <a href="../index.html">All posts</a>
+      <a href="../about-vicky.html">About Vicky</a>
+      <a href="../about.html">About this archive</a>
+    </nav>
+  </div>
+</header>
+<div class="back-wrap">
+  <a class="back-link" href="../index.html">&#8592; All posts</a>
+</div>
+
+<div class="featured-image"><img src="../images/5110dc864769d7.png" alt="" loading="lazy"></div>
+<main id="main-content" class="article-wrap">
+  <header class="article-header">
+    <div class="article-tag-row"><span class="tag tag-blog">Blog</span></div>
+    <h1 class="article-title">More efficient prototyping with the GOV.UK prototype kit: step by step (updated January 2024)</h1>
+    <div class="article-meta">
+      <time>31 March 2020</time>
+      <span>&middot;</span>
+      <a href="https://www.vickyteinaki.com/blog/more-efficient-prototyping-with-the-gov-uk-prototype-kit-step-by-step/" target="_blank" rel="noopener">View original &#8599;</a>
+    </div>
+  </header>
+  <div class="article-content">
+<div class="single-content gh-content gh-canvas">
+<p>I’ve been using the GOV.UK prototype kit since 2016. Over that time I’ve done a few large services (the largest at nearly 200 screens) and a few where I had to do it fast. Over this time I’ve cobbled together my own playbook of efficiency techniques.</p>
+<p>This post is aimed at people who have at least started using the GOV.UK prototype kit. If you haven’t started using it, I suggest the excellent <a href="https://govuk-prototype-kit.herokuapp.com/docs/make-first-prototype/start?ref=vickyteinaki.com">Get Started guide on the GOV.UK prototype kit site</a>.</p>
+<p><strong>Disclaimer:</strong> I’m a self-taught coder, and aside from about 6 months have never worked on a team with a front-end developer, so my methods may not be the most efficient. They do work for me in terms of streamlining efficiency while allowing for a lot of flexibility. Others probably do it in different ways, and I may do some things in an overly roundabout way (happy to be told if there is some code I can cut down!).</p>
+<p>**Update January 2024: some tricks I used are no longer supported. I've updated the guidance to make it work with recent versions of the prototype kit. Thanks <a href="https://joelanman.com/?ref=vickyteinaki.com">Joe Lanman</a> for picking up where a few of my updates still didn't work! **</p>
+<h3 id="1-make-it-easy-to-check-what-you%E2%80%99re-doing">1. Make it easy to check what you’re doing</h3>
+<p>The first thing I do on any prototype I either start or inherit is a trick I learned from <a href="https://twitter.com/abbott567?ref=vickyteinaki.com">Craig Abbott</a>. Making some code changes means that I can see on the prototype every part of session data that has been saved. This has been a lifesaver when I can’t figure out why something isn’t working — often it’s because I labelled something incorrectly!</p>
+<p>In <code>app/views/routes.js</code> look for</p>
+<pre><code>// Add your routes here - above the module.exports line
+</code></pre>
+<p>and add before <code>module.exports = router</code></p>
+<pre><code>// Logging session data  
+  
+  router.use((req, res, next) =&gt; {    
+      const log = {  
+        method: req.method,  
+        url: req.originalUrl,  
+        data: req.session.data  
+      }  
+      console.log(JSON.stringify(log, null, 2))  
+     
+    next()  
+  })  
+</code></pre>
+<p>Now whenever you have your prototype open, you can see all saved data in the terminal!</p>
+<p>I also like to see what page I’m on and where I came from to check that redirects are happening as expected.</p>
+<p>Add straight after the previous code</p>
+<pre><code>// GET SPRINT NAME - useful for relative templates  
+router.use('/', (req, res, next) =&gt; {  
+  res.locals.currentURL = req.originalUrl; //current screen  
+  res.locals.prevURL = req.get('Referrer'); // previous screen
+
+console.log('folder : ' + res.locals.folder + ', subfolder : ' + res.locals.subfolder  );
+
+  next();  
+});
+</code></pre>
+<p>You’ll now see whenever you’re on a page what the current URL is and the previous URL. We’ll also build on this later on for ringfencing iterations.</p>
+<h3 id="2-template-all-common-layouts">2. Template all common layouts</h3>
+<p>At the start of any project I like to create some layouts for common pages:</p>
+<ul>
+<li>a holder for the service</li>
+<li>screens that aren’t part of the service but we have some influence over (for example, guidance pages, email notifications, or SMS messages)</li>
+<li>any other common journeys (for example, search)</li>
+</ul>
+<p>As part of this, I’ll create custom blocks that include the areas that I want to change. For example, for the main content in a service page, the block might be the name of the service.</p>
+<p>In the <code>layouts</code> folder I might then make a file called <code>_BASE.html</code>. (I use an underscore and caps to make it clear that it’s a template. You can also use the nunjucks format .njk, but I lose all coloured formatting when editing the file on Atom so prefer html. Hey, I’m a designer).</p>
+<p>As part of this I’ll also create a custom block (place where content can go). Here it’s inside the existing block <code>content</code> that I’ve added one called <code>service</code>.</p>
+<pre><code>{% set serviceName = "This cool service" %}
+
+{% extends "layouts/\main.html" %} 
+
+
+&lt;!-- add elements that we want consistently across the service --&gt;
+
+{% block pageTitle %}{{title}} - {{serviceName}} - GOV.UK{% endblock %} {% block header %}  
+
+{% include "includes/cookie-banner.html" %}  
+
+{{ govukHeader({    homepageUrl: "/",    serviceName: serviceName,    serviceUrl: "/",    containerClasses: "govuk-width-container"  }) }} {% endblock %}      
+{% block beforeContent %}
+
+{{ govukPhaseBanner({  tag: {    text: "beta"  },  html: 'This is a new service – your &lt;a class="govuk-link" href="#"&gt;feedback&lt;/a&gt; will help us to improve it.'}) }}
+
+&lt;a class="govuk-back-link" onclick="history.back();" &gt;Back&lt;/a&gt;
+
+{% block content %}
+
+&lt;div class="govuk-grid-row"&gt;   
+&lt;div class="govuk-grid-column-two-thirds"&gt;  
+
+&lt;!-- start of service specific block --&gt;
+
+{% block service %}Text goes here, override this by overriding the block{% endblock %}
+
+&lt;!-- end service specific block--&gt;
+
+&lt;/div&gt;
+
+&lt;div class="govuk-grid-column-one-third"&gt;  
+&lt;div id="ad-helpline"&gt; &lt;p class="govuk-heading-m"&gt;Get help&lt;/p&gt;  &lt;p class="govuk-heading-s"&gt;Telephone&lt;/p&gt;  &lt;p class="govuk-body"&gt;0800 169 0154&lt;/p&gt;  &lt;p class="govuk-body"&gt;Monday to Friday, 8am to 6pm&lt;/p&gt;  &lt;p class="govuk-body"&gt;Closed public holidays&lt;/p&gt;
+
+&lt;/div&gt;       
+&lt;/div&gt;&lt;/div&gt;  
+{% endblock %}
+</code></pre>
+<p>Then, I can use this on a child page, to save a lot of repeat code.</p>
+<pre><code>{% extends "layouts/\_BASE.html" %}
+
+  
+{% block service %}
+
+  
+&lt;form id="form" method="post" action="dob-router"&gt;
+
+&lt;div class="govuk-form-group"&gt;
+
+{{ govukDateInput({   id: "passport-issued",   namePrefix: "passport-issued",   fieldset: {     legend: {       text: "When was your passport issued?",       isPageHeading: true,       classes: "govuk-fieldset\_\_legend--xl"     }},   hint: {     text: "For example, 12 11 2007"   } }) }}
+
+&lt;input type="submit" class="govuk-button" value="Continue" id="submit"&gt; &lt;/form&gt;
+
+{% endblock %}
+</code></pre>
+<h3 id="3-separate-input-from-presentation-filters">3. Separate input from presentation (filters)</h3>
+<p>Money and dates are a couple of data types where what gets typed in is different from what is displayed back. Money and calendar dates are typed in as input, but played back transformed (1 becomes £1, 1 4 2018 becomes 1 April 2018).</p>
+<p>For these, nunjucks has filters. Go to <code>filters.js</code> and add these lines:</p>
+<pre><code>filters.toMonth = function(x){ 
+
+months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];   
+
+if (x &gt; 0){ return months[x - 1]; // returns date as per month        
+} else {  
+        return x ;        
+}}     
+
+filters.toMoney = function(x){  return("£" + x );
+
+//TO ADD - case to handle nothing being there   
+}
+</code></pre>
+<p>you can then use them on a page to modify what’s shown using nunjucks and the pipe <code>|</code> symbol:</p>
+<pre><code>{{data['dob-day']}} {{data['dob-month'] | toMonth }}{{data['dob-year']}}
+</code></pre>
+<p>In general, I think that filters aren’t used as much as they could be. There are some nice built in ones, such as changing sentence cases (useful for data variables that become the start of a sentence).</p>
+<p>As an extra note, there is a very useful filter if you’re trying to pass data to aa macro or similar and it’s not showing up — <code>safe</code> . Use it as follows:</p>
+<pre><code>data\['more-detail-4'] | safe
+</code></pre>
+<h3 id="4-make-reusable-components-as-you-go-make-a-macro">4. Make reusable components as you go (make a macro)</h3>
+<p>When I know that I’ll be using something a lot and need to put data into it, I’ll make a macro on the page using nunjucks. This way I can keep things consistent and use data to show conditions. For example, a service I’m working on uses the task list pattern. As there’s no macro for it, I’ve made my own (in our service users can only work on one task at a time).</p>
+<p>I’ve defined some areas to add detail to:</p>
+<ul>
+<li><code>title</code>(the name of the task)</li>
+<li><code>link</code> (what the title should link to)</li>
+<li><code>completed</code> (when we should show that a task is complete)</li>
+<li><code>cantStart</code> (when a section can’t be started)</li>
+</ul>
+<p>Nunjucks is based on a python like language so note the use of <code>not</code> statements</p>
+<pre><code>{% macro taskListItem(title="'title'", link='#', completed='', cantStart='' ) %} 
+
+&lt;li class="app-task-list\_\_item"&gt;&lt;span class="app-task-list\_\_task-name"&gt;  
+
+{% if not (cantStart or completed)  %} 
+
+&lt;a href="{{link}}" aria-describedby="eligibility-completed"&gt; {% endif %}      {{title}}    
+
+{% if not (cantStart or completed)  %}     
+&lt;/a&gt;{% endif %}  &lt;/span&gt;{% if completed %}&lt;strong class="govuk-tag app-task-list\_\_task-completed" id="eligibility-completed"&gt;Completed&lt;/strong&gt;   
+{% else %}  
+{% endif %}   
+&lt;/li&gt;  
+{% endmacro %}
+</code></pre>
+<p>I can then use it on the page to quickly add both the tasks but the conditions to decide what state the task item is in:</p>
+<pre><code>&lt;ol class="app-task-list"&gt;&lt;li&gt;  
+&lt;h2 class="app-task-list\_\_section"&gt;Check and approve&lt;/h2&gt;                        
+
+&lt;ul class="app-task-list\_\_items" style="padding-left: 0"&gt;
+
+{{taskListItem(title="Find applicant on Searchlight", link="1-check/1", completed=(data['searchlight'] == "yes" or data['ni-number'] ), cantStart="")}}
+
+{{taskListItem(title="Add National Insurance number", link="1-check/1-ni-number", completed=(data['ni-number'] ), cantStart=(not (data['searchlight'] == "yes") ))}}
+
+{{taskListItem(title="Check for appointee", link="1-check/2", completed=(data['appointee'] ), cantStart=(not data['ni-number'] ) )}}  
+
+{{taskListItem(title="Check application", link="1-check/3", completed=((data['interview'] == 'yes' and data['company'] == 'yes' and data['personal'] == 'yes' ) ), cantStart=(not data['appointee'] ) )}}   
+
+&lt;/ul&gt;&lt;/li&gt;&lt;/ol&gt;
+</code></pre>
+<h3 id="5-consider-the-complexity-of-form-logic-simple-branching-vs-router-redirects">5. Consider the complexity of form logic (simple branching vs router redirects)</h3>
+<p>One of the fastest ways to make a prototype feel real is have branching. When branches are simple (for example, yes goes one way and no goes another), I like to build this into the prototype.</p>
+<p><strong>Simple branching</strong></p>
+<p>I’ve done this in different ways over the years (using the values, some bespoke code a front-end developer wrote, and more recently with jQuery).</p>
+<p>For new people, I’d recommend using Craig Abbott’s <a href="https://github.com/abbott567/radio-button-redirect?ref=vickyteinaki.com">radio-button-redirect</a> plugin. His instructions are really clear too.</p>
+<p><strong>Complex branching</strong></p>
+<p>For complex branching I send the form to a page that doesn’t exist (I always call it <code>-router</code></p>
+<p>Then in the related routes file I’ll redirect them. Here are a couple of examples of slightly more complicated redirection.</p>
+<p>This one requires 2 radio buttons to be selected as yes. I check both that there’s a value and that the value is ‘yes’ as I’ve found express to throw an error if I go to check for a value when the variable is undefined</p>
+<pre><code>//routing for check evidence screen  
+router.all('/agreed/csi/5-payments/check-evidence-router', function(req, res, next){
+
+console.log( "claim form is " + req.session.data['claim-form-signed'] + " and invoice is " + req.session.data['invoice-checked'] );
+
+//IF all answers are 'yes' get re-directed to 'check invoice screen' ELSE IF get re-directed down the unhappy path  
+ if ( (req.session.data['claim-form'] &amp;&amp; req.session.data['claim-form'] == "yes") &amp;&amp; (req.session.data['signed-claim-form'] &amp;&amp; req.session.data['signed-claim-form'] == "yes") &amp;&amp; (req.session.data['invoice'] &amp;&amp; req.session.data['invoice'] == "yes") ) {  
+ return res.redirect ('2');  
+next();  
+}  
+ else { // there's something missing  
+  return res.redirect('1-unhappy');  
+  next();  
+}  
+next();  
+});
+</code></pre>
+<p>This is one where the value is based on a number amount</p>
+<pre><code>//router that manages support cost being confirmed. This will hand off to the unhappy path if the cost is not matching or is incorrect
+
+router.all('/agreed/csi/5-payments/confirm-router', function(req, res, next){
+
+//|| !req.session.data['invoice-value'] || isNaN(req.session.data['invoice-value']
+
+if ((req.session.data['invoice-value'] &lt;= 200 )) {  
+  return res.redirect ('4');  
+next();  
+}
+
+// otherwise there's a discrepancy so go to 'unhappy page'  
+else  {  
+  return res.redirect ('3-unhappy');  
+next();  
+}
+
+next();
+
+});
+</code></pre>
+<h3 id="6-ringfence-iterations-current-folder-and-past-versions">6. Ringfence iterations (/current folder and past versions)</h3>
+<p>I always work in a folder called <code>current</code> as this stops confusion about sprint versions and BAs having to change links in the prototype.</p>
+<p>I do have a system for good ringfencing of versions and related functionality.</p>
+<p>The first time I make the <code>current</code> folder I add a file called <code>_routes.js</code> and add this to the file.</p>
+<pre><code>const express = require('express')  
+const router = express.Router()
+
+// Add your routes here - above the module.exports line
+
+module.exports = router
+</code></pre>
+<p>I then go to<code>app/views/routes.js</code> and add this functionality at the very bottom, just before <code>module.exports = router</code> (and after any other stuff previously added)</p>
+<pre><code>// Start folder specific routes  
+  
+// current sprint, remember to add older sprint when adding a new folder!  
+router.use('/current', require('./views/current/\_routes'));
+</code></pre>
+<p>Then when I want to start a new sprint, I’ll duplicate the <code>current</code> folder and then put a link in <code>app/views/routes.js</code> to make sure all the logic in the old folder still works</p>
+<pre><code>// Start folder specific routes  
+router.use('/sprint-1', require('./views/sprint-1/\_routes'));  
+// current sprint, remember to add older sprint when adding a new folder!  
+router.use('/current', require('./views/current/\_routes'));
+</code></pre>
+<p>This means that all logic for an iteration can be done in the related _routes folder rather than interfering with all other folders, for example</p>
+<pre><code>const express = require('express')  
+const router = express.Router()
+
+// Add your routes here - above the module.exports line
+
+//IF all answers are 'yes' get re-directed to 'check invoice screen' ELSE IF get re-directed down the unhappy path  
+ if ( (req.session.data['invoice'] &amp;&amp; req.session.data['invoice'] == "yes" ) ){  
+ return res.redirect ('2');  
+next();  
+}  
+ else { // there's something missing  
+  return res.redirect('1-unhappy');  
+  next();  
+}  
+next();  
+});
+
+module.exports = router
+</code></pre>
+<p>I also do one other important thing for templates.</p>
+<p>Nunjucks doesn’t do relative linking well. Because of this, if I want to have base templates in each iteration that I can change, I have to set up variables for nunjucks to find them. I do it this way.</p>
+<p>Go back to that <code>GET SPRINT NAME</code> functionality in <code>app/views/routes.js</code></p>
+<p>Change it to be</p>
+<pre><code>// GET SPRINT NAME - useful for relative templates  
+router.use('/', (req, res, next) =&gt; {  
+  res.locals.currentURL = req.originalUrl; //current screen  
+  res.locals.prevURL = req.get('Referrer'); // previous screen  
+  req.folder = req.originalUrl.split('/')[1]; //folder, e.g. 'current'  
+  req.subfolder = req.originalUrl.split('/')[2]; //sub-folder e.g. 'service'  
+  res.locals.folder = req.folder; // what folder the url is  
+  res.locals.subfolder = req.subfolder; // what subfolder the URL is in
+
+console.log('folder : ' + res.locals.folder + ', subfolder : ' + res.locals.subfolder  );  
+  console.log('previous page is: ' + res.locals.prevURL + " and current page is " + req.url + " " + res.locals.currentURL );  
+  next();  
+});  
+</code></pre>
+<p>You can now use these relative links to point to stuff. For example in your <code>layouts/_BASE.html</code> file that you created earlier, you can change</p>
+<pre><code>{{ govukHeader({    homepageUrl: "/" ,    serviceName: serviceName,    serviceUrl: "/",    containerClasses: "govuk-width-container"  }) }} {% endblock %}
+</code></pre>
+<p>to</p>
+<pre><code>{{ govukHeader({    homepageUrl: "/" + folder + "/",    serviceName: serviceName,    serviceUrl: "/",    containerClasses: "govuk-width-container"  }) }} {% endblock %} &lt;!-- homepage header will always link to top level of that iteration, for example 'current' --&gt;
+</code></pre>
+<p>I also use this a lot by having a base folders in my iteration folders and then linking to them in ways like this</p>
+<pre><code>{% extends folder + "/" + subfolder + "/csi/\_CSIQUESTION.html" %}
+</code></pre>
+<p>You can see in an example below how I use a lot of _BASE and similar folders as templates (there are even more in other folders)</p>
+<img alt="Detail of folder structure, highlighting a _BASE.html file" class="kg-image" height="1216" loading="lazy" sizes="(min-width: 720px) 720px" src="../images/0e3c6a1614955b.png" width="1132"/><figcaption><span style="white-space: pre-wrap;">Example of various base folders. In the templates, I’d link to the first level folders as folder + “_BASE.html”, and the second level as folder + “/” + subfolder + “_BASE.html”</span></figcaption><h3 id="7-set-defaults-as-needed">7. Set defaults as needed</h3>
+<p>With nunjucks it’s possible to set defaults in one of two ways:</p>
+<ol>
+<li>on a field by field level</li>
+<li>By setting variables on a page</li>
+</ol>
+<p>I use the <code>default</code> option a lot on fields, for example showing a name even if we jump straight to a page rather than inputting it. In this situation I’d do something like this:</p>
+<pre><code>{{data['full-name'] | default("John Smith") }} // shows John Smith if 'full-name' is not defined
+</code></pre>
+<p>If it’s on a page I’m using multiple times (for example where I might have slightly different working on a title for if an applicant has an appointee or not) I might set it this way:</p>
+<pre><code>{% if resend %}  
+{% set link = "index" %}  
+{% set resend = "-resend" %}  
+{% set title =  "Print and send the claim form again" %}
+
+{% else %}  
+{% set link = "../index" %}  
+{% set resend = "" %}  
+{% set title =  "Print and send the claim form" %}
+</code></pre>
+<h3 id="further-reading-and-experimenting">Further reading (and experimenting)</h3>
+<ul>
+<li><a href="https://expressjs.com/en/guide/routing.html?ref=vickyteinaki.com">Express.js guidance</a>. I used this a lot for learning about how express worked — it was more useful than some of the books I bought to be honest</li>
+<li><a href="https://mozilla.github.io/nunjucks/templating.html?ref=vickyteinaki.com">Nunjucks templating guide</a>. I learned most of the filtering and macro information from here. The guide also mentions that Nunjucks is a port of an older framework Jinja2, so <a href="http://mozilla.github.io/nunjucks/faq.html?ref=vickyteinaki.com#can-i-use-the-same-templates-between-nunjucks-and-jinja2-what-are-the-differences">their guidance</a> also has some extra information.</li>
+<li><a href="https://govuk-prototype-kit.herokuapp.com/docs/tutorials-and-examples?ref=vickyteinaki.com">GOV.UK prototype kit tutorials and examples</a>. A lot of this information used to only be shared in the training sessions, so it’s great that it’s available now.</li>
+<li><a href="https://github.com/dwp/health-atw-csi?ref=vickyteinaki.com">The latest prototype I was working on</a> (as of March 2020). After many years working in a government department where our prototypes had to be private, I’m happy to have an open repository that people can have a look at. It doesn’t use the simple redirection as mentioned in this post, but most of the other principles are here.</li>
+<li><a href="https://stackoverflow.com/?ref=vickyteinaki.com">Stack Overflow</a>. Not gonna lie, used this a lot!</li>
+</ul>
+</div>
+  </div>
+</main>
+<footer class="site-footer">
+  <p>Archived from <a href="https://www.vickyteinaki.com" target="_blank" rel="noopener">vickyteinaki.com</a>
+  &mdash; all writing by Vicky Teinaki</p>
+</footer>
+<script async src="https://scripts.withcabin.com/hello.js"></script>
+</body>
+</html>

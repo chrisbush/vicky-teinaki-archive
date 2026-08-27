@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>31. Pretty in pink — Vicky Teinaki</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --color-bg: #ffffff;
+  --color-text: #1a1a1a;
+  --color-secondary: #6b7280;
+  --color-border: #e5e7eb;
+  --color-accent: #4b6285;
+  --color-surface: #f9fafb;
+  --color-tag-blog: #dbeafe;
+  --color-tag-blog-text: #1e40af;
+  --color-tag-news: #fce7f3;
+  --color-tag-news-text: #9d174d;
+  --font-sans: 'Mulish', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
+  --content-width: 720px;
+  --wide-width: 1040px;
+  --radius: 6px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  line-height: 1.75;
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Header ── */
+.site-header {
+  border-bottom: 1px solid var(--color-border);
+  padding: 0 24px;
+  position: sticky;
+  top: 0;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(8px);
+  z-index: 100;
+}
+.site-header-inner {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  gap: 24px;
+}
+.site-title {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-text);
+  text-decoration: none;
+  letter-spacing: -0.015em;
+  flex-shrink: 0;
+}
+.site-title:hover { color: var(--color-accent); }
+
+.site-nav {
+  display: flex;
+  gap: 1.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.site-nav a {
+  color: var(--color-secondary);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.site-nav a:hover, .site-nav a.active { color: var(--color-text); }
+
+/* ── Tag pills ── */
+.tag {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 3px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.tag-blog    { background: var(--color-tag-blog);  color: var(--color-tag-blog-text); }
+.tag-newsletter { background: var(--color-tag-news); color: var(--color-tag-news-text); }
+
+/* ── Back link ── */
+.back-wrap {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 20px 24px 0;
+}
+.back-link {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--color-secondary);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.back-link:hover { color: var(--color-text); }
+
+/* ── Featured image ── */
+.featured-image {
+  max-width: var(--wide-width);
+  margin: 32px auto 0;
+  padding: 0 24px;
+}
+.featured-image img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  display: block;
+}
+
+/* ── Article page ── */
+.article-wrap {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 48px 24px 96px;
+}
+.article-header { margin-bottom: 48px; }
+.article-tag-row { margin-bottom: 14px; }
+.article-title {
+  font-family: var(--font-sans);
+  font-size: clamp(1.9rem, 5vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  margin-bottom: 18px;
+  color: var(--color-text);
+}
+.article-meta {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--color-secondary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.article-meta a {
+  color: var(--color-accent);
+  text-decoration: none;
+  font-size: 0.8rem;
+}
+.article-meta a:hover { text-decoration: underline; }
+
+/* ── Content ── */
+.article-content {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+.article-content > * + * { margin-top: 1.4em; }
+
+.article-content h1,
+.article-content h2,
+.article-content h3,
+.article-content h4,
+.article-content h5,
+.article-content h6 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin-top: 2.2em;
+  margin-bottom: 0.4em;
+  color: var(--color-text);
+}
+.article-content h2 { font-size: 1.5rem; }
+.article-content h3 { font-size: 1.25rem; }
+.article-content h4 { font-size: 1.1rem; }
+
+.article-content a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+}
+.article-content a:hover { color: var(--color-text); }
+
+.article-content blockquote {
+  border-left: 3px solid var(--color-border);
+  padding: 0.25em 0 0.25em 1.25em;
+  color: var(--color-secondary);
+  font-style: italic;
+}
+.article-content blockquote p { margin-top: 0; }
+
+.article-content ul, .article-content ol { padding-left: 1.6em; }
+.article-content li + li { margin-top: 0.35em; }
+
+.article-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  display: block;
+  margin: 1.5em auto;
+}
+.article-content figure { margin: 2em 0; }
+.article-content figcaption {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  text-align: center;
+  margin-top: 0.5em;
+}
+.article-content code {
+  font-family: ui-monospace, 'Courier New', monospace;
+  font-size: 0.875em;
+  background: var(--color-surface);
+  padding: 0.15em 0.4em;
+  border-radius: 3px;
+}
+.article-content pre {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  padding: 1.25rem;
+  border-radius: var(--radius);
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.article-content pre code { background: none; padding: 0; }
+.article-content hr {
+  border: none;
+  border-top: 1px solid var(--color-border);
+  margin: 2.5em 0;
+}
+.article-content table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  font-family: var(--font-sans);
+}
+.article-content th, .article-content td {
+  border: 1px solid var(--color-border);
+  padding: 8px 12px;
+  text-align: left;
+}
+.article-content th { background: var(--color-surface); font-weight: 600; }
+
+/* ── Index hero ── */
+.index-hero {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: 56px 24px 48px;
+  text-align: center;
+}
+.index-hero-name {
+  font-family: var(--font-sans);
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin-bottom: 10px;
+}
+.index-hero-sub {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  color: var(--color-secondary);
+  max-width: 560px;
+  margin: 0 auto 20px;
+  line-height: 1.5;
+}
+.index-hero-counts {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--color-secondary);
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+.index-hero-link {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--color-accent);
+  text-decoration: none;
+}
+.index-hero-link:hover { text-decoration: underline; }
+
+/* ── Filter bar ── */
+.filter-bar {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 20px 24px 0;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-family: var(--font-sans);
+  flex-wrap: wrap;
+}
+.filter-btn {
+  padding: 5px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  background: none;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-secondary);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.filter-btn:hover { border-color: var(--color-accent); color: var(--color-accent); }
+.filter-btn.active { background: var(--color-text); color: #fff; border-color: var(--color-text); }
+
+/* ── Index list ── */
+.index-main {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 40px 24px 96px;
+}
+.year-section { margin-bottom: 48px; }
+.year-section[hidden] { display: none; }
+.year-heading {
+  font-family: var(--font-sans);
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--color-text);
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.year-count {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--color-secondary);
+}
+.post-list { list-style: none; }
+.post-item {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: baseline;
+  gap: 12px 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.post-item:last-child { border-bottom: none; }
+.post-title {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  min-width: 0;
+}
+.post-title a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+.post-title a:hover {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.post-date {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  white-space: nowrap;
+}
+
+/* ── About page ── */
+.about-wrap {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 56px 24px 96px;
+}
+.about-wrap h1 {
+  font-family: var(--font-sans);
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin-bottom: 32px;
+  line-height: 1.2;
+}
+.about-content {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+.about-content > * + * { margin-top: 1.4em; }
+.about-content a { color: var(--color-accent); }
+.about-content a:hover { text-decoration: underline; }
+.about-content p:last-child { font-style: italic; color: var(--color-secondary); }
+
+/* ── Footer ── */
+.site-footer {
+  border-top: 1px solid var(--color-border);
+  padding: 28px 24px;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+}
+.site-footer a { color: var(--color-secondary); }
+.site-footer a:hover { color: var(--color-text); }
+
+/* ── Embedded content notice ── */
+.embed-notice {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  font-style: italic;
+  padding: 8px 12px;
+  border: 1px dashed var(--color-border);
+  border-radius: 4px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+  .site-nav { gap: 1rem; font-size: 0.8rem; }
+  .post-item {
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+  }
+  .post-date { grid-row: 2; grid-column: 1; }
+  .post-item .tag { grid-row: 1; grid-column: 2; }
+}
+
+/* ── Skip link (accessibility) ── */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.skip-link:focus {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  padding: 10px 18px;
+  background: var(--color-text);
+  color: #fff;
+  border-radius: var(--radius);
+  z-index: 9999;
+  text-decoration: none;
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-title" href="../index.html">Vicky Teinaki</a>
+    <nav class="site-nav" aria-label="Site navigation">
+      <a href="../index.html">All posts</a>
+      <a href="../about-vicky.html">About Vicky</a>
+      <a href="../about.html">About this archive</a>
+    </nav>
+  </div>
+</header>
+<div class="back-wrap">
+  <a class="back-link" href="../index.html">&#8592; All posts</a>
+</div>
+
+<div class="featured-image"><img src="../images/4dd50457282310.jpeg" alt="" loading="lazy"></div>
+<main id="main-content" class="article-wrap">
+  <header class="article-header">
+    <div class="article-tag-row"><span class="tag tag-newsletter">Newsletter</span></div>
+    <h1 class="article-title">31. Pretty in pink</h1>
+    <div class="article-meta">
+      <time>31 July 2023</time>
+      <span>&middot;</span>
+      <a href="https://www.vickyteinaki.com/newsletter/32-pretty-in-pink/" target="_blank" rel="noopener">View original &#8599;</a>
+    </div>
+  </header>
+  <div class="article-content">
+<div class="single-content gh-content gh-canvas">
+<img alt="image of felt pink cherry blossoms in a vase and a pink and green felt plant, on a red safety mat on a table in a marquee with pink bunting." class="kg-image" height="2667" loading="lazy" sizes="(min-width: 720px) 720px" src="../images/6b436158e3260a.jpeg" width="2000"/><figcaption>Pink felt flowers made at the Make and Mend Festival</figcaption><p>If there has been a theme for July 2023, it's pink. And it's not just because #barbiecore reached its full heights with the release of the Barbie move (and I unashamedly partook in, Greta Gerwig fan that I am—more on that later). I also got into pink mode at the <a href="https://www.makemendfestival.co/?ref=vickyteinaki.com">3rd Make and Mend Festival</a> at Ormbesby Hall in Middlesborough. My felt cherry blossoms and plants not only go with my hair but are also a plant that I cannot kill. </p><h2 id="this-month-in-digital-government-and-design">This month in digital government and design</h2><p>Back at the start of this year, a long delayed trip to New Zealand unexpectedly coincided with having to move house. My finely tuned system of going through links of newsletters was disrupted and I only got to inbox 0 yesterday. This means that my weeknotes for <a href="https://medium.com/@vickytnz/a-weeknote-starting-monday-24-july-2023-ccda550cb3a4?ref=vickyteinaki.com" rel="noopener">week starting 24 July 2023</a> and <a href="https://medium.com/@vickytnz/a-weeknote-starting-monday-17-july-2023-7a694ba8f320?ref=vickyteinaki.com" rel="noopener">week starting 17 July</a> covered a lot of that list, and I even did a <a href="https://medium.com/@vickytnz/books-and-links-note-for-end-of-july-2023-f64e227edd31?ref=vickyteinaki.com">bonus notes just of work-related links</a>. Here are some of the highlights. More sustainable pace will resume next month.</p><ul><li>Great to see the <a href="https://design-system.service.gov.uk/components/exit-this-page/?ref=vickyteinaki.com" rel="noopener ugc nofollow">‘Exit this page’ pattern</a> go live on the GOV.UK Design System—there has been a lot of work over several years done on this element, and it’s an important topic.</li><li>Giles Turnbull—he of the <a href="https://agilecommshandbook.com/?ref=vickyteinaki.com" rel="noopener ugc nofollow">agile comms handbook</a>—did a keynote about how teams remember and has put up a <a href="https://howteamsremember.com/?ref=vickyteinaki.com" rel="noopener ugc nofollow">transcript</a>.</li><li>This is a lovely deep dive into <a href="https://rauno.me/craft/interaction-design?ref=vickyteinaki.com" rel="noopener ugc nofollow">the invisible details of interaction design</a></li><li>Kate Stulberg has written up about <a href="https://katestulberg.medium.com/scaling-a-service-quickly-with-the-help-of-user-research-a2d76b41a843?ref=vickyteinaki.com" rel="noopener">using user research to scale delivery at HM Prison and Probation Services (HMPPS)</a>. Particularly interesting is the reflections on what to do differently.</li><li>Sarah Fisher wrote about how <a href="https://bootcamp.uxdesign.cc/why-policy-teams-should-look-more-like-delivery-teams-5eb868855d8d?ref=vickyteinaki.com" rel="noopener">policy teams should look like delivery teams</a>.</li><li> This <a href="https://toneofvoice.substack.com/p/govuk" rel="noopener ugc nofollow">tone and voice substack article</a> does a deep dive why the language of GOV.UK is so great. I love the bit about ‘pay attention to the rhythm’—which really means reading content aloud to check how it feels.</li><li>Speaking of great, this article explores how <a href="https://rauno.me/craft/interaction-design?ref=vickyteinaki.com" rel="noopener ugc nofollow">great interaction design really thinks about the metaphor it invokes</a>.</li><li>I feel like I’ve seen a lot in what is coming up to 8 years in government, but that’s nothing on <a href="https://jdosreme.medium.com/delivery-needs-a-strategy-94ef09954f36?ref=vickyteinaki.com" rel="noopener">Julian dos Remedio’s 29 years in central government</a>. He reflects on what he’s seen—interestingly, the pre-GDS days may have had worse silos and digital but had more strategy going on (though perhaps there are, er, wider reasons for that if one looks at the years)—but remains optimistic.</li><li><a href="https://blogs.ed.ac.uk/future-student-experience/attending-educamp-an-unconference-for-higher-education/?ref=vickyteinaki.com" rel="noopener ugc nofollow">Neil Allison of Edinburgh University has written about his experiences of last month’s UKEducamp</a> and also links to some other blogs</li><li><a href="https://medium.com/@jankammerath/boomer-developers-10-lessons-i-learned-from-them-6c8e73ef64c6?ref=vickyteinaki.com" rel="noopener">10 lessons I learned from boomer developers</a> reminded me of how agile comes from solid software lessons that problems can’t be planned away in emergent technologies — best just to prototype and find them</li><li>I love this piece on <a href="https://digital.gov/2023/04/20/the-art-of-storytelling-in-a-hybrid-world/?ref=vickyteinaki.com" rel="noopener ugc nofollow">storytelling in a hybrid world from a gov lens</a> — including how <a href="https://www.mfat.govt.nz/en/about-us/mfat75/75-our-story/?ref=vickyteinaki.com" rel="noopener ugc nofollow">the NZ government’s Ministry of Foreign Affairs and Trade (MFAT) tells the story of their 75 years</a> by also including what happened before. (For a more lived-experience angle, see the <a href="https://dignifiedstorytelling.com/handbook/?ref=vickyteinaki.com" rel="noopener ugc nofollow">dignified storytelling handbook</a>).</li><li>Tom Dolan wrote up his <a href="https://www.leaningforward.com/blog/2023/07/marty-cagans-transformed-workshop-some-key-takeaways/?ref=vickyteinaki.com" rel="noopener ugc nofollow">notes from attending Marty Cagan’s ‘Transformed’ product management workshop</a>. Love the note about separating mission and vision. I’ve also been listening to the audiobook of Cagan’s <a href="https://www.amazon.co.uk/Inspired-Create-Products-Customers-Second/dp/B07BDQQPRT/ref=tmm_aud_swatch_0?_encoding=UTF8&amp;qid=&amp;sr=&amp;ref=vickyteinaki.com" rel="noopener ugc nofollow"><em><em>Inspired</em></em></a><em><em> </em></em>which validates a lot of the good product work I’ve seen in government but also has a few new tips such as pushing for change in more established organisations</li><li><a href="https://medium.com/rnid/developing-a-user-insights-library-379c3a562a79?ref=vickyteinaki.com" rel="noopener">Royal National Institute for Deaf People (RNID) is prototyping a user insights library</a>. (See also: <a href="https://www.davesresearch.com/growing-research/?ref=vickyteinaki.com" rel="noopener ugc nofollow">Growing research in product organisations</a> and the Department for Education’s <a href="https://medium.com/researchops-community/5-reops-learnings-at-the-uk-department-for-education-8c93ec7e66f1?ref=vickyteinaki.com" rel="noopener">Learnings from a year of ResOps</a>)</li><li>Your favourite information architect Abby Covert (aka Abby the IA) has been knocking it out of the park with blogposts. <a href="https://abbycovert.com/writing/structural-arguments/?ref=vickyteinaki.com" rel="noopener ugc nofollow">How to argue for a structure proposal</a> combines industry language with good old argument theory, and <a href="https://abbycovert.com/writing/return-on-investment-in-ia/?ref=vickyteinaki.com" rel="noopener ugc nofollow">the return of investment on information architecture</a> brings together various techniques including the overlooked-but-highly-important controlled vocabulary.</li><li>The <a href="https://open-data-institute.gitbook.io/user-centric-data-publishing-alpha/?ref=vickyteinaki.com" rel="noopener ugc nofollow">Open Data Institute (ODI) User-centric data publishing alpha</a> looks helpful for teams—particularly useful that it calls out understanding a user’s data publishing journey as I saw this skipped somewhat with data related GOV.UK service standard Alpha assessments that I’ve done</li><li>“most shadow IT is typically not the result of intentional rule-breaking, rather the result of staff trying to ‘get their job done’ where corporately-provided equipment and services are not adequate”. New <a href="https://www.ncsc.gov.uk/guidance/shadow-it?ref=vickyteinaki.com" rel="noopener ugc nofollow">National Cyber Security (NCSC) guidance on shadow IT</a></li></ul><h2 id="miscellany">Miscellany</h2><ul><li>I've followed Greta Gerwig's work ever since <a href="https://www.nytimes.com/2010/03/28/movies/28scott.html?ref=vickyteinaki.com">AO Scott of the New York Times pegged Gerwig as one to watch back in 2010</a>. So, I went in pink with my friends to see Barbie, ate pink cupcakes and drank pink prosecco at a special afternoon tea  (which the cinema promptly ran out of) and then enjoyed the film immensely. It's hard to avoid the marketing, but I did particularly enjoy <a href="https://letterboxd.com/crew/list/greta-gerwigs-official-barbie-watchlist/?ref=vickyteinaki.com">Gerwig talking to Letterboxd about the 32 films that influenced Barbie</a>, and <a href="https://www.vanityfair.com/hollywood/2023/07/singing-im-just-ken-in-barbie-was-ryan-goslings-idea?ref=vickyteinaki.com">Mark Ronson talking about the soundtrack</a>.</li><li>In looking up that AO Scott article, I discovered that after 20+ years reviewing films, he put down his film review pen earlier this year and hopped over to the book section of the paper. <a href="https://www.nytimes.com/2023/03/17/movies/film-critic-ao-scott.html?ref=vickyteinaki.com">Scott conducts his own exit interview</a>, but I'll point you to his <a href="https://www.nytimes.com/video/movies-critics-picks?ref=vickyteinaki.com">movie Critics Picks series</a> of the late 00s and early 10s that I adored and used to discover many films, ranging from <em><a href="https://m.youtube.com/watch?v=PmAoAUd1-CU&amp;ref=vickyteinaki.com">Muriel's Wedding</a></em> to <em><a href="https://m.youtube.com/watch?v=ybqeaUrRHVw&amp;ref=vickyteinaki.com">All About My Mother</a></em>. This series might have even introduced me to my favourite film ever, <a href="https://m.youtube.com/watch?v=IAMLXOzHiyM&amp;ref=vickyteinaki.com"><em>Annie Hall</em></a><em>. </em>(Yes it's tricky to square this with the director, but at least <a href="https://www.nytimes.com/2018/01/31/movies/woody-allen.html?ref=vickyteinaki.com">Scott struggles with this too</a>. I think Annie Hall stands up on its own, personally). I'm a little less sure about <a href="https://www.amazon.co.uk/Better-Living-Through-Criticism-Pleasure/dp/0143109979?ref=vickyteinaki.com">Scott's book on criticism</a>, but did love the final chapter which mashed a homage to Oscar Wilde's essay on criticism to, of all things, <em>Ratatouille.</em></li><li>Speaking of that book section, there are some great stories about translation.  <a href="https://www.nytimes.com/interactive/2023/07/07/books/literature-translation.html?unlocked_article_code=RtHWo9H-Uvlj3KJEWzyg4cAgWDstP1vd25Em-QZvJ3yuBmA_SvVKNptbYbq1Fr33UIw97yOwLcVBLYaPrCsAIlEwuxgG_IwR0BCGcy06KwG7RmBYaGFBGQP51ZZbthZ1bXMj6prWUpUbQ7xXuoOsu0kNeEhlZSuKi11Hl42CeWy5Kf45Vkwt6G1U6ftBLyBU284ywVRwIsfCSaOj6DyV26uEFgGbt_GOZuM5QbTgYolT2TltH2tP0_7sZl4FNDVvbxIZ5aiUyZZKOWgUALV-l8dFIjpxr0cfxgzt375qnAqU-YMBocaz4FMonZtrjF9ikZyEHPdBMvbuP51tVlvOo4Fv5nL6ih8an-0EIz91&amp;smid=url-share&amp;ref=vickyteinaki.com" rel="noopener ugc nofollow">This is a beautiful example of how a literary translator may work through many drafts before settling on an appropriate translation for a single sentence</a>. There is also a piece on <a href="https://www.nytimes.com/2023/06/28/books/review/literary-translator-roundtable-discussion.html?unlocked_article_code=sLuiBwU3tw1g1ea8DnqQFKIyLP0r4ZRwFpT_bym3X1KO_gtw4cwJOWdejT3LKymK5q5NqqXQ0ghmCT2LkCwM5GKvssvcMPEFUxKUBldsyiAgxKptBC3LPfg3sEWEdNQR3gyLijSS0vDmBfLTqyNXZkwSTHFmLRsgGqguACHCOE8u8ZcVp0L3XwfGREmqZD2vQVAE0LNKP2lfdVnKHkjJvKtK-Ibk2d1lG-7bUly0B2ULZnPo0gSh6pd9BVOrEQkQVAPXnPcNKYkOlUkMhJRiXFX9kMX32eSQMzwonvlXLrYYnxSvzDRR6HnhGCiGvAfO0_5kJJqnpJ3KcjfyvBR55g_BwjkaY692BbS-ONhcEWAKq1HFU7WJ7g&amp;smid=url-share&amp;ref=vickyteinaki.com" rel="noopener ugc nofollow">the art of translation</a>, with a call out to the  <a href="https://pen.org/report/translation-manifesto/?ref=vickyteinaki.com" rel="noopener ugc nofollow">PEN America 2023 manifesto of literary translation</a>.</li><li>RIP twitter bird branding. The<a href="https://twitter.com/martingrasser/status/1683266038602010624?ref=vickyteinaki.com" rel="noopener ugc nofollow"> designers behind the Twitter bird which ran from 2012 until 2021 have tweeted their design process</a> (so many circles)</li><li>I’ve loved exploring metaphors since discovering Lackoff and Johnson’s <a href="https://www.amazon.co.uk/Metaphors-We-Live-George-Lakoff/dp/0226468011?ref=vickyteinaki.com" rel="noopener ugc nofollow"><em><em>Metaphors We Live By</em></em></a> when doing my Masters, so loved this piece from the Verge on <a href="https://www.theverge.com/2023/5/18/23728271/history-of-metaphors-for-the-internet?ref=vickyteinaki.com" rel="noopener ugc nofollow">metaphors of the internet</a> (and the underlying politics behind them)</li><li>And finally, while I did Barbie, I didn't do 'Barbieheimer' (bless those that did, <a href="https://www.theguardian.com/film/2023/jul/22/barbie-oppenheimer-double-feature?ref=vickyteinaki.com">that double feature sounds intense</a>). Seems like those that did it did it hard</li></ul><blockquote class="twitter-tweet"><p dir="ltr" lang="en">Found a Barbieheimer guy in the wild <a href="https://t.co/zdLCA1rglE?ref=vickyteinaki.com">pic.twitter.com/zdLCA1rglE</a></p>— Aaron Mendelson (@a_mendelson) <a href="https://twitter.com/a_mendelson/status/1682589088388616192?ref_src=twsrc%5Etfw&amp;ref=vickyteinaki.com">July 22, 2023</a></blockquote>
+<p class="embed-notice">[Embedded content — view original on vickyteinaki.com]</p>
+<p>Until next time</p>
+</div>
+  </div>
+</main>
+<footer class="site-footer">
+  <p>Archived from <a href="https://www.vickyteinaki.com" target="_blank" rel="noopener">vickyteinaki.com</a>
+  &mdash; all writing by Vicky Teinaki</p>
+</footer>
+<script async src="https://scripts.withcabin.com/hello.js"></script>
+</body>
+</html>

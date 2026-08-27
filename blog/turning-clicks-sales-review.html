@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Turning Clicks to Sales: Review — Vicky Teinaki</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --color-bg: #ffffff;
+  --color-text: #1a1a1a;
+  --color-secondary: #6b7280;
+  --color-border: #e5e7eb;
+  --color-accent: #4b6285;
+  --color-surface: #f9fafb;
+  --color-tag-blog: #dbeafe;
+  --color-tag-blog-text: #1e40af;
+  --color-tag-news: #fce7f3;
+  --color-tag-news-text: #9d174d;
+  --font-sans: 'Mulish', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
+  --content-width: 720px;
+  --wide-width: 1040px;
+  --radius: 6px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  line-height: 1.75;
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Header ── */
+.site-header {
+  border-bottom: 1px solid var(--color-border);
+  padding: 0 24px;
+  position: sticky;
+  top: 0;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(8px);
+  z-index: 100;
+}
+.site-header-inner {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  gap: 24px;
+}
+.site-title {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-text);
+  text-decoration: none;
+  letter-spacing: -0.015em;
+  flex-shrink: 0;
+}
+.site-title:hover { color: var(--color-accent); }
+
+.site-nav {
+  display: flex;
+  gap: 1.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.site-nav a {
+  color: var(--color-secondary);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.site-nav a:hover, .site-nav a.active { color: var(--color-text); }
+
+/* ── Tag pills ── */
+.tag {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 3px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.tag-blog    { background: var(--color-tag-blog);  color: var(--color-tag-blog-text); }
+.tag-newsletter { background: var(--color-tag-news); color: var(--color-tag-news-text); }
+
+/* ── Back link ── */
+.back-wrap {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 20px 24px 0;
+}
+.back-link {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--color-secondary);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.back-link:hover { color: var(--color-text); }
+
+/* ── Featured image ── */
+.featured-image {
+  max-width: var(--wide-width);
+  margin: 32px auto 0;
+  padding: 0 24px;
+}
+.featured-image img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  display: block;
+}
+
+/* ── Article page ── */
+.article-wrap {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 48px 24px 96px;
+}
+.article-header { margin-bottom: 48px; }
+.article-tag-row { margin-bottom: 14px; }
+.article-title {
+  font-family: var(--font-sans);
+  font-size: clamp(1.9rem, 5vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  margin-bottom: 18px;
+  color: var(--color-text);
+}
+.article-meta {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--color-secondary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.article-meta a {
+  color: var(--color-accent);
+  text-decoration: none;
+  font-size: 0.8rem;
+}
+.article-meta a:hover { text-decoration: underline; }
+
+/* ── Content ── */
+.article-content {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+.article-content > * + * { margin-top: 1.4em; }
+
+.article-content h1,
+.article-content h2,
+.article-content h3,
+.article-content h4,
+.article-content h5,
+.article-content h6 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin-top: 2.2em;
+  margin-bottom: 0.4em;
+  color: var(--color-text);
+}
+.article-content h2 { font-size: 1.5rem; }
+.article-content h3 { font-size: 1.25rem; }
+.article-content h4 { font-size: 1.1rem; }
+
+.article-content a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+}
+.article-content a:hover { color: var(--color-text); }
+
+.article-content blockquote {
+  border-left: 3px solid var(--color-border);
+  padding: 0.25em 0 0.25em 1.25em;
+  color: var(--color-secondary);
+  font-style: italic;
+}
+.article-content blockquote p { margin-top: 0; }
+
+.article-content ul, .article-content ol { padding-left: 1.6em; }
+.article-content li + li { margin-top: 0.35em; }
+
+.article-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  display: block;
+  margin: 1.5em auto;
+}
+.article-content figure { margin: 2em 0; }
+.article-content figcaption {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  text-align: center;
+  margin-top: 0.5em;
+}
+.article-content code {
+  font-family: ui-monospace, 'Courier New', monospace;
+  font-size: 0.875em;
+  background: var(--color-surface);
+  padding: 0.15em 0.4em;
+  border-radius: 3px;
+}
+.article-content pre {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  padding: 1.25rem;
+  border-radius: var(--radius);
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.article-content pre code { background: none; padding: 0; }
+.article-content hr {
+  border: none;
+  border-top: 1px solid var(--color-border);
+  margin: 2.5em 0;
+}
+.article-content table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  font-family: var(--font-sans);
+}
+.article-content th, .article-content td {
+  border: 1px solid var(--color-border);
+  padding: 8px 12px;
+  text-align: left;
+}
+.article-content th { background: var(--color-surface); font-weight: 600; }
+
+/* ── Index hero ── */
+.index-hero {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: 56px 24px 48px;
+  text-align: center;
+}
+.index-hero-name {
+  font-family: var(--font-sans);
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin-bottom: 10px;
+}
+.index-hero-sub {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  color: var(--color-secondary);
+  max-width: 560px;
+  margin: 0 auto 20px;
+  line-height: 1.5;
+}
+.index-hero-counts {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--color-secondary);
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+.index-hero-link {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--color-accent);
+  text-decoration: none;
+}
+.index-hero-link:hover { text-decoration: underline; }
+
+/* ── Filter bar ── */
+.filter-bar {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 20px 24px 0;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-family: var(--font-sans);
+  flex-wrap: wrap;
+}
+.filter-btn {
+  padding: 5px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  background: none;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-secondary);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.filter-btn:hover { border-color: var(--color-accent); color: var(--color-accent); }
+.filter-btn.active { background: var(--color-text); color: #fff; border-color: var(--color-text); }
+
+/* ── Index list ── */
+.index-main {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 40px 24px 96px;
+}
+.year-section { margin-bottom: 48px; }
+.year-section[hidden] { display: none; }
+.year-heading {
+  font-family: var(--font-sans);
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--color-text);
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.year-count {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--color-secondary);
+}
+.post-list { list-style: none; }
+.post-item {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: baseline;
+  gap: 12px 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.post-item:last-child { border-bottom: none; }
+.post-title {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  min-width: 0;
+}
+.post-title a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+.post-title a:hover {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.post-date {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  white-space: nowrap;
+}
+
+/* ── About page ── */
+.about-wrap {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 56px 24px 96px;
+}
+.about-wrap h1 {
+  font-family: var(--font-sans);
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin-bottom: 32px;
+  line-height: 1.2;
+}
+.about-content {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+.about-content > * + * { margin-top: 1.4em; }
+.about-content a { color: var(--color-accent); }
+.about-content a:hover { text-decoration: underline; }
+.about-content p:last-child { font-style: italic; color: var(--color-secondary); }
+
+/* ── Footer ── */
+.site-footer {
+  border-top: 1px solid var(--color-border);
+  padding: 28px 24px;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+}
+.site-footer a { color: var(--color-secondary); }
+.site-footer a:hover { color: var(--color-text); }
+
+/* ── Embedded content notice ── */
+.embed-notice {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  font-style: italic;
+  padding: 8px 12px;
+  border: 1px dashed var(--color-border);
+  border-radius: 4px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+  .site-nav { gap: 1rem; font-size: 0.8rem; }
+  .post-item {
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+  }
+  .post-date { grid-row: 2; grid-column: 1; }
+  .post-item .tag { grid-row: 1; grid-column: 2; }
+}
+
+/* ── Skip link (accessibility) ── */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.skip-link:focus {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  padding: 10px 18px;
+  background: var(--color-text);
+  color: #fff;
+  border-radius: var(--radius);
+  z-index: 9999;
+  text-decoration: none;
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-title" href="../index.html">Vicky Teinaki</a>
+    <nav class="site-nav" aria-label="Site navigation">
+      <a href="../index.html">All posts</a>
+      <a href="../about-vicky.html">About Vicky</a>
+      <a href="../about.html">About this archive</a>
+    </nav>
+  </div>
+</header>
+<div class="back-wrap">
+  <a class="back-link" href="../index.html">&#8592; All posts</a>
+</div>
+
+<div class="featured-image"><img src="../images/4dd50457282310.jpeg" alt="" loading="lazy"></div>
+<main id="main-content" class="article-wrap">
+  <header class="article-header">
+    <div class="article-tag-row"><span class="tag tag-blog">Blog</span></div>
+    <h1 class="article-title">Turning Clicks to Sales: Review</h1>
+    <div class="article-meta">
+      <time>29 July 2011</time>
+      <span>&middot;</span>
+      <a href="https://www.vickyteinaki.com/blog/turning-clicks-sales-review/" target="_blank" rel="noopener">View original &#8599;</a>
+    </div>
+  </header>
+  <div class="article-content">
+<div class="single-content gh-content gh-canvas">
+<!--kg-card-begin: html--><p>I was recently invited to take part in a presentation from the <a href="http://www.thedrum.co.uk/?ref=vickyteinaki.com">Marketing Industry Network</a> and Orange Bus on <a href="http://www.orangebus.co.uk/turning-clicks-sales?ref=vickyteinaki.com">Converting Clicks to Sales</a>. Since my participation was only on the panel, it gave me ample time to take notes (though not sketchnotes this time around).</p>
+<p>And also check out the schwag.</p><!--kg-card-end: html--><img alt="" class="kg-image" height="413" loading="lazy" src="../images/b4b5b52416fde1.png" width="620"/><!--kg-card-begin: markdown--><h2 id="userexperienceandpersuasivedesignjoannerichardson">User Experience and Persuasive Design — Joanne Richardson</h2>
+<p>Richardson gave a useful 101 on how UX can be relevant in an e-commerce context.</p>
+<!--kg-card-end: markdown--><img alt="" class="kg-image" height="340" loading="lazy" src="../images/99a0a670e4f158.png" width="620"/><!--kg-card-begin: markdown--><p>Some of her points:</p>
+<p>UX is “the quality of experience a person has when interacting with a specific design”</p>
+<p>Similarly</p>
+<blockquote>
+<p>“UX design is research, planning and verification of a solution”</p>
+</blockquote>
+<p>Investing in UX can give a company confidence in design (as it’s backed up by research) and clarity in direction.</p>
+<h2 id="customersandpersuasivedesign">Customers and Persuasive Design</h2>
+<p>Customers go through a journey of use: unaware&gt;interested&gt;first time&gt;regular&gt;passionate (for more on this see people such as <a href="http://bokardo.com/archives/creating-engaged-and-passionate-users-part-1/?ref=vickyteinaki.com">Joshua Porter</a>)</p>
+<!--kg-card-end: markdown--><img alt="" class="kg-image" height="140" loading="lazy" src="../images/dc3091fef8767a.png" width="620"/><!--kg-card-begin: markdown--><p><em>Some tips:<br/>
+</em></p>
+<ul>
+<li><strong>Design </strong>has a big impact on whether people trust a site enough to buy from it. In a 2004 study, 83% of people tested rejected a health site because of its look.</li>
+<li><strong>Reassure </strong>them (they haven’t bought yet!)— Amazon is good at this in stressing that pushing the next buttons won’t charge your credit card</li>
+<li><strong>Create demand </strong>(ala Groupon); add constraints</li>
+<li>I<strong>ncentives</strong>, everyone loves a bargain. Sweden has lottery where people can win the traffic fines. The online equivalent : #paidwithatweet</li>
+</ul><!--kg-card-end: markdown--><p class="embed-notice">[Embedded content — view original on vickyteinaki.com]</p><img alt="" class="kg-image" height="392" loading="lazy" src="../images/289d585e6200f4.png" width="620"/><!--kg-card-begin: markdown--><ul>
+<li><strong>Social Proof:</strong> Expedia use this really well (last booking), also Amazon’s recommended books</li>
+<li><strong>Social good and social giving</strong></li>
+<li><strong>Achievement</strong> (badges etc)</li>
+<li><strong>The Goldilocks effec</strong>t: have a low and high option so people can go for the middle.</li>
+</ul><!--kg-card-end: markdown--><img alt="" class="kg-image" height="320" loading="lazy" src="../images/c863eaa82c8276.png" width="620"/><!--kg-card-begin: markdown--><ul>
+<li>Remove barriers — people are inherently lazy! — Tumblr and Posterous both let you creat a blog without giving any information.</li>
+</ul>
+<h2>Tom Fotheringhan — Conversion Tips</h2>
+<p>Fohteringhamn gave a fast and data-referenced-to-the-hilt talk on conversions.</p><!--kg-card-end: markdown--><img alt="" class="kg-image" height="423" loading="lazy" src="../images/70c5d2ef4e496d.png" width="620"/><!--kg-card-begin: markdown--><p>Top conversion killers ranging from most to least are:</p>
+<ol>
+<li><strong>Verified by Visa </strong>(Amazon is paying huge fines in not implementing it, but apparently believe that it’s not worth the loss)</li>
+<li><strong>Discount codes </strong>(people will go to Google to search for codes and forget to come back),</li>
+<li><strong>Forcing people to log in</strong> (instead allow for anonymous purchases and register later on)</li>
+<li><strong>Weak buttons</strong> (making it hard for consumers to see where to click)</li>
+<li><strong>Confusing payment channel</strong> (funnel, don’t throw extra things at customers when they just want to buy it!)</li>
+<li><strong>Decision paralysis</strong> (don’t give too many options!)</li>
+<li><strong>Hidden charges</strong> (airlines were the worst for this, but now state prices upfront)</li>
+<li><strong>Slow loading pages </strong>(not only can this affect Google ranking, but it can drive customers away if they have to wait too long)</li>
+<li><strong>Poor product pages </strong>(if it’s difficult to figure out how to buy, or find out the things customers need to know to make them buy)</li>
+<li><strong>Having out of stock products </strong>(a shopfront of out of stock products doesn’t encourage trust as it implies you can’t manage your stock)</li>
+</ol>
+<p><em>Tips:</em></p>
+<ul>
+<li><strong>Share the love</strong> (get people to connect with Facebook or Twitter eg like for free delivery etc)</li>
+<li><strong>Recommendations </strong>(e.g. Online clothing shops benefit from customer reviews that say how products fitted etc)</li>
+<li><strong>One click to products </strong>(many sites don’t do this. Make it easy to get to the product!)</li>
+<li><strong>Filters</strong> (make it easy to search)</li>
+<li><strong>Run split testing </strong>(this enables you to try different techniques and see what works);</li>
+<li><strong>Record your best sales person</strong> (listen to what they say and do, and then apply it to your site!)</li>
+<li><strong>Run instant chat for two weeks</strong> (you’ll catch people who wouldn’t call a hotline)</li>
+<li><strong>Monitor fall outs</strong> (this is easy with various analytics tools, many such as <a href="http://google.com/analytics?ref=vickyteinaki.com">Google Analytics</a> are free)</li>
+<li><strong>Run usability tests </strong>( tools you can use include <a href="http://www.clicktale.com/?ref=vickyteinaki.com">Clicktale</a>, <a href="http://www.crazyegg.com/?ref=vickyteinaki.com">Crazyegg</a>, and <a href="http://whatusersdo.com/?ref=vickyteinaki.com">Whatusersdo</a>)</li>
+<li><strong>Ask for feedback</strong></li>
+<li><strong>Test for conversion not design </strong>(it’s not about the site aesthetic as whether it works).</li>
+<li><strong>Set up urgency</strong> (time limited sales etc)</li>
+<li><strong>Hit the magic moment</strong> (timing)</li>
+<li><strong>Use breadcrumbs</strong></li>
+<li><strong>Show progress</strong></li>
+<li><strong>Consider your imagery</strong> (different photos can give different responses)</li>
+<li><strong>Think about using videos</strong> (these can be very successful, especially if your product is difficult to understand)</li>
+<li><strong>Show what people are missing</strong> (eg dating sites don’t show more info.)</li>
+</ul>
+<p><em>Top 5 free traffic ideas</em></p>
+<ol>
+<li><strong>Flash sales</strong> (i.e. The Groupon model. use a deadline to encourage people to make a decision)</li>
+<li><strong>Facebook ads</strong> (they have really fine-grained control e.g. age, location, alumni; and are cheaper than google)</li>
+<li><strong>Coupons </strong>(use for slow days e.g. mid-week)</li>
+<li><strong>Think ahead, ride the media wave</strong> (what events are coming up that you can plan for? Orange planned ahead for their very popular Royal Wedding spoof vid)</li>
+<li><strong>Online competitions</strong></li>
+</ol>
+<!--kg-card-end: markdown-->
+</div>
+  </div>
+</main>
+<footer class="site-footer">
+  <p>Archived from <a href="https://www.vickyteinaki.com" target="_blank" rel="noopener">vickyteinaki.com</a>
+  &mdash; all writing by Vicky Teinaki</p>
+</footer>
+<script async src="https://scripts.withcabin.com/hello.js"></script>
+</body>
+</html>

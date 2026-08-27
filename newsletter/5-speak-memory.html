@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5. Speak, Memory — Vicky Teinaki</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --color-bg: #ffffff;
+  --color-text: #1a1a1a;
+  --color-secondary: #6b7280;
+  --color-border: #e5e7eb;
+  --color-accent: #4b6285;
+  --color-surface: #f9fafb;
+  --color-tag-blog: #dbeafe;
+  --color-tag-blog-text: #1e40af;
+  --color-tag-news: #fce7f3;
+  --color-tag-news-text: #9d174d;
+  --font-sans: 'Mulish', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
+  --content-width: 720px;
+  --wide-width: 1040px;
+  --radius: 6px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  line-height: 1.75;
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Header ── */
+.site-header {
+  border-bottom: 1px solid var(--color-border);
+  padding: 0 24px;
+  position: sticky;
+  top: 0;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(8px);
+  z-index: 100;
+}
+.site-header-inner {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  gap: 24px;
+}
+.site-title {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-text);
+  text-decoration: none;
+  letter-spacing: -0.015em;
+  flex-shrink: 0;
+}
+.site-title:hover { color: var(--color-accent); }
+
+.site-nav {
+  display: flex;
+  gap: 1.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.site-nav a {
+  color: var(--color-secondary);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.site-nav a:hover, .site-nav a.active { color: var(--color-text); }
+
+/* ── Tag pills ── */
+.tag {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 3px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.tag-blog    { background: var(--color-tag-blog);  color: var(--color-tag-blog-text); }
+.tag-newsletter { background: var(--color-tag-news); color: var(--color-tag-news-text); }
+
+/* ── Back link ── */
+.back-wrap {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 20px 24px 0;
+}
+.back-link {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--color-secondary);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.back-link:hover { color: var(--color-text); }
+
+/* ── Featured image ── */
+.featured-image {
+  max-width: var(--wide-width);
+  margin: 32px auto 0;
+  padding: 0 24px;
+}
+.featured-image img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  display: block;
+}
+
+/* ── Article page ── */
+.article-wrap {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 48px 24px 96px;
+}
+.article-header { margin-bottom: 48px; }
+.article-tag-row { margin-bottom: 14px; }
+.article-title {
+  font-family: var(--font-sans);
+  font-size: clamp(1.9rem, 5vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  margin-bottom: 18px;
+  color: var(--color-text);
+}
+.article-meta {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--color-secondary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.article-meta a {
+  color: var(--color-accent);
+  text-decoration: none;
+  font-size: 0.8rem;
+}
+.article-meta a:hover { text-decoration: underline; }
+
+/* ── Content ── */
+.article-content {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+.article-content > * + * { margin-top: 1.4em; }
+
+.article-content h1,
+.article-content h2,
+.article-content h3,
+.article-content h4,
+.article-content h5,
+.article-content h6 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin-top: 2.2em;
+  margin-bottom: 0.4em;
+  color: var(--color-text);
+}
+.article-content h2 { font-size: 1.5rem; }
+.article-content h3 { font-size: 1.25rem; }
+.article-content h4 { font-size: 1.1rem; }
+
+.article-content a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+}
+.article-content a:hover { color: var(--color-text); }
+
+.article-content blockquote {
+  border-left: 3px solid var(--color-border);
+  padding: 0.25em 0 0.25em 1.25em;
+  color: var(--color-secondary);
+  font-style: italic;
+}
+.article-content blockquote p { margin-top: 0; }
+
+.article-content ul, .article-content ol { padding-left: 1.6em; }
+.article-content li + li { margin-top: 0.35em; }
+
+.article-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  display: block;
+  margin: 1.5em auto;
+}
+.article-content figure { margin: 2em 0; }
+.article-content figcaption {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  text-align: center;
+  margin-top: 0.5em;
+}
+.article-content code {
+  font-family: ui-monospace, 'Courier New', monospace;
+  font-size: 0.875em;
+  background: var(--color-surface);
+  padding: 0.15em 0.4em;
+  border-radius: 3px;
+}
+.article-content pre {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  padding: 1.25rem;
+  border-radius: var(--radius);
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.article-content pre code { background: none; padding: 0; }
+.article-content hr {
+  border: none;
+  border-top: 1px solid var(--color-border);
+  margin: 2.5em 0;
+}
+.article-content table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  font-family: var(--font-sans);
+}
+.article-content th, .article-content td {
+  border: 1px solid var(--color-border);
+  padding: 8px 12px;
+  text-align: left;
+}
+.article-content th { background: var(--color-surface); font-weight: 600; }
+
+/* ── Index hero ── */
+.index-hero {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: 56px 24px 48px;
+  text-align: center;
+}
+.index-hero-name {
+  font-family: var(--font-sans);
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin-bottom: 10px;
+}
+.index-hero-sub {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  color: var(--color-secondary);
+  max-width: 560px;
+  margin: 0 auto 20px;
+  line-height: 1.5;
+}
+.index-hero-counts {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--color-secondary);
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+.index-hero-link {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--color-accent);
+  text-decoration: none;
+}
+.index-hero-link:hover { text-decoration: underline; }
+
+/* ── Filter bar ── */
+.filter-bar {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 20px 24px 0;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-family: var(--font-sans);
+  flex-wrap: wrap;
+}
+.filter-btn {
+  padding: 5px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  background: none;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-secondary);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.filter-btn:hover { border-color: var(--color-accent); color: var(--color-accent); }
+.filter-btn.active { background: var(--color-text); color: #fff; border-color: var(--color-text); }
+
+/* ── Index list ── */
+.index-main {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 40px 24px 96px;
+}
+.year-section { margin-bottom: 48px; }
+.year-section[hidden] { display: none; }
+.year-heading {
+  font-family: var(--font-sans);
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--color-text);
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.year-count {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--color-secondary);
+}
+.post-list { list-style: none; }
+.post-item {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: baseline;
+  gap: 12px 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.post-item:last-child { border-bottom: none; }
+.post-title {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  min-width: 0;
+}
+.post-title a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+.post-title a:hover {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.post-date {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  white-space: nowrap;
+}
+
+/* ── About page ── */
+.about-wrap {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 56px 24px 96px;
+}
+.about-wrap h1 {
+  font-family: var(--font-sans);
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin-bottom: 32px;
+  line-height: 1.2;
+}
+.about-content {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+.about-content > * + * { margin-top: 1.4em; }
+.about-content a { color: var(--color-accent); }
+.about-content a:hover { text-decoration: underline; }
+.about-content p:last-child { font-style: italic; color: var(--color-secondary); }
+
+/* ── Footer ── */
+.site-footer {
+  border-top: 1px solid var(--color-border);
+  padding: 28px 24px;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+}
+.site-footer a { color: var(--color-secondary); }
+.site-footer a:hover { color: var(--color-text); }
+
+/* ── Embedded content notice ── */
+.embed-notice {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  font-style: italic;
+  padding: 8px 12px;
+  border: 1px dashed var(--color-border);
+  border-radius: 4px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+  .site-nav { gap: 1rem; font-size: 0.8rem; }
+  .post-item {
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+  }
+  .post-date { grid-row: 2; grid-column: 1; }
+  .post-item .tag { grid-row: 1; grid-column: 2; }
+}
+
+/* ── Skip link (accessibility) ── */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.skip-link:focus {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  padding: 10px 18px;
+  background: var(--color-text);
+  color: #fff;
+  border-radius: var(--radius);
+  z-index: 9999;
+  text-decoration: none;
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-title" href="../index.html">Vicky Teinaki</a>
+    <nav class="site-nav" aria-label="Site navigation">
+      <a href="../index.html">All posts</a>
+      <a href="../about-vicky.html">About Vicky</a>
+      <a href="../about.html">About this archive</a>
+    </nav>
+  </div>
+</header>
+<div class="back-wrap">
+  <a class="back-link" href="../index.html">&#8592; All posts</a>
+</div>
+
+<div class="featured-image"><img src="../images/c9a6f9444a00ec.jpg" alt="" loading="lazy"></div>
+<main id="main-content" class="article-wrap">
+  <header class="article-header">
+    <div class="article-tag-row"><span class="tag tag-newsletter">Newsletter</span></div>
+    <h1 class="article-title">5. Speak, Memory</h1>
+    <div class="article-meta">
+      <time>31 May 2021</time>
+      <span>&middot;</span>
+      <a href="https://www.vickyteinaki.com/newsletter/5-speak-memory/" target="_blank" rel="noopener">View original &#8599;</a>
+    </div>
+  </header>
+  <div class="article-content">
+<div class="single-content gh-content gh-canvas">
+<p>While this is a Bank Holiday weekend for those of us in the UK, for me it’s also a weekend of preparation. On the 1st I’ll start a two week summer intensive at <a href="https://designresearch.sva.edu/intensive/?ref=vickyteinaki.com">SVA on design writing</a>. While in the last year I’ve been reading a lot of famous essays and memoirs (including the sublime Nabokov title that lends its title to this month’s update), the reading for the course has introduced me to names that had passed me by thanks to my age and, possibly, nationality. Truman Capote (OK, I knew of him but only as a novelist). Orianna Fallaci. Gay Talese.</p><p>Talese in particular was a surprising gap in my knowledge, given that his Esquire story ‘<a href="https://www.esquire.com/news-politics/a638/frank-sinatra-has-a-cold-gay-talese/?ref=vickyteinaki.com">Frank Sinatra Has a Cold</a>’ (which I did know of) is seen as one of the defining pieces of New Journalism. In the book <em><a href="https://www.amazon.co.uk/Interviewing-Americas-Top-Interviewers-About/dp/1559720638?ref=vickyteinaki.com">Interviewing America’s Top Interviewers</a>, </em>he describes his approach to interviewing people from Jo DiMaggio to the Mafia as being eternally curious, connecting with his own life stories, and asking “What is it like to be you? Tell me about yourself”.</p><h2 id="this-month-in-design-and-digital-government">This month in design and digital government</h2><p>After many requests (and a quiet day at work), I’ve shared a template for mapping the Government Service Manual across the phases of delivery. <a href="https://app.mural.co/template/c08f6044-145d-4b32-8a13-f3f1731141b0/8640ec74-19c2-45ca-a5a2-7821d9dd7ef5?ref=vickyteinaki.com">Get the template on Mural</a>.</p><blockquote class="twitter-tweet"><a href="https://twitter.com/vickytnz/status/1389625372619198464?ref=vickyteinaki.com"></a></blockquote><p class="embed-notice">[Embedded content — view original on vickyteinaki.com]</p><hr/><p>UX veteran Dan Saffer has been bold enough to share candid reflections on his 6 month job search. Hiring managers I know have given mixed opinions on making portfolios have videos and animations, but agree that ages. <a href="https://odannyboy.medium.com/lessons-from-a-job-search-1dbf55ead51b?ref=vickyteinaki.com">Lessons from a job search.</a></p><hr/><p>I’m as into maps as the next designer (in other words, a lot). However this discussion on maps uses it as a lens for topics ranging from Covid to general inequality. <a href="https://placesjournal.org/article/how-to-map-nothing/?cn-reloaded=1&amp;ref=vickyteinaki.com">How to map nothing</a>.</p><hr/><p>I’ve spend several years in government calling out people for using design system components in indulgent and just plain inaccessible ways as they didn’t take the time to understand the purpose of an existing component. So the BBC design system’s “Focus on what components achieve rather than their appearance” is music to my ears.   <a href="https://medium.com/bbc-design-engineering/shifting-left-how-introducing-accessibility-earlier-helps-the-bbcs-design-system-716ec5cfbcd8?ref=vickyteinaki.com">Shifting left: how introducing accessibility earlier helps the BBC’s design system.</a></p><hr/><p>Until I read this article, I couldn’t have told you the difference between a librarian and an archivist. “Rather than create a detailed description of a single book, like a catalog librarian might do, archivists evaluate an entire collection of material, describing it accurately, evaluating the significance of the material, and creating a system of organisation.” <a href="https://emily-dileo.medium.com/why-ux-research-needs-archivists-820f3d80dc8?ref=vickyteinaki.com">Why UX research needs archivists.</a></p><hr/><p>The Accessibility Maze attempts to do edutainment with accessibility (and I don’t mean this in a good way!). <a href="https://de.ryerson.ca/games/accessibility/?ref=vickyteinaki.com#/">Play the Accessibility Maze</a> or <a href="https://pressbooks.library.ryerson.ca/a11ygame/?ref=vickyteinaki.com">read the guidance</a>.</p><hr/><p>Speaking of accessibility, my former colleague Craig Abbott has created an accessibility manual for the UK’s Department of Work and Pensions and made it available to the public. Given that this department is not only the biggest but also probably has the largest number of service users with access needs, it makes sense that they lead on this work. I’m hoping to see it eventually incorporated into government-wide guidance.  <a href="https://accessibility.blog.gov.uk/2021/05/27/why-weve-created-an-accessibility-manual-and-how-you-can-help-shape-it/?ref=vickyteinaki.com">Why we’ve created an accessibility manual – and how you can help shape it</a></p><hr/><p>I’ve been reading Luke Craven’s newsletter as he’s interested in systems thinking and is smarter and well read than I am. Though he’s also prepared to shine the light on other people, with his most recent update highlighting other great Kiwis in the systems in the systems thinking space. <a href="https://pigontracks.substack.com/p/20-five-new-zealanders-you-should-be-reading">Five New Zealanders you should be reading</a>.</p><h2 id="miscelleny">Miscelleny</h2><p>According to sociologist Deborah Tannen, some cultures speak with ‘competitive overlap’: “talking along to show enthusiasm, as a way of encouraging the other person to keep speaking rather than cutting them off.” I’m pretty sure that Kiwis do this—partly because we speak fast?—but my fellow nationals may prove me wrong. <a href="https://www.washingtonpost.com/lifestyle/magazine/video-calls-unnatural-conversation/2021/05/06/fb2cdca4-a203-11eb-85fc-06664ff4489d_story.html?ref=vickyteinaki.com">How Zoom killed the fine art of interrupting</a>.</p><hr/><p>As someone who did several years doing a PhD (including 3 years full-time on a paid scholarship) before dropping out, I understand the shame that comes from not succeeding on something. This story of a female entrepreneur picking herself up after stumbling at that most ‘meritocratic’ (in other words, competitive) of domains - the startup incubator Y Combinator - is worth a read even if you’re not in that domain. <a href="https://entrepreneurshandbook.co/my-startup-failed-six-years-ago-ive-been-hiding-from-my-shame-ever-since-921f2c60226e?ref=vickyteinaki.com">My Startup Failed Six Years Ago. I’ve Been Hiding from My Shame Ever Since.</a></p><hr/><p>Speaking of meritocracy, it turns out that the phrase—like the game Monopoly—started out as satire before being adopted in earnest. <a href="https://kottke.org/17/03/the-satirical-origins-of-the-meritocracy?ref=vickyteinaki.com">The satirical origins of meritocracy</a></p><hr/><p>Cory Doctorow reflects on 20 years of blogging. <a href="https://doctorow.medium.com/the-memex-method-238c71f2fb46?ref=vickyteinaki.com">The Memex method</a>.</p><hr/><p>I remember hearing the buzz about the film Bridesmaids on its release in 2010, and was happy to see that it lived up to the hype. The bathroom scene has grown on me as well. <a href="https://www.insider.com/bridesmaids-paul-feig-film-secrets-2021-4?ref=vickyteinaki.com">‘Bridesmaids’ at 10</a>.</p>
+</div>
+  </div>
+</main>
+<footer class="site-footer">
+  <p>Archived from <a href="https://www.vickyteinaki.com" target="_blank" rel="noopener">vickyteinaki.com</a>
+  &mdash; all writing by Vicky Teinaki</p>
+</footer>
+<script async src="https://scripts.withcabin.com/hello.js"></script>
+</body>
+</html>

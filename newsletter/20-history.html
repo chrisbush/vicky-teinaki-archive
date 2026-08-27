@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>20. History — Vicky Teinaki</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --color-bg: #ffffff;
+  --color-text: #1a1a1a;
+  --color-secondary: #6b7280;
+  --color-border: #e5e7eb;
+  --color-accent: #4b6285;
+  --color-surface: #f9fafb;
+  --color-tag-blog: #dbeafe;
+  --color-tag-blog-text: #1e40af;
+  --color-tag-news: #fce7f3;
+  --color-tag-news-text: #9d174d;
+  --font-sans: 'Mulish', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
+  --content-width: 720px;
+  --wide-width: 1040px;
+  --radius: 6px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  line-height: 1.75;
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Header ── */
+.site-header {
+  border-bottom: 1px solid var(--color-border);
+  padding: 0 24px;
+  position: sticky;
+  top: 0;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(8px);
+  z-index: 100;
+}
+.site-header-inner {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  gap: 24px;
+}
+.site-title {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-text);
+  text-decoration: none;
+  letter-spacing: -0.015em;
+  flex-shrink: 0;
+}
+.site-title:hover { color: var(--color-accent); }
+
+.site-nav {
+  display: flex;
+  gap: 1.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.site-nav a {
+  color: var(--color-secondary);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.site-nav a:hover, .site-nav a.active { color: var(--color-text); }
+
+/* ── Tag pills ── */
+.tag {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 3px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.tag-blog    { background: var(--color-tag-blog);  color: var(--color-tag-blog-text); }
+.tag-newsletter { background: var(--color-tag-news); color: var(--color-tag-news-text); }
+
+/* ── Back link ── */
+.back-wrap {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 20px 24px 0;
+}
+.back-link {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--color-secondary);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.back-link:hover { color: var(--color-text); }
+
+/* ── Featured image ── */
+.featured-image {
+  max-width: var(--wide-width);
+  margin: 32px auto 0;
+  padding: 0 24px;
+}
+.featured-image img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  display: block;
+}
+
+/* ── Article page ── */
+.article-wrap {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 48px 24px 96px;
+}
+.article-header { margin-bottom: 48px; }
+.article-tag-row { margin-bottom: 14px; }
+.article-title {
+  font-family: var(--font-sans);
+  font-size: clamp(1.9rem, 5vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  margin-bottom: 18px;
+  color: var(--color-text);
+}
+.article-meta {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--color-secondary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.article-meta a {
+  color: var(--color-accent);
+  text-decoration: none;
+  font-size: 0.8rem;
+}
+.article-meta a:hover { text-decoration: underline; }
+
+/* ── Content ── */
+.article-content {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+.article-content > * + * { margin-top: 1.4em; }
+
+.article-content h1,
+.article-content h2,
+.article-content h3,
+.article-content h4,
+.article-content h5,
+.article-content h6 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin-top: 2.2em;
+  margin-bottom: 0.4em;
+  color: var(--color-text);
+}
+.article-content h2 { font-size: 1.5rem; }
+.article-content h3 { font-size: 1.25rem; }
+.article-content h4 { font-size: 1.1rem; }
+
+.article-content a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+}
+.article-content a:hover { color: var(--color-text); }
+
+.article-content blockquote {
+  border-left: 3px solid var(--color-border);
+  padding: 0.25em 0 0.25em 1.25em;
+  color: var(--color-secondary);
+  font-style: italic;
+}
+.article-content blockquote p { margin-top: 0; }
+
+.article-content ul, .article-content ol { padding-left: 1.6em; }
+.article-content li + li { margin-top: 0.35em; }
+
+.article-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  display: block;
+  margin: 1.5em auto;
+}
+.article-content figure { margin: 2em 0; }
+.article-content figcaption {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  text-align: center;
+  margin-top: 0.5em;
+}
+.article-content code {
+  font-family: ui-monospace, 'Courier New', monospace;
+  font-size: 0.875em;
+  background: var(--color-surface);
+  padding: 0.15em 0.4em;
+  border-radius: 3px;
+}
+.article-content pre {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  padding: 1.25rem;
+  border-radius: var(--radius);
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.article-content pre code { background: none; padding: 0; }
+.article-content hr {
+  border: none;
+  border-top: 1px solid var(--color-border);
+  margin: 2.5em 0;
+}
+.article-content table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  font-family: var(--font-sans);
+}
+.article-content th, .article-content td {
+  border: 1px solid var(--color-border);
+  padding: 8px 12px;
+  text-align: left;
+}
+.article-content th { background: var(--color-surface); font-weight: 600; }
+
+/* ── Index hero ── */
+.index-hero {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: 56px 24px 48px;
+  text-align: center;
+}
+.index-hero-name {
+  font-family: var(--font-sans);
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin-bottom: 10px;
+}
+.index-hero-sub {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  color: var(--color-secondary);
+  max-width: 560px;
+  margin: 0 auto 20px;
+  line-height: 1.5;
+}
+.index-hero-counts {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--color-secondary);
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+.index-hero-link {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--color-accent);
+  text-decoration: none;
+}
+.index-hero-link:hover { text-decoration: underline; }
+
+/* ── Filter bar ── */
+.filter-bar {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 20px 24px 0;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-family: var(--font-sans);
+  flex-wrap: wrap;
+}
+.filter-btn {
+  padding: 5px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  background: none;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-secondary);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.filter-btn:hover { border-color: var(--color-accent); color: var(--color-accent); }
+.filter-btn.active { background: var(--color-text); color: #fff; border-color: var(--color-text); }
+
+/* ── Index list ── */
+.index-main {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 40px 24px 96px;
+}
+.year-section { margin-bottom: 48px; }
+.year-section[hidden] { display: none; }
+.year-heading {
+  font-family: var(--font-sans);
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--color-text);
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.year-count {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--color-secondary);
+}
+.post-list { list-style: none; }
+.post-item {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: baseline;
+  gap: 12px 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.post-item:last-child { border-bottom: none; }
+.post-title {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  min-width: 0;
+}
+.post-title a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+.post-title a:hover {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.post-date {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  white-space: nowrap;
+}
+
+/* ── About page ── */
+.about-wrap {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 56px 24px 96px;
+}
+.about-wrap h1 {
+  font-family: var(--font-sans);
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin-bottom: 32px;
+  line-height: 1.2;
+}
+.about-content {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+.about-content > * + * { margin-top: 1.4em; }
+.about-content a { color: var(--color-accent); }
+.about-content a:hover { text-decoration: underline; }
+.about-content p:last-child { font-style: italic; color: var(--color-secondary); }
+
+/* ── Footer ── */
+.site-footer {
+  border-top: 1px solid var(--color-border);
+  padding: 28px 24px;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+}
+.site-footer a { color: var(--color-secondary); }
+.site-footer a:hover { color: var(--color-text); }
+
+/* ── Embedded content notice ── */
+.embed-notice {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  font-style: italic;
+  padding: 8px 12px;
+  border: 1px dashed var(--color-border);
+  border-radius: 4px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+  .site-nav { gap: 1rem; font-size: 0.8rem; }
+  .post-item {
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+  }
+  .post-date { grid-row: 2; grid-column: 1; }
+  .post-item .tag { grid-row: 1; grid-column: 2; }
+}
+
+/* ── Skip link (accessibility) ── */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.skip-link:focus {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  padding: 10px 18px;
+  background: var(--color-text);
+  color: #fff;
+  border-radius: var(--radius);
+  z-index: 9999;
+  text-decoration: none;
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-title" href="../index.html">Vicky Teinaki</a>
+    <nav class="site-nav" aria-label="Site navigation">
+      <a href="../index.html">All posts</a>
+      <a href="../about-vicky.html">About Vicky</a>
+      <a href="../about.html">About this archive</a>
+    </nav>
+  </div>
+</header>
+<div class="back-wrap">
+  <a class="back-link" href="../index.html">&#8592; All posts</a>
+</div>
+
+<div class="featured-image"><img src="../images/468f126a886065.jpg" alt="" loading="lazy"></div>
+<main id="main-content" class="article-wrap">
+  <header class="article-header">
+    <div class="article-tag-row"><span class="tag tag-newsletter">Newsletter</span></div>
+    <h1 class="article-title">20. History</h1>
+    <div class="article-meta">
+      <time>28 August 2022</time>
+      <span>&middot;</span>
+      <a href="https://www.vickyteinaki.com/newsletter/20-history/" target="_blank" rel="noopener">View original &#8599;</a>
+    </div>
+  </header>
+  <div class="article-content">
+<div class="single-content gh-content gh-canvas">
+<p>After steering away from work-related reading in my spare time for a while, this month I went back to it, mainly spurred on by more being available as audiobooks. After revisiting Cyd Harrell’s <em>A Civic Technologist’s Practice Guide</em>, I continued with Tara Dawson McGuinnes and Hana Schank’s <em>Power to the Public: The Promise of Public Interest Technology </em>and Marianne Bellotti’s <em>Kill It With Fire - Manage Aging Computer Systems (and Future Proof Modern Ones).</em></p><p>The pleasant surprise for me was <em>Kill It With Fire. </em>Ostensibly about legacy tech (and Bellotti reminds us that legacy tech isn’t just old - it’s also good enough to have been used until it was old rather than being replaced) it points to the people and context behind it. Technology is more like fashion than we might expect—running in circles as much as a line—and is government as much by skills as by luck.</p><p>Thanks for reading Vickypedia! Subscribe for free to receive new posts and support my work.</p><p>Also on my to-read list: Andrew Schrock’s <em>Civic Tech: Making Technology Work for People</em> and the open-sourced curriculum for <a href="https://www.teachingpublicservice.digital/?ref=vickyteinaki.com">Teaching Public Services in the Digital Age</a>.</p><h2 id="this-month-in-digital-government-and-design">This month in digital government and design</h2><p>Sir Anthony Seldon explains <a href="https://apolitical.co/solution-articles/en/why-history-matters-in-policy?ref=vickyteinaki.com">why history is important in policy</a>.</p><p>And who knew <a href="https://twitter.com/tristamsparks/status/1563838894143344640?ref=vickyteinaki.com">the history of the ‘double diamond’ model in design</a> before the Design Council? (Disclaimer: not me).</p><p>Languages change over time, including <a href="https://www.nytimes.com/interactive/2022/07/26/us/american-sign-language-changes.html?ref=vickyteinaki.com">American Sign Language</a>.</p><p>Jessica Joy Kerr has curated <a href="https://twitter.com/jessitron/status/1546171031928332288?ref=vickyteinaki.com">a 10 principle checklist for socio-technological design</a>.</p><p>When working with systems for caseworking, I often remind people that as much as we should make intuitive systems, we should also design appropriate training. Jonathan Kendler’s ‘<a href="https://uxdesign.cc/designing-teachable-products-d48d3211b4fd?ref=vickyteinaki.com">the importance of teachable interactions</a>’ follows that rhetoric.</p><p><a href="https://digital.nhs.uk/blog/design-matters/2022/running-a-design-sprint-to-make-things-easier-for-screening-staff?ref=vickyteinaki.com">NHS Digital ran a design sprint</a>. Some of it worked, but—in a mistake that I’ve seen other government departments make—they also realised that they needed more preparation to get specialists and run valuable user research.</p><p>Also in the NHS - <a href="https://digital.nhs.uk/blog/design-matters/2022/overcoming-barriers-to-gp-registration?ref=vickyteinaki.com">Tamara Farrar writes about research into barriers for people registering for a GP</a>. (For example, ‘GP’ is a confusing word for people that expect to hear ‘doctor’).</p><p>Projects by IF has published its <a href="https://medium.com/writing-by-if/introducing-ifs-responsible-technology-by-design-framework-cdb4146fcfc5?ref=vickyteinaki.com">responsible technology by design framework</a>.</p><p>And <a href="https://twitter.com/emmablomkamp/status/1559417601566343168?ref=vickyteinaki.com">Emma Blomkamp has shared a co-design maturity model</a>.</p><p>Per Axbom has also shared <a href="https://axbom.com/elements/?ref=vickyteinaki.com">a framework of digital ethics</a>. (He’s right to call it a discussion chart—I’d say that there’s too much here to make decisions with it but that it’s great as a prompt for conversations).</p><p>After being derided for years, QR codes finally became mainstream in the pandemic. Joe Lamyman explains <a href="https://tetralogical.com/blog/2022/08/08/accessibility-and-qr-codes/?ref=vickyteinaki.com">how to make QR codes accessible</a>.</p><p><a href="https://www.nytimes.com/2022/08/08/travel/air-travel-wheelchair.html?unlocked_article_code=AAAAAAAAAAAAAAAACEIPuomT1JKd6J17Vw1cRCfTTMQmqxCdw_PIxftm3iWka3DFDm4SiPgPCpaN_wDEZLAme8E6wTmfAcBBPbIrT_x7z_UZP1BoT0PghKq4r6k_And_r5OvDCRx1ojRXLs8_HjkYjDheL0vz_jn40-NdWXhC_fAgSdyIhJl9JtnfVD92HRclPjVA6UijIkFqPQnD559TDYKZjDb_KW7TkUjZ6jVK03U-QI0WOpGWDDMndT6670IdQpaClKuX2ooqC9nq4saYIVLSf65ex0we8P-gqETAnhrL-qqAJ43QIvUn9Z6oNbDnNA5Yfhra5bYUFaRzog&amp;smid=url-share&amp;ref=vickyteinaki.com">Flying as a wheelchair user is risky</a>.</p><p>User-centred design is still a job family that people move into from another profession. <a href="https://defradigital.blog.gov.uk/2022/08/11/moving-from-social-media-to-content-design-transferable-skills-and-approaches/?ref=vickyteinaki.com">Emily Ch’ng explains how she moved from social media comms to content design</a> and <a href="https://www.linkedin.com/pulse/finding-your-career-from-anthropology-service-design-amina-o-/?ref=vickyteinaki.com">Amina Omar talks about moving from policy to service design</a>.</p><p>Speaking of moving into UCD - <a href="https://twitter.com/candiwrites/status/1560753461301493761?ref=vickyteinaki.com">Candi Williams is creating a list of free and low cost UCD resources</a> for people to move into the discipline. She’s also crowdfunding scholarships for those who can’t afford even the low cost options.</p><p>And for those in their careers looking for low-cost leadership training, <a href="https://chicagocamps.org/events/2022/leadership-by-design/?ref=vickyteinaki.com">Chicago UX Camps’ Leadership by Design summit</a> is USD25 and also with sponsored options for those who can’t afford even that.</p><p>Meme of the month:</p><blockquote class="twitter-tweet"><a href="https://twitter.com/hondanhon/status/1557511645684834305?ref=vickyteinaki.com"></a></blockquote><p class="embed-notice">[Embedded content — view original on vickyteinaki.com]</p><h2 id="miscellany">Miscellany</h2><p>Most parents I know are simultaneously enchanted by the Aussie kids’ show <em>Bluey</em> and somewhat shamed by the perfect parenting. This LA Times article explains <a href="https://www.latimes.com/entertainment-arts/tv/story/2022-08-08/bluey-season-3-disney-plus-set-visit?ref=vickyteinaki.com">the magic behind </a><em><a href="https://www.latimes.com/entertainment-arts/tv/story/2022-08-08/bluey-season-3-disney-plus-set-visit?ref=vickyteinaki.com">Bluey</a></em> (hint, it includes empowering the animation team).</p><p>My <a href="https://twitter.com/vickytnz/status/1562370417049976832?ref=vickyteinaki.com">online chat with Emirates</a> was going so well…</p><p>What better way to <a href="https://twitter.com/PollyLegend/status/1563491876174323712?ref=vickyteinaki.com">commemorate the creator of the Venn diagram</a> than with a plaque that’s a Venn diagram?</p><p>This month was the Edinburgh Fringe, back in full swing after being cancelled in 2021 and only appearing in limited formate in 2021. I loved <em><a href="https://www.uglybuckettheatre.co.uk/productions/goodgrief?ref=vickyteinaki.com">Good Grief</a></em><a href="https://www.uglybuckettheatre.co.uk/productions/goodgrief?ref=vickyteinaki.com"> by Ugly Bucket</a> (bereavement, but clowning) but wish I’d been able to see <a href="https://twitter.com/comedylopez/status/1555189636800061440?ref=vickyteinaki.com">Spanish comedian Ignacio Lopez (warning: this video is sweary)</a>.</p><p>Also this month commemorates 1 year of me regularly going to London for work. I clocked up <a href="https://twitter.com/vickytnz/status/1557095024910909440?ref=vickyteinaki.com">19 West End show visits and ranked them from worst (not so bad) to best</a>.</p><p>The most wholesome thing you see this month will be <a href="https://twitter.com/genius_dogs/status/1561703987413483522?ref=vickyteinaki.com">dogs going down slides</a>.</p><p>And to lower the tone of this newsletter into near NSFW-territory: once one has heard “Dance Magic Dance” transformed to “crotch magic crotch” one cannot unhear it. Similarly, I did not anticipate Daniel Radcliffe’s career going… well, watch the clip from the TV show <em>Miracle Workers</em> to see that <em>there</em>.</p><p class="embed-notice">[Embedded content — view original on vickyteinaki.com]</p><p class="embed-notice">[Embedded content — view original on vickyteinaki.com]</p><p>Until next time,</p><p>Vicky</p><p>Thanks for reading Vickypedia! Subscribe for free to receive new posts and support my work.</p>
+</div>
+  </div>
+</main>
+<footer class="site-footer">
+  <p>Archived from <a href="https://www.vickyteinaki.com" target="_blank" rel="noopener">vickyteinaki.com</a>
+  &mdash; all writing by Vicky Teinaki</p>
+</footer>
+<script async src="https://scripts.withcabin.com/hello.js"></script>
+</body>
+</html>

@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Praxis and Poetics — Vicky Teinaki</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --color-bg: #ffffff;
+  --color-text: #1a1a1a;
+  --color-secondary: #6b7280;
+  --color-border: #e5e7eb;
+  --color-accent: #4b6285;
+  --color-surface: #f9fafb;
+  --color-tag-blog: #dbeafe;
+  --color-tag-blog-text: #1e40af;
+  --color-tag-news: #fce7f3;
+  --color-tag-news-text: #9d174d;
+  --font-sans: 'Mulish', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
+  --content-width: 720px;
+  --wide-width: 1040px;
+  --radius: 6px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  line-height: 1.75;
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Header ── */
+.site-header {
+  border-bottom: 1px solid var(--color-border);
+  padding: 0 24px;
+  position: sticky;
+  top: 0;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(8px);
+  z-index: 100;
+}
+.site-header-inner {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  gap: 24px;
+}
+.site-title {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-text);
+  text-decoration: none;
+  letter-spacing: -0.015em;
+  flex-shrink: 0;
+}
+.site-title:hover { color: var(--color-accent); }
+
+.site-nav {
+  display: flex;
+  gap: 1.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.site-nav a {
+  color: var(--color-secondary);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.site-nav a:hover, .site-nav a.active { color: var(--color-text); }
+
+/* ── Tag pills ── */
+.tag {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 3px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.tag-blog    { background: var(--color-tag-blog);  color: var(--color-tag-blog-text); }
+.tag-newsletter { background: var(--color-tag-news); color: var(--color-tag-news-text); }
+
+/* ── Back link ── */
+.back-wrap {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 20px 24px 0;
+}
+.back-link {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--color-secondary);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.back-link:hover { color: var(--color-text); }
+
+/* ── Featured image ── */
+.featured-image {
+  max-width: var(--wide-width);
+  margin: 32px auto 0;
+  padding: 0 24px;
+}
+.featured-image img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  display: block;
+}
+
+/* ── Article page ── */
+.article-wrap {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 48px 24px 96px;
+}
+.article-header { margin-bottom: 48px; }
+.article-tag-row { margin-bottom: 14px; }
+.article-title {
+  font-family: var(--font-sans);
+  font-size: clamp(1.9rem, 5vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  margin-bottom: 18px;
+  color: var(--color-text);
+}
+.article-meta {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--color-secondary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.article-meta a {
+  color: var(--color-accent);
+  text-decoration: none;
+  font-size: 0.8rem;
+}
+.article-meta a:hover { text-decoration: underline; }
+
+/* ── Content ── */
+.article-content {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+.article-content > * + * { margin-top: 1.4em; }
+
+.article-content h1,
+.article-content h2,
+.article-content h3,
+.article-content h4,
+.article-content h5,
+.article-content h6 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin-top: 2.2em;
+  margin-bottom: 0.4em;
+  color: var(--color-text);
+}
+.article-content h2 { font-size: 1.5rem; }
+.article-content h3 { font-size: 1.25rem; }
+.article-content h4 { font-size: 1.1rem; }
+
+.article-content a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+}
+.article-content a:hover { color: var(--color-text); }
+
+.article-content blockquote {
+  border-left: 3px solid var(--color-border);
+  padding: 0.25em 0 0.25em 1.25em;
+  color: var(--color-secondary);
+  font-style: italic;
+}
+.article-content blockquote p { margin-top: 0; }
+
+.article-content ul, .article-content ol { padding-left: 1.6em; }
+.article-content li + li { margin-top: 0.35em; }
+
+.article-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  display: block;
+  margin: 1.5em auto;
+}
+.article-content figure { margin: 2em 0; }
+.article-content figcaption {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  text-align: center;
+  margin-top: 0.5em;
+}
+.article-content code {
+  font-family: ui-monospace, 'Courier New', monospace;
+  font-size: 0.875em;
+  background: var(--color-surface);
+  padding: 0.15em 0.4em;
+  border-radius: 3px;
+}
+.article-content pre {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  padding: 1.25rem;
+  border-radius: var(--radius);
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.article-content pre code { background: none; padding: 0; }
+.article-content hr {
+  border: none;
+  border-top: 1px solid var(--color-border);
+  margin: 2.5em 0;
+}
+.article-content table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  font-family: var(--font-sans);
+}
+.article-content th, .article-content td {
+  border: 1px solid var(--color-border);
+  padding: 8px 12px;
+  text-align: left;
+}
+.article-content th { background: var(--color-surface); font-weight: 600; }
+
+/* ── Index hero ── */
+.index-hero {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: 56px 24px 48px;
+  text-align: center;
+}
+.index-hero-name {
+  font-family: var(--font-sans);
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin-bottom: 10px;
+}
+.index-hero-sub {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  color: var(--color-secondary);
+  max-width: 560px;
+  margin: 0 auto 20px;
+  line-height: 1.5;
+}
+.index-hero-counts {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--color-secondary);
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+.index-hero-link {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--color-accent);
+  text-decoration: none;
+}
+.index-hero-link:hover { text-decoration: underline; }
+
+/* ── Filter bar ── */
+.filter-bar {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 20px 24px 0;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-family: var(--font-sans);
+  flex-wrap: wrap;
+}
+.filter-btn {
+  padding: 5px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  background: none;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-secondary);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.filter-btn:hover { border-color: var(--color-accent); color: var(--color-accent); }
+.filter-btn.active { background: var(--color-text); color: #fff; border-color: var(--color-text); }
+
+/* ── Index list ── */
+.index-main {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 40px 24px 96px;
+}
+.year-section { margin-bottom: 48px; }
+.year-section[hidden] { display: none; }
+.year-heading {
+  font-family: var(--font-sans);
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--color-text);
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.year-count {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--color-secondary);
+}
+.post-list { list-style: none; }
+.post-item {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: baseline;
+  gap: 12px 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.post-item:last-child { border-bottom: none; }
+.post-title {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  min-width: 0;
+}
+.post-title a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+.post-title a:hover {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.post-date {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  white-space: nowrap;
+}
+
+/* ── About page ── */
+.about-wrap {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 56px 24px 96px;
+}
+.about-wrap h1 {
+  font-family: var(--font-sans);
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin-bottom: 32px;
+  line-height: 1.2;
+}
+.about-content {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+.about-content > * + * { margin-top: 1.4em; }
+.about-content a { color: var(--color-accent); }
+.about-content a:hover { text-decoration: underline; }
+.about-content p:last-child { font-style: italic; color: var(--color-secondary); }
+
+/* ── Footer ── */
+.site-footer {
+  border-top: 1px solid var(--color-border);
+  padding: 28px 24px;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+}
+.site-footer a { color: var(--color-secondary); }
+.site-footer a:hover { color: var(--color-text); }
+
+/* ── Embedded content notice ── */
+.embed-notice {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  font-style: italic;
+  padding: 8px 12px;
+  border: 1px dashed var(--color-border);
+  border-radius: 4px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+  .site-nav { gap: 1rem; font-size: 0.8rem; }
+  .post-item {
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+  }
+  .post-date { grid-row: 2; grid-column: 1; }
+  .post-item .tag { grid-row: 1; grid-column: 2; }
+}
+
+/* ── Skip link (accessibility) ── */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.skip-link:focus {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  padding: 10px 18px;
+  background: var(--color-text);
+  color: #fff;
+  border-radius: var(--radius);
+  z-index: 9999;
+  text-decoration: none;
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-title" href="../index.html">Vicky Teinaki</a>
+    <nav class="site-nav" aria-label="Site navigation">
+      <a href="../index.html">All posts</a>
+      <a href="../about-vicky.html">About Vicky</a>
+      <a href="../about.html">About this archive</a>
+    </nav>
+  </div>
+</header>
+<div class="back-wrap">
+  <a class="back-link" href="../index.html">&#8592; All posts</a>
+</div>
+
+<div class="featured-image"><img src="../images/4dd50457282310.jpeg" alt="" loading="lazy"></div>
+<main id="main-content" class="article-wrap">
+  <header class="article-header">
+    <div class="article-tag-row"><span class="tag tag-blog">Blog</span></div>
+    <h1 class="article-title">Praxis and Poetics</h1>
+    <div class="article-meta">
+      <time>7 September 2013</time>
+      <span>&middot;</span>
+      <a href="https://www.vickyteinaki.com/blog/praxis-and-poetics-research-design-conference/" target="_blank" rel="noopener">View original &#8599;</a>
+    </div>
+  </header>
+  <div class="article-content">
+<div class="single-content gh-content gh-canvas">
+<!--kg-card-begin: html--><p>This week, designers and researchers from as far flung as Sydney and Melbourne congregated in the <del><a href="http://www.bbc.co.uk/news/uk-politics-23505723?ref=vickyteinaki.com">desolate North East</a></del> beautiful <a href="http://www.balticmill.com/?ref=vickyteinaki.com">Baltic Centre for Contemporary Art</a> for the <a href="http://praxisandpoetics.org/?ref=vickyteinaki.com">Praxis and Poetics conferences.</a></p>
+<blockquote class="twitter-tweet" data-dnt="true" data-width="500">
+<p dir="ltr" lang="en">Newcastle looking stunning at <a href="https://twitter.com/hashtag/praxisandpoetics?src=hash&amp;ref_src=twsrc%5Etfw&amp;ref=vickyteinaki.com">#praxisandpoetics</a> this morning <a href="http://t.co/Kzj3035JFo?ref=vickyteinaki.com">pic.twitter.com/Kzj3035JFo</a></p>
+<p>— Hazel White (@HazeloneWhite) <a href="https://twitter.com/HazeloneWhite/status/375163310712160256?ref_src=twsrc%5Etfw&amp;ref=vickyteinaki.com">September 4, 2013</a></p></blockquote>
+<p><p class="embed-notice">[Embedded content — view original on vickyteinaki.com]</p></p>
+<p>The overall conference was in fact two under one umbrella: the 10th <a href="http://praxisandpoetics.org/dppi/?ref=vickyteinaki.com">Designing Pleasurable Products and Interfaces</a> and the inaugural <a href="http://praxisandpoetics.org/researchthroughdesign/?ref=vickyteinaki.com">Research Through Design</a> Conference. I was student volunteer for the RtD (anyone else have <a href="http://en.wikipedia.org/wiki/Russell_T_Davies?ref=vickyteinaki.com">other</a> <a href="http://en.wikipedia.org/wiki/Ready_to_drink?ref=vickyteinaki.com">associations</a> with those initials?) conference, so saw these talks as well as the combined keynotes. (For a more general discussion and more pictures, check out the <a href="http://storify.com/ileddigital/praxis-and-poetics-2013?ref=vickyteinaki.com">Storify of the event</a> made by closing plenary speakers Jon Rogers and Justin Marshall, or the <a href="https://twitter.com/search?q=%23praxisandpoetics&amp;mode=realtime&amp;ref=vickyteinaki.com">#praxisandpoetics twitter stream</a>—along with the <a href="https://twitter.com/search?q=%23rtd13%20vickytnz&amp;mode=realtime&amp;src=typd&amp;ref=vickyteinaki.com">#rtd13 one I accidentally used for day two</a>).</p>
+<p>The conference was highly design orientated, and this went right down to the related schwag. Including origami badges for the two conferences (DPPI were wise owls, RTD soaring butterflies. Take from that what you will).</p>
+<blockquote class="twitter-tweet" data-dnt="true" data-width="500">
+<p dir="ltr" lang="en"><a href="https://twitter.com/hashtag/praxisandpoetics?src=hash&amp;ref_src=twsrc%5Etfw&amp;ref=vickyteinaki.com">#praxisandpoetics</a> very nice delegates bag 😉 <a href="http://t.co/BcBDguR1ye?ref=vickyteinaki.com">pic.twitter.com/BcBDguR1ye</a></p>
+<p>— Andrea (@risolattecacao) <a href="https://twitter.com/risolattecacao/status/375871407269629952?ref_src=twsrc%5Etfw&amp;ref=vickyteinaki.com">September 6, 2013</a></p></blockquote>
+<p><p class="embed-notice">[Embedded content — view original on vickyteinaki.com]</p></p>
+<blockquote class="twitter-tweet" data-dnt="true" data-width="500">
+<p dir="ltr" lang="en">The butterfly badge effect <a href="https://twitter.com/hashtag/praxisandpoetics?src=hash&amp;ref_src=twsrc%5Etfw&amp;ref=vickyteinaki.com">#praxisandpoetics</a> <a href="http://t.co/mnM7CxXlZQ?ref=vickyteinaki.com">pic.twitter.com/mnM7CxXlZQ</a></p>
+<p>— Vicky Teinaki (@vickytnz) <a href="https://twitter.com/vickytnz/status/374861174459756545?ref_src=twsrc%5Etfw&amp;ref=vickyteinaki.com">September 3, 2013</a></p></blockquote>
+<p><p class="embed-notice">[Embedded content — view original on vickyteinaki.com]</p></p>
+<p>A note on the Research through Design conference: though it’s not obvious from this post (due mainly to my only having shoddy iPhone pictures), there was a related exhibition with the conference, and in the cases where presented papers had physical objects (most of them), the objects were brought through to the conference room and often passed around the audience. This gave a level of designerly awareness arguably absent from a lot of similar conference. (In the case of Jacob Sebastian Bang’s work, he was literally giving them away at the end of the event!)</p>
+<h2><span id="day-one">Day One</span></h2>
+<h3><span id="keynote-patrick-jordan">Keynote: Patrick Jordan</span></h3>
+<p>The conference kicked off on Tuesday night with <em><a href="http://www.patrickwjordan.com/?ref=vickyteinaki.com">Patrick Jordan</a></em> on positive psychology and design (“an academic version of self-help”) with a calmly measured talk packed to the hilt with examples.</p>
+<blockquote><p>change behaviours, not attitudes</p></blockquote>
+<ol>
+<li><strong>Take Responsibility</strong>: it’s too easy to ascribe issues such as bad health choices to not having any any opportunity to change. This is most obvious when it comes to giving up smoking or health related lifestyle changes. However, this also applies in work situations where employees (be they bus drivers sacrificing picking up mobility challenged passengers to call centre workers attempting to collect community debts) have no licence to deviate from the script. Allowing means of discretion (e.g. changing the bus tracking system to note when mobility challenged are picked up, or just making rules not hard and fast) allows workers to be a lot happier and therefore less likely candidates for absenteeism.</li>
+<li><strong>Set Goals</strong>: it’s hard to motivate yourself to just go to the gym… which is why people often have something of an epic journey (running from one end of the British Isles to the other end) with a similarly meaningful story. <a href="http://www.goodgym.org/?ref=vickyteinaki.com">Good Gym</a> capitalises on this need.</li>
+<li><strong>Be Positive</strong>: been to Disneyland? You loved it right? Yet there were lots of lines, weren’t there… this is a careful implementation of the peak experience rule where you can have neutral to negative experiences but effectively forget about them as long as your final experience is really good.</li>
+<li><strong>Persevere Intelligently</strong>: there are apps such as <a href="http://inflow.mobi/?ref=vickyteinaki.com">In Flow</a> that help you track your happiness and see what your happiness or unhappiness triggers are. Of course, that doesn’t help you figure out exactly how to avoid that toxic friend….</li>
+<li><strong>Connect with Others</strong>: apparently the so called creative rooms of Google don’t actually make people more creative… but they attract the best creative people. The <a href="https://en.wikipedia.org/wiki/Men's_Sheds?ref=vickyteinaki.com">Men’s Sheds</a> initiative also attempts to reconnect older men feeling isolated with other men through the act of making things (while women are happy to meet up for the sake of meeting up, men need a goal).</li>
+</ol>
+<blockquote class="twitter-tweet" data-dnt="true" data-width="500">
+<p dir="ltr" lang="en">Rules of success  <a href="https://twitter.com/patrickwjordan?ref_src=twsrc%5Etfw&amp;ref=vickyteinaki.com">@patrickwjordan</a> <a href="https://twitter.com/hashtag/praxisandpoetics?src=hash&amp;ref_src=twsrc%5Etfw&amp;ref=vickyteinaki.com">#praxisandpoetics</a> <a href="http://t.co/jn5fdZx9Fg?ref=vickyteinaki.com">pic.twitter.com/jn5fdZx9Fg</a></p>
+<p>— Vicky Teinaki (@vickytnz) <a href="https://twitter.com/vickytnz/status/374948383716151296?ref_src=twsrc%5Etfw&amp;ref=vickyteinaki.com">September 3, 2013</a></p></blockquote>
+<p><p class="embed-notice">[Embedded content — view original on vickyteinaki.com]</p></p>
+<p>There were a few other interesting facts worth taking note of:</p>
+<ul>
+<li>The most trusted figure for advice is a young woman (perhaps because when we were babies our mothers were young?). Notice that all avatars at present are women?</li>
+<li>Names, language and even colour matters (as anyone who’s read <em><a href="http://en.wikipedia.org/wiki/Nineteen_Eighty-Four?ref=vickyteinaki.com">Nineteen Eighty-Four</a></em> will know). Euphemisms can attempt to forgive brutality (waterboarding rather than torture?). If you’re named Jordan, you’re least likely in the UK to be trusted (perhaps both due to the Middle East and Katie Price). And in a wresting match, <a href="http://www.telegraph.co.uk/news/science/science-news/6097954/Why-teams-in-red-win-more.html?ref=vickyteinaki.com">if you’re wearing red, you have a 2 in 3 chance of winning as opposed to blue</a>.</li>
+</ul>
+<p>Finally, if all that is too much to parse, there are sketchnotes available:</p>
+<blockquote class="twitter-tweet" data-dnt="true" data-width="500">
+<p dir="ltr" lang="en"><a href="https://twitter.com/hashtag/positive?src=hash&amp;ref_src=twsrc%5Etfw&amp;ref=vickyteinaki.com">#positive</a> psychology <a href="https://twitter.com/patrickwjordan?ref_src=twsrc%5Etfw&amp;ref=vickyteinaki.com">@patrickwjordan</a> <a href="https://twitter.com/hashtag/praxisandpoetics?src=hash&amp;ref_src=twsrc%5Etfw&amp;ref=vickyteinaki.com">#praxisandpoetics</a> <a href="http://t.co/7f8LIhSUkb?ref=vickyteinaki.com">pic.twitter.com/7f8LIhSUkb</a></p>
+<p>— Hazel White (@HazeloneWhite) <a href="https://twitter.com/HazeloneWhite/status/375164136251879424?ref_src=twsrc%5Etfw&amp;ref=vickyteinaki.com">September 4, 2013</a></p></blockquote>
+<p><p class="embed-notice">[Embedded content — view original on vickyteinaki.com]</p></p>
+<h2><span id="day-two">Day Two</span></h2>
+<h3><span id="keynote-rachel-wingfield">Keynote: Rachel Wingfield</span></h3>
+<p>The keynote by <a href="http://twitter.com/loopph?ref=vickyteinaki.com"><em>Rachel Wingfield</em></a> explored her (and her partner Mathias Gmachal’s) practice over the last decade through their research consultancy <a href="http://loop.ph/?ref=vickyteinaki.com">Loop.ph</a>.</p>
+<blockquote class="twitter-tweet" data-dnt="true" data-width="500">
+<p dir="ltr" lang="en">Today's <a href="https://twitter.com/hashtag/praxisandpoetics?src=hash&amp;ref_src=twsrc%5Etfw&amp;ref=vickyteinaki.com">#praxisandpoetics</a> <a href="https://twitter.com/hashtag/dppi13?src=hash&amp;ref_src=twsrc%5Etfw&amp;ref=vickyteinaki.com">#dppi13</a> <a href="https://twitter.com/hashtag/rtd13?src=hash&amp;ref_src=twsrc%5Etfw&amp;ref=vickyteinaki.com">#rtd13</a> keynote: Rachel Wingfield <a href="http://t.co/DDC9xofK8a?ref=vickyteinaki.com">pic.twitter.com/DDC9xofK8a</a></p>
+<p>— Vicky Teinaki (@vickytnz) <a href="https://twitter.com/vickytnz/status/375168385421545472?ref_src=twsrc%5Etfw&amp;ref=vickyteinaki.com">September 4, 2013</a></p></blockquote>
+<p><p class="embed-notice">[Embedded content — view original on vickyteinaki.com]</p></p>
+<p> </p>
+<p>Their projects push the limits of both materials (they have done a number of works using the principles of lacing in more technological and architectural settings) and making connections (they worked with Nobel winning scientists who initially “thought we were going to do their curtains and ties” before finding a common interest through structures).</p>
+<p>http://instagram.com/p/d1O-g9q9VX/</p>
+<p>(Also do check out <a href="http://www.richardbanks.com/2013/09/05/rachel-wingfield-keynote-at-research-through-design-2013/?ref=vickyteinaki.com">the blog summary by Richard Banks</a> of the talk).</p>
+<h3><span id="8216viewing8217-ian-gwilt-aysar-ghassanpatrick-macklin-mark-blythejo-briggsjason-wilsher-mills">‘Viewing’: Ian Gwilt, Aysar Ghassan,Patrick Macklin, Mark Blythe/Jo Briggs/Jason Wilsher-Mills</span></h3>
+<p>The first session on Viewing investigated different ways of looking at design research or even the means of understanding art.</p>
+<hr/>
+<p><em>Ian Gwilt</em> introduced the concept of “data-objects”: objects that make data more tangible and understandable. Databronze was made with the simple aim of allowing designers to understand the relationship between age and strength for gripping objects.</p>
+<blockquote><p>The point [with the data object] was to get users to be able to create their own metaphors</p></blockquote>
+<p>They were also interested in whether materiality played a role in how the data was perceived and used both plastic and bronze: as it turned out, bronze was more trusted due to its weight and colour but the (white) plastic seen as potentially more accurate.</p>
+<blockquote class="twitter-tweet" data-dnt="true" data-width="500">
+<p dir="ltr" lang="en">Interesting valences on plastic vs bronze: plastic might be more modern and accurate, but lighter=less so <a href="https://twitter.com/hashtag/rtd13?src=hash&amp;ref_src=twsrc%5Etfw&amp;ref=vickyteinaki.com">#rtd13</a> <a href="http://t.co/KmhiWMN87x?ref=vickyteinaki.com">pic.twitter.com/KmhiWMN87x</a></p>
+<p>— Vicky Teinaki (@vickytnz) <a href="https://twitter.com/vickytnz/status/375190134456860672?ref_src=twsrc%5Etfw&amp;ref=vickyteinaki.com">September 4, 2013</a></p></blockquote>
+<p><p class="embed-notice">[Embedded content — view original on vickyteinaki.com]</p></p>
+<p>He also noted that the preferred objects were either experiential (acted on) or landscape (giving an overview).</p>
+<p>One interesting aspect brought up by the audience was the notion of data as an ongoing changing medium: if data is constantly changing, do objects capture it in a way that might seem more fixed than it actually is?</p>
+<blockquote class="twitter-tweet" data-dnt="true" data-width="500">
+<p dir="ltr" lang="en">Investigating the data models including RP plastic and "be careful, it's heavy" bronze <a href="https://twitter.com/hashtag/rtd13?src=hash&amp;ref_src=twsrc%5Etfw&amp;ref=vickyteinaki.com">#rtd13</a> <a href="http://t.co/v55JNDR1XF?ref=vickyteinaki.com">pic.twitter.com/v55JNDR1XF</a></p>
+<p>— Vicky Teinaki (@vickytnz) <a href="https://twitter.com/vickytnz/status/375189082038468608?ref_src=twsrc%5Etfw&amp;ref=vickyteinaki.com">September 4, 2013</a></p></blockquote>
+<p><p class="embed-notice">[Embedded content — view original on vickyteinaki.com]</p></p>
+<hr/>
+<p><em>Aysar Ghassan</em> transplanted Bauhaus leader Walter Gropius into the modern day world of design thinking via design fiction or more specifically an open letter. “Dear Sir/Madam: Walter Gropius Petitions the League of Design Thinkers” was presented as a means of unpacking the difference between modernism and design thinking, with Ghassan suggesting that the former is about rules and formula while the latter is about holism.</p>
+<blockquote class="twitter-tweet" data-dnt="true" data-width="500">
+<p dir="ltr" lang="en"><a href="https://twitter.com/hashtag/rtd13?src=hash&amp;ref_src=twsrc%5Etfw&amp;ref=vickyteinaki.com">#rtd13</a> Aysar Ghassan reinterpreting Walter Gropius in the age of Design Thinking <a href="http://t.co/u93PIHbeRf?ref=vickyteinaki.com">pic.twitter.com/u93PIHbeRf</a></p>
+<p>— Vicky Teinaki (@vickytnz) <a href="https://twitter.com/vickytnz/status/375192451579138048?ref_src=twsrc%5Etfw&amp;ref=vickyteinaki.com">September 4, 2013</a></p></blockquote>
+<p><p class="embed-notice">[Embedded content — view original on vickyteinaki.com]</p></p>
+<p>Some of the audience questioned whether this was too neat a formula (though arguably there are ‘temples’ of modernism and design thinking that are commonly understood, even if they’re exaggerated). I wonder whether Gropius would in fact be welcomed with open arms by the big-data league of designers.</p>
+<hr/>
+<p><em>Patrick Macklin</em> explored the concept of “HEIMA” (‘home’) in his case study on soundscapes and his native Glasgow.</p>
+<blockquote><p>In the tsunami of design imagery…we should be harnessing other stimuli such as sound</p></blockquote>
+<p>The city was radically changed in the mid-20th century to have a motorway run *through* rather than around it, and so the project attempts to use archival sounds to allow residents to engage in the area’s history. It was pointed out that there have been a number of similar projects—even in Glasgow—and that the key issue is finding appropriate means for residents to engage with it.</p>
+<blockquote class="twitter-tweet" data-dnt="true" data-width="500">
+<p dir="ltr" lang="en">Discussing a city in change and its sonic output (only city in UK where motorway goes through) <a href="https://twitter.com/hashtag/rtd13?src=hash&amp;ref_src=twsrc%5Etfw&amp;ref=vickyteinaki.com">#rtd13</a> <a href="http://t.co/zHltRQdlo9?ref=vickyteinaki.com">pic.twitter.com/zHltRQdlo9</a></p>
+<p>— Vicky Teinaki (@vickytnz) <a href="https://twitter.com/vickytnz/status/375200367257976832?ref_src=twsrc%5Etfw&amp;ref=vickyteinaki.com">September 4, 2013</a></p></blockquote>
+<p><p class="embed-notice">[Embedded content — view original on vickyteinaki.com]</p></p>
+<hr/>
+<p><em>Mark Blythe, Jo Briggs and Jason Wilsher-Mills</em> delved into the world of digital painting in “Blue Jay Weeble: Experiential Approaches to iPad Painting”. When <a href="http://www.telegraph.co.uk/culture/art/art-features/8066839/David-Hockneys-iPad-art.html?ref=vickyteinaki.com">David Hockney makes an image on an iPad</a>, where is the original? How can <a href="http://seditionsart.com/?ref=vickyteinaki.com">s[editions]</a> enforce their supposed digital-only art orders?</p>
+<blockquote class="twitter-tweet" data-dnt="true" data-width="500">
+<p dir="ltr" lang="en">The s[editions] model is they send you an original in JPEG, trust you won't <a href="https://twitter.com/markblythe?ref_src=twsrc%5Etfw&amp;ref=vickyteinaki.com">@markblythe</a> <a href="https://twitter.com/hashtag/rtd13?src=hash&amp;ref_src=twsrc%5Etfw&amp;ref=vickyteinaki.com">#rtd13</a> <a href="http://t.co/AEB3eLCFKp?ref=vickyteinaki.com">pic.twitter.com/AEB3eLCFKp</a></p>
+<p>— Vicky Teinaki (@vickytnz) <a href="https://twitter.com/vickytnz/status/375209514472988672?ref_src=twsrc%5Etfw&amp;ref=vickyteinaki.com">September 4, 2013</a></p></blockquote>
+<p><p class="embed-notice">[Embedded content — view original on vickyteinaki.com]</p></p>
+<p>They note that the one interesting new art form brought in by digital painting is the notion of time and process, and presented the <a href="https://itunes.apple.com/gb/app/repentir-transamerica/id603560368?mt=8&amp;ref=vickyteinaki.com">Repentir app</a>, which <a href="http://www.livescience.com/29101-new-app-reveals-painting-layers.html?ref=vickyteinaki.com">allows you to scrub through the history of a digital work</a>. (This also reminds me of the <a href="http://vimeo.com/4043664?ref=vickyteinaki.com">Hereafter mirror by United Visual Artists</a> that showed further back in time the more you moved … to the set up which mischievously included a chicken!).<br/>
+https://www.youtube.com/watch?v=LtqhxFrjElg<br/>
+Their main point of interest was investigating flickr iPad brush groups “which are mostly pictures of Wolverine” but introduced them to the work of <a href="http://www.bluejaywaydigitalarts.co.uk/?ref=vickyteinaki.com">Jason Wilsher-Mills (aka Blue Jay Weeble)</a>. Wilsher-Mills’ <a href="http://www.bluejaywaydigitalarts.co.uk/about-us.php?ref=vickyteinaki.com">story is fascinating in its own right, and his struggle with ongoing illness is combined with his immersion in Scottish art history to create a distinctive style</a>. However, what is of particular interest here is how he experiments with the medium of iPad painting (which was also demoed the day before the keynote). He has noted the way it enables him to make dramatic changes to his work (including resizing and going beyond the canvas). Of course, the issues with such work is the one on every artist’s lips: how do you make money? To this end, the team are doing research into Kickstarter and how successful campaigns work so as to see how they can launch a fundraising project for him. (Someone pointed out that postcard printers and 3D print shops much love Kickstarter due to all the small scale objects used as funding incentives). I actually believe that this research could end up being far more visible than the existing work if it succeeds, given the amount of media attention on Kickstarter and its failures as well as successes.</p>
+<h3><span id="8216meaning8217-zoe-sadokierskidebi-ashenden-rachele-riley">‘Meaning’: Zoë Sadokierski, Debi Ashenden, Rachele Riley</span></h3>
+<p><em>Zoë Sadokierski</em> from the University of Sydney presented “The Book Spotter’s Guide to Avian Titled Literature”. As a professional graphic designer (specialising in book covers), she’s had to struggle navigating the gap between design practice and research (a wider discussion pointed out that often the designed artefacts in regards to design research are pretty disappointing). A project beginning with temporary graphic treatments for an area being upgraded turned into a full taxonomy, namely types of birds. (As it turns out, Sadokierski is something of an animal fanatic, admitting that she’s done shows on giraffes as well). Later taxonomies included positive and negatively named birds (you know when you’re getting to works like Satan that you’ve hit gold) as well as erotically named birds as referenced against a particular reference book. (There was notable disappointment in the audience when Sadokierski rushed over this section!)</p>
+<p>More broadly Zadokierski noted their use of data mining:</p>
+<blockquote class="twitter-tweet" data-dnt="true" data-width="500">
+<p dir="ltr" lang="en">Investigating taxonomies of  names and showing graphically <a href="https://twitter.com/hashtag/rtd13?src=hash&amp;ref_src=twsrc%5Etfw&amp;ref=vickyteinaki.com">#rtd13</a> <a href="http://t.co/hpXX1iBlR2?ref=vickyteinaki.com">pic.twitter.com/hpXX1iBlR2</a></p>
+<p>— Vicky Teinaki (@vickytnz) <a href="https://twitter.com/vickytnz/status/375231044154191872?ref_src=twsrc%5Etfw&amp;ref=vickyteinaki.com">September 4, 2013</a></p></blockquote>
+<p><p class="embed-notice">[Embedded content — view original on vickyteinaki.com]</p></p>
+<p>She suggested that the difference between the playing around in design and rigor of research comes down to the documenting. To this end, the research was shown in a two-way book: one way showing the process in a designer’s narrative, the other in a more critical research stance.</p>
+<p>[EDIT: I came across a similar article <a href="http://observatory.designobserver.com/feature/birds-of-a-feather/37951/?ref=vickyteinaki.com">relating to the power of taxonomies and the curated artifact on Design Observer</a>]</p>
+<hr/>
+<p><em>Debi Ashenden</em> presented “‘IT Fauna’ and ‘Crime Pays’: Using Critical Design to Envision Cyber Security Futures”. As the client in the research team, her being able to explain it was a good acid test of the work! As part of a wider initiative investigating how the cloud could be used in cyber security, they created ‘IT fauna representing various cyber security concepts as a means of counteracting how non-specialists are unable to participate in discussions due to the specialised language.</p>
+<blockquote class="twitter-tweet" data-dnt="true" data-width="500">
+<p dir="ltr" lang="en">More examples of IT fauna. Useful as ways of making language more neutral <a href="https://twitter.com/hashtag/rtd13?src=hash&amp;ref_src=twsrc%5Etfw&amp;ref=vickyteinaki.com">#rtd13</a> <a href="http://t.co/7fPf6D9boR?ref=vickyteinaki.com">pic.twitter.com/7fPf6D9boR</a></p>
+<p>— Vicky Teinaki (@vickytnz) <a href="https://twitter.com/vickytnz/status/375237328987377665?ref_src=twsrc%5Etfw&amp;ref=vickyteinaki.com">September 4, 2013</a></p></blockquote>
+<p><p class="embed-notice">[Embedded content — view original on vickyteinaki.com]</p></p>
+<hr/>
+<p><em>Rachele Riley</em> went beyond whether the truth is out there to the history we forget in “The Evolution of Silence”. <a href="http://www.evolution-of-silence.net/?ref=vickyteinaki.com">Her work</a> is investigating the decades of nuclear testing that went on in the Nevada desert, and through it the changing opinions of nuclear testing (from people writing in asking to be volunteers for testing to the later reports of radiation related illness). As she isn’t allowed to make recordings on the actual site, she has to use a combination of human documentation (sketching) and collecting others (asking for freedom of information from the government and finding ephemera).</p>
+<blockquote class="twitter-tweet" data-dnt="true" data-width="500">
+<p dir="ltr" lang="en">Mannequins before and after nuclear testing in the 50s <a href="https://twitter.com/hashtag/rtd13?src=hash&amp;ref_src=twsrc%5Etfw&amp;ref=vickyteinaki.com">#rtd13</a> <a href="http://t.co/1AUnvYBTIe?ref=vickyteinaki.com">pic.twitter.com/1AUnvYBTIe</a></p>
+<p>— Vicky Teinaki (@vickytnz) <a href="https://twitter.com/vickytnz/status/375242635629187072?ref_src=twsrc%5Etfw&amp;ref=vickyteinaki.com">September 4, 2013</a></p></blockquote>
+<p><p class="embed-notice">[Embedded content — view original on vickyteinaki.com]</p><br/>
+Right now it’s just her research but she’s hoping to get stories from others given that time may be running out for them.</p>
+<h3><span id="8216being8217-sarah-morehead-eunjeong-jeonanne-marie-kirkbride">‘Being’: Sarah Morehead, Eunjeong Jeon, Anne-Marie Kirkbride</span></h3>
+<p>This session (which I chaired, hope people enjoyed it!) questioned common understandings of the body and the ‘standard’ body.</p>
+<hr/>
+<p><em>Sarah Morehead</em> talked about reinterpreting wool for evening wear in Poetics of Play; Touch and Movement in Garment Design with Sheepskin, Silk and Lace. She is interested in how materials can influence and engage the wearer. After investigating the role of material and posture in physiotherapy situations, she started exploring how she could use wool both for a sense of reassuring self-touch (sleeves etc) and to change posture (necklines and covering). I was interested in how she was also attempting to find ways to communicate what she does as a kinesthetic learner.</p>
+<blockquote class="twitter-tweet" data-dnt="true" data-width="500">
+<p dir="ltr" lang="en">Investigating sheepskin and the somatic experience through Polayni and Schusterman <a href="https://twitter.com/hashtag/rtd13?src=hash&amp;ref_src=twsrc%5Etfw&amp;ref=vickyteinaki.com">#rtd13</a> <a href="http://t.co/ktexhyea7e?ref=vickyteinaki.com">pic.twitter.com/ktexhyea7e</a></p>
+<p>— Vicky Teinaki (@vickytnz) <a href="https://twitter.com/vickytnz/status/375266074251374593?ref_src=twsrc%5Etfw&amp;ref=vickyteinaki.com">September 4, 2013</a></p></blockquote>
+<p><p class="embed-notice">[Embedded content — view original on vickyteinaki.com]</p></p>
+<hr/>
+<p><em>Eunjeong Jeon’s</em> “Touch Me, Feel Me, Play with Me” similarly played with materiality and its bodily effect on the wearer. She investigated how a felt fabric could be manipulated into a form so as to give back support.</p>
+<blockquote class="twitter-tweet" data-dnt="true" data-width="500">
+<p dir="ltr" lang="en">More beautiful objects <a href="https://twitter.com/hashtag/rtd13?src=hash&amp;ref_src=twsrc%5Etfw&amp;ref=vickyteinaki.com">#rtd13</a> <a href="http://t.co/iWG2JuCh5s?ref=vickyteinaki.com">pic.twitter.com/iWG2JuCh5s</a></p>
+<p>— Vicky Teinaki (@vickytnz) <a href="https://twitter.com/vickytnz/status/375270356182769665?ref_src=twsrc%5Etfw&amp;ref=vickyteinaki.com">September 4, 2013</a></p></blockquote>
+<p><p class="embed-notice">[Embedded content — view original on vickyteinaki.com]</p></p>
+<hr/>
+<p><em>Ann Marie Kirkbride</em> investigated fashion illustration beyond the catwalk in “Illustrating Fashion’s Invisible Woman”.</p>
+<blockquote class="twitter-tweet" data-dnt="true" data-width="500">
+<p dir="ltr" lang="en"><a href="https://twitter.com/hashtag/rtd2013?src=hash&amp;ref_src=twsrc%5Etfw&amp;ref=vickyteinaki.com">#rtd2013</a> final talk of the day on fashion illustration for older women <a href="http://t.co/byOO5ZSnJr?ref=vickyteinaki.com">pic.twitter.com/byOO5ZSnJr</a></p>
+<p>— Vicky Teinaki (@vickytnz) <a href="https://twitter.com/vickytnz/status/375275566913441792?ref_src=twsrc%5Etfw&amp;ref=vickyteinaki.com">September 4, 2013</a></p></blockquote>
+<p><p class="embed-notice">[Embedded content — view original on vickyteinaki.com]</p></p>
+<p>Cognisant both of the spoken and unspoken standards in fashion (her students are more shocked by a picture of Julia Roberts’ armpit hair than Japanese footbinding practices) and the gap between the ideals and actual buyers of fashion, she sought to investigate how depicting an older female (the fashion buyer with more discretional income, but all but ignored by the fashion world) would differ in terms of being depicted from the standard teen woman. In her search for an older female muse, she found that she was more successful with a fashion confident female muse than an ‘elegant’ one. While she did have to be aware of some age-related considerations (the model’s stamina for standing and not making them look tired) her muses <a href="http://www.oldladiesrebellion.com/?ref=vickyteinaki.com">weren’t concerned about looking young or wrinkled</a> (as one stated “I’ve worked hard for these wrinkles”).</p>
+<h2><span id="day-three">Day Three</span></h2>
+<p>Intermission: as this day went straight into talks, I think this is good point to make a note of the food. Newcastle is renowned for the bacon buttie (the pasty franchise Greggs originated here!) and the Baltic served up a sophisticated version of this “traditional” dish.</p>
+<blockquote class="twitter-tweet" data-dnt="true" data-width="500">
+<p dir="ltr" lang="en">Conf breakfast, Geordie style (yes that is a bacon buttie) <a href="https://twitter.com/hashtag/praxisandpoetics?src=hash&amp;ref_src=twsrc%5Etfw&amp;ref=vickyteinaki.com">#praxisandpoetics</a> <a href="https://twitter.com/hashtag/dppi13?src=hash&amp;ref_src=twsrc%5Etfw&amp;ref=vickyteinaki.com">#dppi13</a> <a href="https://twitter.com/hashtag/rtd13?src=hash&amp;ref_src=twsrc%5Etfw&amp;ref=vickyteinaki.com">#rtd13</a> <a href="http://t.co/o4GfoeAaA4?ref=vickyteinaki.com">pic.twitter.com/o4GfoeAaA4</a></p>
+<p>— Vicky Teinaki (@vickytnz) <a href="https://twitter.com/vickytnz/status/375156540409257984?ref_src=twsrc%5Etfw&amp;ref=vickyteinaki.com">September 4, 2013</a></p></blockquote>
+<p><p class="embed-notice">[Embedded content — view original on vickyteinaki.com]</p></p>
+<h3><span id="8216doing8217-sofie-beierjacob-sebastian-bang-david-o8217leary">‘Doing’: Sofie Beier, Jacob Sebastian Bang, David O’Leary</span></h3>
+<p>While the work in this section ranged from typography to architecture to industrial design, they all investigated notions of creativity through mastery and slowness.</p>
+<p><em><a href="http://twitter.com/skrifftypo?ref=vickyteinaki.com">Sofie Beier’s</a></em> “Legibility Investigation: Towards Controlling Typeface Variables” pointed at how psychologists investigating typefaces often miss the nuances of type design and make comparisons without understanding underlying context (e.g. there’s no point in saying Georgia is more legible than Helvetica without being able to say why).</p>
+<blockquote class="twitter-tweet" data-dnt="true" data-width="500">
+<p dir="ltr" lang="en">@skrifttypo <a href="https://twitter.com/hashtag/praxisandpoetics?src=hash&amp;ref_src=twsrc%5Etfw&amp;ref=vickyteinaki.com">#praxisandpoetics</a> on testing methods for legibility <a href="http://t.co/rCkBQaknie?ref=vickyteinaki.com">pic.twitter.com/rCkBQaknie</a></p>
+<p>— Vicky Teinaki (@vickytnz) <a href="https://twitter.com/vickytnz/status/375531487803617280?ref_src=twsrc%5Etfw&amp;ref=vickyteinaki.com">September 5, 2013</a></p></blockquote>
+<p><p class="embed-notice">[Embedded content — view original on vickyteinaki.com]</p></p>
+<blockquote class="twitter-tweet" data-dnt="true" data-width="500">
+<p dir="ltr" lang="en"><a href="https://twitter.com/hashtag/praxisandpoetics?src=hash&amp;ref_src=twsrc%5Etfw&amp;ref=vickyteinaki.com">#praxisandpoetics</a> @skrifttypo tests for visual impairment: comparing apples and oranges <a href="http://t.co/zR7WFyazTJ?ref=vickyteinaki.com">pic.twitter.com/zR7WFyazTJ</a></p>
+<p>— Vicky Teinaki (@vickytnz) <a href="https://twitter.com/vickytnz/status/375532628792717312?ref_src=twsrc%5Etfw&amp;ref=vickyteinaki.com">September 5, 2013</a></p></blockquote>
+<p><p class="embed-notice">[Embedded content — view original on vickyteinaki.com]</p></p>
+<p>Inspired by Frutiger’s letterform matrix, she combined together a number of typefaces for a ‘generic’ shape, then used her professional judgement to make this typeface work as a proper letter set.</p>
+<hr/>
+<p><em>Jacob Sebastian Bang’s</em> “Work in Progress” is about exercises in repetition and replication. He and his students make hundreds and <a href="http://www.karch.dk/dk/Menu/Om+skolen/Arrangementer/1001+Model?ref=vickyteinaki.com">even thousands</a> of prototypes in plaster and then transform them either physically (cutting up and reconfiguring) or through representations (drawing on x-rays).</p>
+<blockquote class="twitter-tweet" data-dnt="true" data-width="500">
+<p dir="ltr" lang="en"><a href="https://twitter.com/hashtag/praxisandpoetics?src=hash&amp;ref_src=twsrc%5Etfw&amp;ref=vickyteinaki.com">#praxisandpoetics</a> the models <a href="http://t.co/A4gCjt8XSd?ref=vickyteinaki.com">pic.twitter.com/A4gCjt8XSd</a></p>
+<p>— Vicky Teinaki (@vickytnz) <a href="https://twitter.com/vickytnz/status/375537739086565376?ref_src=twsrc%5Etfw&amp;ref=vickyteinaki.com">September 5, 2013</a></p></blockquote>
+<p><p class="embed-notice">[Embedded content — view original on vickyteinaki.com]</p></p>
+<hr/>
+<p><em>David O’Leary’s</em> “The Tao of SolidWorks” is a work in progress which he described during the talk as an investigating of how mastery of Solidworks can make designers more creative, but was challenged by the audience as potentially being part of a wider narrative about digital craftsmanship.</p>
+<blockquote class="twitter-tweet" data-dnt="true" data-width="500">
+<p dir="ltr" lang="en"><a href="https://twitter.com/hashtag/praxisandpoetics?src=hash&amp;ref_src=twsrc%5Etfw&amp;ref=vickyteinaki.com">#praxisandpoetics</a> the good things about a design conf is when toys are used for analogies <a href="http://t.co/q0uNQ0DnIM?ref=vickyteinaki.com">pic.twitter.com/q0uNQ0DnIM</a></p>
+<p>— Vicky Teinaki (@vickytnz) <a href="https://twitter.com/vickytnz/status/375542790865682433?ref_src=twsrc%5Etfw&amp;ref=vickyteinaki.com">September 5, 2013</a></p></blockquote>
+<p><p class="embed-notice">[Embedded content — view original on vickyteinaki.com]</p></p>
+<blockquote class="twitter-tweet" data-dnt="true" data-width="500">
+<p dir="ltr" lang="en">Solidworks live demo <a href="https://twitter.com/hashtag/praxisandpoetics?src=hash&amp;ref_src=twsrc%5Etfw&amp;ref=vickyteinaki.com">#praxisandpoetics</a> <a href="http://t.co/7l4qlo9InE?ref=vickyteinaki.com">pic.twitter.com/7l4qlo9InE</a></p>
+<p>— Vicky Teinaki (@vickytnz) <a href="https://twitter.com/vickytnz/status/375543417024958464?ref_src=twsrc%5Etfw&amp;ref=vickyteinaki.com">September 5, 2013</a></p></blockquote>
+<p><p class="embed-notice">[Embedded content — view original on vickyteinaki.com]</p></p>
+<blockquote class="twitter-tweet" data-dnt="true" data-width="500">
+<p dir="ltr" lang="en"><a href="https://twitter.com/hashtag/praxisandpoetics?src=hash&amp;ref_src=twsrc%5Etfw&amp;ref=vickyteinaki.com">#praxisandpoetics</a> in defense of the digital craftsperson <a href="http://t.co/TPyNxiz5vC?ref=vickyteinaki.com">pic.twitter.com/TPyNxiz5vC</a></p>
+<p>— Vicky Teinaki (@vickytnz) <a href="https://twitter.com/vickytnz/status/375544955302707201?ref_src=twsrc%5Etfw&amp;ref=vickyteinaki.com">September 5, 2013</a></p></blockquote>
+<p><p class="embed-notice">[Embedded content — view original on vickyteinaki.com]</p></p>
+<h3><span id="8216being8217-hazel-white-matt-coombes-winnie-ha">‘Being’: Hazel White, Matt Coombes, Winnie Ha</span></h3>
+<p><a href="http://twitter.com/hazelonewhite?ref=vickyteinaki.com"><em>Hazel White’s</em></a> “Fabric Fobs and Family Ties” looked at how craft could be used in ways to engage communities that are disadvantaged in some way regarding technology. They created boxes of ‘smart cushions’ that loaded images, meaning that people in a care home could engage with content from their families without needing to understand how to use a PC.</p>
+<blockquote class="twitter-tweet" data-dnt="true" data-width="500">
+<p dir="ltr" lang="en">Tagged pincushions &amp; fairisle knitting, show grandparents images of their grandkids on mainland <a href="https://twitter.com/hashtag/PraxisandPoetics?src=hash&amp;ref_src=twsrc%5Etfw&amp;ref=vickyteinaki.com">#PraxisandPoetics</a> <a href="http://t.co/Nh0u3vy66E?ref=vickyteinaki.com">pic.twitter.com/Nh0u3vy66E</a></p>
+<p>— MoveLab (@movelabncl) <a href="https://twitter.com/movelabncl/status/375590799318454272?ref_src=twsrc%5Etfw&amp;ref=vickyteinaki.com">September 5, 2013</a></p></blockquote>
+<p><p class="embed-notice">[Embedded content — view original on vickyteinaki.com]</p></p>
+<p>Similarly, they found techniques to allow children with autism to communicate their feelings.</p>
+<blockquote class="twitter-tweet" data-dnt="true" data-width="500">
+<p dir="ltr" lang="en">Families didn't want to put stories on existing sites like Facebook, needed to be bespoke network <a href="https://twitter.com/hashtag/PraxisandPoetics?src=hash&amp;ref_src=twsrc%5Etfw&amp;ref=vickyteinaki.com">#PraxisandPoetics</a> <a href="http://t.co/jTC3qHZGNz?ref=vickyteinaki.com">pic.twitter.com/jTC3qHZGNz</a></p>
+<p>— MoveLab (@movelabncl) <a href="https://twitter.com/movelabncl/status/375592262585319424?ref_src=twsrc%5Etfw&amp;ref=vickyteinaki.com">September 5, 2013</a></p></blockquote>
+<p><p class="embed-notice">[Embedded content — view original on vickyteinaki.com]</p></p>
+<hr/>
+<p><a href="http://twitter.com/contradictory1?ref=vickyteinaki.com"><em>Matt Coombes</em></a>‘ “Empathy and the Individual” discussed his <a href="http://grievingdesign.wordpress.com/?ref=vickyteinaki.com">“non therapeutic tools of grieving”</a> (he admits that with hindsight they could be called ‘therapeutic’ tools as it doesn’t necessarily mean ‘therapy’, which was what he was trying to avoid). He based the tools on his own experience—such as crying a single tear at a funeral and from that concept creating the Tear Catcher—and crazy examples from the users (“people I know and who trust me”) using (having an emotional phone call and crying), misusing (choosing the most difficult tear catcher bottle) and then questioning (attempting to get the tears in the jar with a pin and then realising how bizarre the entire setup was) the entire concept.</p>
+<p>More generally, Coombes is exploring empathy: “when you view people as individuals it’s easier to have empathy with them”. He’s aware of the fine line between empathy and sympathy (it’s easy but not good to lapse into the latter), and is investigating how concepts of improv may help with such things. (He even got the audience to—gasp!—touch each other in a live human demo of co-experience through mirroring.)</p>
+<p>Of course, these stories weren’t in the paper. This was picked up on in the discussion: how should we as designers capture these insights and stories (particularly for PhD research) even if they don’t seem valid for papers? Zoë Sadokierski suggested that perhaps blogs are a way to document and make visible these seemingly superficial or anecdotal bits of evidence.</p>
+<hr/>
+<p><em>Winnie Ha’s</em> “Writing Practice as Contemporary Practice: Experience, Imagination, Knowledge” work is attempting to bring performativity into fashion, particularly what writing happens when there is no clothes involved. In terms of performativity and clothing, Margaret Attwood’s “The Handmaid’s Tale” was brought up as a useful analogy. The discussion evolved to a wider one on writing in doctoral research, and how designers sometimes bring naïvity/bravery to their writing through writing various voices, with useful examples brought up by the audience including N. Katherine Hayles’ <a href="http://www.amazon.com/Writing-Machines-Mediaworks-Pamphlets-Katherine/dp/0262582155?tag=rv3xay7gkrpf2tw2pifrsgkr-20&amp;ref=vickyteinaki.com">‘Writing Machines’</a> and Queneau’s <a href="https://en.wikipedia.org/wiki/Exercises_in_Style?ref=vickyteinaki.com">‘Exercises in Style”</a></p>
+<p>I also liked the comment from designer (and accomplished playwright!) Louise Taylor in response to Ha’s comment that “I don’t describe myself as a writer as I’m not very good at it and it’s not natural to me!”:</p>
+<blockquote class="twitter-tweet" data-dnt="true" data-width="500">
+<p dir="ltr" lang="en">(As writer can say with confidence, fear of labelling yourself as a writer is clear sign of being a writer!) <a href="https://twitter.com/hashtag/PraxisandPoetics?src=hash&amp;ref_src=twsrc%5Etfw&amp;ref=vickyteinaki.com">#PraxisandPoetics</a></p>
+<p>— MoveLab (@movelabncl) <a href="https://twitter.com/movelabncl/status/375608649194168320?ref_src=twsrc%5Etfw&amp;ref=vickyteinaki.com">September 5, 2013</a></p></blockquote>
+<p><p class="embed-notice">[Embedded content — view original on vickyteinaki.com]</p></p>
+<h3><span id="8216doing8217-hugo-glober-kerry-walton-phil-luscombe">‘Doing’: Hugo Glober, Kerry Walton, Phil Luscombe</span></h3>
+<p>The final session of the day I saw questioned various forms of the status quo. Tim Ingold was referenced a lot throughout the presentations!</p>
+<p><em>Hugo Glover’s</em> “The 4th Wall Project: A Creative Exploration of 3D-Stereoscopic Viewing and Animation” was similar <a href="http://blog.vickyteinaki.com/interaction-tyneside-periodically-transitioning-families-and-designing-stereoscope/?ref=vickyteinaki.com" title="Interaction Tyneside: Periodically Transitioning Families and Designing in Stereoscope">to the discussion that he did last year for the Interaction Tyneside meetup which I covered at the time</a>. He’s investigating how to bring the concepts of stereoscoping viewing (i.e. those old Victorian penny machines showing a 3D image) into the world of computers.</p>
+<hr/>
+<p>In “Exploring the Relationship between Textiles and Drawing”, <em>Kerry Walton</em> attempted to learn how to sketch through weaving. In short: it’s hard! Most of the work is hidden (like drawing on a roll) and sometimes the back is more interesting. Still, taking references <a href="http://www.amazon.co.uk/Dirtying-Paper-Delicately-Inaugral-Lecture/dp/1870540190?ref=vickyteinaki.com">from Farthing</a> and <a href="http://www.amazon.co.uk/Hyperdrawing-Beyond-Lines-Contemporary-Art/dp/1780762542?ref=vickyteinaki.com">Marshall et al,</a> she’s found that sketching in textiles does force creativity and new ideas in a way that she’s keen to fold back into her practice.</p>
+<hr/>
+<p><em>Phil Luscombe’s</em> “Moving Target: The Modification of Intent when Making a Pair of Scissors” questions whether Pye’s separation of <a href="http://www.amazon.co.uk/Nature-Aesthetics-Design-David-Pye/dp/0713652861/ref=sr_1_1?s=books&amp;ie=UTF8&amp;qid=1378496786&amp;sr=1-1&amp;keywords=pye+design&amp;ref=vickyteinaki.com">design</a> (proposes) and <a href="http://www.amazon.co.uk/Nature-Art-Workmanship-Design-Handbooks/dp/1871569761/ref=sr_1_4?s=books&amp;ie=UTF8&amp;qid=1378496786&amp;sr=1-4&amp;keywords=pye+design&amp;ref=vickyteinaki.com">workmanship</a> (desposes) and the related 1 to 1 translation of idea to construction. Along with <a href="http://www.amazon.co.uk/Being-Alive-Movement-Knowledge-Description/dp/0415576849?ref=vickyteinaki.com">Ingold</a>, <a href="http://www.amazon.co.uk/Cognition-Tool-Use-Computational-Perspectives/dp/0521056489?ref=vickyteinaki.com">Keller and Keller</a>, and <a href="http://www.amazon.co.uk/Philosophy-Material-Culture-Routledge-Contemporary/dp/0415623081?ref=vickyteinaki.com">Preston</a>, he is attempting to find an account of ‘good workmanship’ that acknowledges the improvisation that happens.</p>
+<blockquote><p>Good workmanship is the skillful navigation of resistance thoughout the creation of a thing.</p></blockquote>
+<blockquote class="twitter-tweet" data-dnt="true" data-width="500">
+<p dir="ltr" lang="en">Map of resistance <a href="https://twitter.com/hashtag/praxisandpoetics?src=hash&amp;ref_src=twsrc%5Etfw&amp;ref=vickyteinaki.com">#praxisandpoetics</a> <a href="http://t.co/5NUftFO9Ya?ref=vickyteinaki.com">pic.twitter.com/5NUftFO9Ya</a></p>
+<p>— Vicky Teinaki (@vickytnz) <a href="https://twitter.com/vickytnz/status/375640108256337921?ref_src=twsrc%5Etfw&amp;ref=vickyteinaki.com">September 5, 2013</a></p></blockquote>
+<p><p class="embed-notice">[Embedded content — view original on vickyteinaki.com]</p></p>
+<p>He identified 8 types of resistance (“as well as the big ones of time and cost”):</p>
+<ol>
+<li>communication,</li>
+<li>information availability</li>
+<li>material availability</li>
+<li>technological availability</li>
+<li>manual dexterity</li>
+<li>material recalcitrance</li>
+<li>dumb machines</li>
+<li>function</li>
+</ol>
+<hr/>
+<h3><span id="keynote-justin-marshall-and-jon-rogers">Keynote: Justin Marshall and Jon Rogers</span></h3>
+<p>The final keynote by, according to organiser Jayne Wallace “the short messy hairiness of Justin Marshall and Jon Rogers” (I’ll leave you to look on twitter to find the context for that!) brought together themes from the conference. Again, they’re noted <a href="http://storify.com/ileddigital/praxis-and-poetics-2013?ref=vickyteinaki.com">in the storify</a> so to avoid a strange sense of online recursion it’s better to see the original. More generally, they discussed the future of technology beyond the happy-clappy news of 3D prototyping.</p>
+<p> </p>
+<!--kg-card-end: html-->
+</div>
+  </div>
+</main>
+<footer class="site-footer">
+  <p>Archived from <a href="https://www.vickyteinaki.com" target="_blank" rel="noopener">vickyteinaki.com</a>
+  &mdash; all writing by Vicky Teinaki</p>
+</footer>
+<script async src="https://scripts.withcabin.com/hello.js"></script>
+</body>
+</html>

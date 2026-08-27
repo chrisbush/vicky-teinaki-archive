@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design pattern histories — Vicky Teinaki</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --color-bg: #ffffff;
+  --color-text: #1a1a1a;
+  --color-secondary: #6b7280;
+  --color-border: #e5e7eb;
+  --color-accent: #4b6285;
+  --color-surface: #f9fafb;
+  --color-tag-blog: #dbeafe;
+  --color-tag-blog-text: #1e40af;
+  --color-tag-news: #fce7f3;
+  --color-tag-news-text: #9d174d;
+  --font-sans: 'Mulish', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
+  --content-width: 720px;
+  --wide-width: 1040px;
+  --radius: 6px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  line-height: 1.75;
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Header ── */
+.site-header {
+  border-bottom: 1px solid var(--color-border);
+  padding: 0 24px;
+  position: sticky;
+  top: 0;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(8px);
+  z-index: 100;
+}
+.site-header-inner {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  gap: 24px;
+}
+.site-title {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-text);
+  text-decoration: none;
+  letter-spacing: -0.015em;
+  flex-shrink: 0;
+}
+.site-title:hover { color: var(--color-accent); }
+
+.site-nav {
+  display: flex;
+  gap: 1.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.site-nav a {
+  color: var(--color-secondary);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.site-nav a:hover, .site-nav a.active { color: var(--color-text); }
+
+/* ── Tag pills ── */
+.tag {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 3px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.tag-blog    { background: var(--color-tag-blog);  color: var(--color-tag-blog-text); }
+.tag-newsletter { background: var(--color-tag-news); color: var(--color-tag-news-text); }
+
+/* ── Back link ── */
+.back-wrap {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 20px 24px 0;
+}
+.back-link {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--color-secondary);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.back-link:hover { color: var(--color-text); }
+
+/* ── Featured image ── */
+.featured-image {
+  max-width: var(--wide-width);
+  margin: 32px auto 0;
+  padding: 0 24px;
+}
+.featured-image img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  display: block;
+}
+
+/* ── Article page ── */
+.article-wrap {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 48px 24px 96px;
+}
+.article-header { margin-bottom: 48px; }
+.article-tag-row { margin-bottom: 14px; }
+.article-title {
+  font-family: var(--font-sans);
+  font-size: clamp(1.9rem, 5vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  margin-bottom: 18px;
+  color: var(--color-text);
+}
+.article-meta {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--color-secondary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.article-meta a {
+  color: var(--color-accent);
+  text-decoration: none;
+  font-size: 0.8rem;
+}
+.article-meta a:hover { text-decoration: underline; }
+
+/* ── Content ── */
+.article-content {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+.article-content > * + * { margin-top: 1.4em; }
+
+.article-content h1,
+.article-content h2,
+.article-content h3,
+.article-content h4,
+.article-content h5,
+.article-content h6 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin-top: 2.2em;
+  margin-bottom: 0.4em;
+  color: var(--color-text);
+}
+.article-content h2 { font-size: 1.5rem; }
+.article-content h3 { font-size: 1.25rem; }
+.article-content h4 { font-size: 1.1rem; }
+
+.article-content a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+}
+.article-content a:hover { color: var(--color-text); }
+
+.article-content blockquote {
+  border-left: 3px solid var(--color-border);
+  padding: 0.25em 0 0.25em 1.25em;
+  color: var(--color-secondary);
+  font-style: italic;
+}
+.article-content blockquote p { margin-top: 0; }
+
+.article-content ul, .article-content ol { padding-left: 1.6em; }
+.article-content li + li { margin-top: 0.35em; }
+
+.article-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  display: block;
+  margin: 1.5em auto;
+}
+.article-content figure { margin: 2em 0; }
+.article-content figcaption {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  text-align: center;
+  margin-top: 0.5em;
+}
+.article-content code {
+  font-family: ui-monospace, 'Courier New', monospace;
+  font-size: 0.875em;
+  background: var(--color-surface);
+  padding: 0.15em 0.4em;
+  border-radius: 3px;
+}
+.article-content pre {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  padding: 1.25rem;
+  border-radius: var(--radius);
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.article-content pre code { background: none; padding: 0; }
+.article-content hr {
+  border: none;
+  border-top: 1px solid var(--color-border);
+  margin: 2.5em 0;
+}
+.article-content table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  font-family: var(--font-sans);
+}
+.article-content th, .article-content td {
+  border: 1px solid var(--color-border);
+  padding: 8px 12px;
+  text-align: left;
+}
+.article-content th { background: var(--color-surface); font-weight: 600; }
+
+/* ── Index hero ── */
+.index-hero {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: 56px 24px 48px;
+  text-align: center;
+}
+.index-hero-name {
+  font-family: var(--font-sans);
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin-bottom: 10px;
+}
+.index-hero-sub {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  color: var(--color-secondary);
+  max-width: 560px;
+  margin: 0 auto 20px;
+  line-height: 1.5;
+}
+.index-hero-counts {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--color-secondary);
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+.index-hero-link {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--color-accent);
+  text-decoration: none;
+}
+.index-hero-link:hover { text-decoration: underline; }
+
+/* ── Filter bar ── */
+.filter-bar {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 20px 24px 0;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-family: var(--font-sans);
+  flex-wrap: wrap;
+}
+.filter-btn {
+  padding: 5px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  background: none;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-secondary);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.filter-btn:hover { border-color: var(--color-accent); color: var(--color-accent); }
+.filter-btn.active { background: var(--color-text); color: #fff; border-color: var(--color-text); }
+
+/* ── Index list ── */
+.index-main {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 40px 24px 96px;
+}
+.year-section { margin-bottom: 48px; }
+.year-section[hidden] { display: none; }
+.year-heading {
+  font-family: var(--font-sans);
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--color-text);
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.year-count {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--color-secondary);
+}
+.post-list { list-style: none; }
+.post-item {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: baseline;
+  gap: 12px 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.post-item:last-child { border-bottom: none; }
+.post-title {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  min-width: 0;
+}
+.post-title a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+.post-title a:hover {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.post-date {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  white-space: nowrap;
+}
+
+/* ── About page ── */
+.about-wrap {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 56px 24px 96px;
+}
+.about-wrap h1 {
+  font-family: var(--font-sans);
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin-bottom: 32px;
+  line-height: 1.2;
+}
+.about-content {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+.about-content > * + * { margin-top: 1.4em; }
+.about-content a { color: var(--color-accent); }
+.about-content a:hover { text-decoration: underline; }
+.about-content p:last-child { font-style: italic; color: var(--color-secondary); }
+
+/* ── Footer ── */
+.site-footer {
+  border-top: 1px solid var(--color-border);
+  padding: 28px 24px;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+}
+.site-footer a { color: var(--color-secondary); }
+.site-footer a:hover { color: var(--color-text); }
+
+/* ── Embedded content notice ── */
+.embed-notice {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  font-style: italic;
+  padding: 8px 12px;
+  border: 1px dashed var(--color-border);
+  border-radius: 4px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+  .site-nav { gap: 1rem; font-size: 0.8rem; }
+  .post-item {
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+  }
+  .post-date { grid-row: 2; grid-column: 1; }
+  .post-item .tag { grid-row: 1; grid-column: 2; }
+}
+
+/* ── Skip link (accessibility) ── */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.skip-link:focus {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  padding: 10px 18px;
+  background: var(--color-text);
+  color: #fff;
+  border-radius: var(--radius);
+  z-index: 9999;
+  text-decoration: none;
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-title" href="../index.html">Vicky Teinaki</a>
+    <nav class="site-nav" aria-label="Site navigation">
+      <a href="../index.html">All posts</a>
+      <a href="../about-vicky.html">About Vicky</a>
+      <a href="../about.html">About this archive</a>
+    </nav>
+  </div>
+</header>
+<div class="back-wrap">
+  <a class="back-link" href="../index.html">&#8592; All posts</a>
+</div>
+
+<div class="featured-image"><img src="../images/68ca7afdc3a294.jpg" alt="" loading="lazy"></div>
+<main id="main-content" class="article-wrap">
+  <header class="article-header">
+    <div class="article-tag-row"><span class="tag tag-blog">Blog</span></div>
+    <h1 class="article-title">Design pattern histories</h1>
+    <div class="article-meta">
+      <time>15 October 2023</time>
+      <span>&middot;</span>
+      <a href="https://www.vickyteinaki.com/blog/design-pattern-histories/" target="_blank" rel="noopener">View original &#8599;</a>
+    </div>
+  </header>
+  <div class="article-content">
+<div class="single-content gh-content gh-canvas">
+<p><em>A rough transcript of the talk that I gave at the virtual day of Design Systems Day on Wednesday 11 October 2023.</em></p><p>I love things that help us track changes in tech. One recent example is the Jim Windolf's New York Times Article <a href="https://www.nytimes.com/interactive/2023/09/15/style/sandra-bullock-movies-technology.html?unlocked_article_code=VbfuAbdtgbYIz2XOKatCrYd-VF2jZwaDbHHdLfSZga3MVHIKTENNvdvlH6PZ0rMvmfzDEsSAx67FfbLkSW2Bc5PYf_Pl67rdYnUbjvsgMaKdx3iseOLSeSaoU-RcvJeOQ3dDuSZNcdYSOjX7UXfe3oyYbVlqn49XF0ECFXdDyMyA1oJzfgK9Fa6O3O2F6VTAtV-mlE_K_67A2tBzfjGnkLLrbcrjR7ulKszkDr5B1HKVudUNi8JXL8DRQbFFmsC1L6d5ZvJKcRXPeekKHHPGAjGH6bSOiIS9gff_RPxAXU6b9qbJ_ptpWPkjixX7zsoHUaUmx5YpEAfGVJr8g27tv3sB1oyaXPcH4f5K7mFVOUjcEaaq6ylEaA&amp;smid=url-share&amp;ref=vickyteinaki.com" rel="noreferrer">"The Rise of Tech, According to Sandra Bullock films"</a>. It reminds us not only that we rise over <a href="https://www.nytimes.com/interactive/2023/09/15/style/sandra-bullock-movies-technology.html?ref=vickyteinaki.com" rel="noreferrer">a technology adoption life cycle</a> (Windolf points out how the 1995 The Net 'she’s skilled enough in the ways of the internet to pull off something that seemed novel at the time: ordering a pizza online. The camera lingers on the process, lending the scene the feel of an instructional film') but also that not everything moves at the same pace of change (to this end <a href="https://en.wikipedia.org/wiki/Shearing_layers?ref=vickyteinaki.com" rel="noreferrer">Stewart Brand's pace layering is particularly apt</a>).</p><p>Meanwhile, for those of us who are involved with computers, we will smile ruefully in recognition of a <a href="https://www.salon.com/1998/05/12/feature_321/?ref=vickyteinaki.com" rel="noreferrer">1998 quote by programmer and author Ellen Ullman</a>: </p><p>“We build our computer systems we way we build our cities; without a plan, on top of ruins.”</p><p>Enter design systems. </p><p>They promise order, consistency, and 'best practices'—one hears that phrase a lot—to help us make design decisions: a promise of order.</p><p>However, looking into how said patterns became codified shows how much disorder or at least potential for change still lurks in these patterns.</p><h2 id="design-systems-against-cynefin">Design systems against Cynefin?</h2><p>The decision making framework Cynefin talks about solving problems as a quadrant model (with confusion in the middle) and the type of practice that it entails:</p><ol><li>Novel practice (chaotic problems that just need initial action)</li><li>Emergent practice (complex problems that require probes)</li><li>Good practice (complicated but orderly problems solved by experts)</li><li>Best practice (clear problems that can be solved with a recipe)</li></ol><img alt="Cynefin model: centre is confusion, then with left side disordered and right hand side ordered. Bottom left quadrant is: Chaotic Lacking constraint Decoupled Act-sense-respond Novel practice;  top left quadrant: Complex Enabling constraints Loosely coupled Probe-sense-respond Emergent practice; top right quadrant: Complicated Governing constraints Tightly coupled Sense-analyse-respond Good practice; bottom right quadrant: Clear Tightly constrained No degrees of freedom Sense-categorise-respond Best practice " class="kg-image" height="620" loading="lazy" sizes="(min-width: 720px) 720px" src="../images/58c7f3bdaae03a.png" width="1006"/><p>Design systems normally fit into the good and best practice area (ht Tim Paul for this suggestion from the talk on design principles he and Jane Martin did for Services Week earlier this year). </p><p>However, I'm keen to try using this model to unpick how patterns emerge and what that means.</p><p>A few disclaimers: </p><ul><li>I am going to use design patterns somewhat broadly to cover features, interaction patterns and UI patterns. This is also something of a personal gallop through the history of interfaces and Cynefin so all mistakes are entirely down to me.</li><li>I'm using a lot of government patterns as references—this is partly as I know this domain, and partly as government does an excellent job of actually documenting changes (more of this everyone!) I wish I could have fit in some examples of the excellent Yahoo Pattern Library (something of a forgotten part of history but deeply influential for anyone doing web design in the 00s) but that will be a talk for another day. </li></ul><h2 id="novel-practicefiguring-out-how-to-do-something-and-seeing-if-it-sticks">Novel practice* - figuring out how to do something and seeing if it sticks</h2><p>*Compared to the novelty of new technologies, design patterns may only ever be a combination of novel and emergent.</p><p>At the start of any new innovation is figuring out how to do something</p><h3 id="digital-file-management-around-1981the-start-of-personal-computing">Digital file management (around 1981) - the start of personal computing</h3><p>So much of what we see on the computer screen can be traced back to the Xerox Star. A 1989 retrospective of the Star (<a href="https://www.researchgate.net/publication/2953879_The_Xerox_Star_A_Retrospective?ref=vickyteinaki.com" rel="noreferrer">available on Researchgate</a>) helpfully helps us see what was available. It's almost shocking to see how so many things are similar.</p><img alt="Example screen with files and icons on the screen." class="kg-image" height="508" loading="lazy" src="../images/8b2871f14c1421.jpg" width="711"/><p>The paper notes Star's observations of user needs:</p><blockquote>Computer users often have difficulty managing their files. Before star existed, a secretary at Xerox complained that she couldn't keep track of the files on her desk. An inspection of her system revealed files named memo, memo1, memo071479, letter, etc. Naming things to keep track of them is bothersome enough for programmers, but completely unnatural for most people. </blockquote><p>It responds to this by both creating icons: </p><blockquote>Star alleviates this problem partly by representing data files with pictures of office objects called icons. Every application data file in the system has an icon representing it. Each type of file has a characteristic icon shape. If a user is looking for a spreadsheet, his or her eye can skip over mailboxes, printers, text documents, etc. </blockquote><p>It also allows for spatial organisation:</p><blockquote>Furthermore, Star allows users to organise files spatially, rather than by distinctive meaning. Systems having hierarchical directories, such as Unix and MS-DOS, provide an abstract sort of 'spatial' file organisation, but Star's approach is more concrete. Files can be kept together by putting them into a folder or simply  by clumping them together on the Desktop, which models how people organise their physical worlds. Since data files are represented by icons, and files are distinguished by location and specified by selection rather than by name, users can use names like memo, memo1, letter, etc, without losing track of their files as easily as they would with most systems.</blockquote><h3 id="the-hamburger-icon-around-1981menu-management">The hamburger icon (around 1981) - menu management</h3><p>Also part of the Xerox Star was the hamburger icon. </p><img alt="Black and white screen with menus and hamburger icons" class="kg-image" height="508" loading="lazy" src="../images/21ce930a1b3840.jpg" width="633"/><p>It was designed to represent a stack of files (who knew?) and was part of the Apple Lisa, and early Microsoft interfaces. It disappeared until it resurfaced again when mobile interfaces and their respective screen constraints made its compact nature seem valuable.</p><p>As an aside, <a href="https://www.theverge.com/23669728/apple-lisa-macintosh-ui-design-history?ref=vickyteinaki.com" rel="noreferrer">the Verge has a video history of the Lisa's innovations and how much work the team had to do to figure out how to represent new concepts</a>.</p><h3 id="email-inbox-icon-1980sstart-of-electronic-communications">Email inbox icon (1980s) - start of electronic communications</h3><p>Also part of the Star was the email inbox icon. While email slowly became more of a thing in the upcoming decades, the metaphor of a mailbox meant the need for some localisations. </p><p>For example, the <a href="http://interface.free.fr/Archives/Apple_HIGuidelines.pdf?ref=vickyteinaki.com" rel="noreferrer">1992 Apple Human Interface Guidelines</a> give instructions how the mailbox could look in different countries. </p><img alt="Example of outdoor postbox for USA, red letterbox for Italy, Green square box for France, and red box with circle on top for Denmark" class="kg-image" height="146" loading="lazy" src="../images/0fa98b8baf08f2.png" width="558"/><h3 id="pull-to-refresh-2008using-touch-devices">Pull-to-refresh (2008) - using touch devices</h3><p>More recently, the iPhone revolution also brought in new patterns. While pull-to-refresh is now everywhere, I'm old enough to remember the app and developer that created it (the Tweetie app by Loren Brichter).</p><img alt="Example of tweetie interface in ios styling of later 2000s (very blue with gradients) and a pull down to refresh action)." class="kg-image" height="480" loading="lazy" src="../images/777d1e528bcbbf.jpg" width="645"/><figcaption><span style="white-space: pre-wrap;">Pull-to-refresh as in Tweetie. Ah the early days of twitter - having to manually shrink URLs and manually retweet (including trimming the retweet as needed)</span></figcaption><p>It was just so delightful that the pattern took off (aided by Brichter getting a patent but not enforcing it). Interestingly, there were some discussions later as to whether this really solved a problem and that instead interfaces should automatically refresh, however the pattern is still alive and well today.</p><hr/><p>When a design can use an existing metaphorical scaffold, it's easier to align on an direction. However, some things have to push through initial resistance as people don't initially have the tools to grasp the value.</p><h3 id="the-news-feed-2006start-of-social-network-graph">The news feed (2006) - start of social network graph </h3><p>It's also easy to forget that the idea of a social media feed was once invented. It's well documented both in <a href="https://www.amazon.co.uk/Coders-Making-Tribe-Remaking-World/dp/0735220565?ref=vickyteinaki.com" rel="noreferrer">Clive Thompson's book <em>Coders</em></a> and a <a href="https://www.weforum.org/agenda/2016/09/facebooks-news-feed-is-10-years-old-this-is-how-the-site-has-changed?ref=vickyteinaki.com"><u>2016 World Economic Forum blogpost about 10 years of the feed</u></a>, but the reminder is that the newsfeed was created to push news to a person rather than them have to go to a person's Facebook profile. The change was so different that there were petitions and online protests. But Facebook held firm that it was a good thing, and the protest went away.  </p><img alt="Example of Facebook's newsfeed with people having done activities and added things." class="kg-image" height="508" loading="lazy" src="../images/3a2ebbccd73faf.jpg" width="683"/><figcaption><span style="white-space: pre-wrap;">Early Facebook feed. Time capsule - the introduction of Microsoft Zune</span></figcaption><hr/><p>And yet some ideas never quite 'take'…</p><h3 id="external-link-icon-submitted-to-unicode-consortium-2006">External link icon (submitted to Unicode consortium 2006)</h3><p>Early versions of GOV.UK had an external link icon but then it was removed in 2016. The <a href="https://designnotes.blog.gov.uk/2016/11/28/removing-the-external-link-icon-from-gov-uk/?ref=vickyteinaki.com" rel="noreferrer">explanation as to why</a> includes that it was ambiguous and better to just say in text. </p><img alt="Removing the external link icon from GOV.UK Posted by:Tim Paul, Posted on:28 November 2016 - Categories:Design, Frontend We recently removed the external link icon from GOV.UK. That’s the icon that looks like this:  External link icon: a box with an arrow pointing out of it, to the top-right  Here it is on a page on GOV.UK:    We’d assumed that there was a clear need for the external link icon, but in 4 years we’ve seen no evidence that backs this up, so we're going to stop using it.  The pull request making the change contains a full discussion of why we’ve decided to do this, but I thought I’d summarise some of the reasons for our decision here.  You don’t always need to tell people about external links There are some cases where you might want to warn users about external links in advance (for example if they’re in the middle of a task), but there’s no need to tell them every time.  The icon is obscure and ambiguous The icon is not widely recognised and is often confused with the ‘opens in a new window’ icon:  New window icon: a box overlapping another box  Some websites actually use it to mean this, so it’s not an effective way of telling people that a link goes to another website." class="kg-image" height="557" loading="lazy" src="../images/968d210dce1c8d.jpg" width="1085"/><figcaption><span style="white-space: pre-wrap;">GOV.UK Design in government blogpost on 'removing the external link icon from GOV.UK'</span></figcaption><p>However, in general this icon hadn't really managed to get full support. A <a href="https://dafoster.net/articles/2018/11/24/why-isnt-the-external-link-symbol-in-unicode/?ref=vickyteinaki.com" rel="noreferrer">blogpost by tech educator David Foster laments that the icon got submitted to the Unicode Consortium back in 2006, and was rejected in 2012</a>.</p><h3 id="when-novelish-practice-ends-up-in-design-systems">When novel(ish) practice ends up in design systems</h3><p>It may be based on a ‘right place right time’ hunch rather than research: be careful about making assumptions as to its universal 'rightness'.</p><h2 id="emergent-practicebalancing-top-down-and-bottom-up-approaches">Emergent practice - balancing top-down and bottom-up approaches</h2><p>When something is emergent, people need to explore different solutions in parallel and then somehow coalesce.</p><h3 id="govuk-task-lists-2017">GOV.UK task lists (2017)</h3><p>When I started working in government in 2015, I inherited a few services that had tasks in them created by a designer. Meanwhile, another service had an entirely different type of pattern. </p><p>In 2016, <a href="https://designnotes.blog.gov.uk/2017/04/04/weve-published-the-task-list-pattern/?ref=vickyteinaki.com" rel="noreferrer">GDS announced that they'd created an experimental task list pattern</a>. They had collated a lot of examples:</p><img alt="Wall of many different types of task lists across government, with an example of common features" class="kg-image" height="508" loading="lazy" src="../images/52e759c8a74fcc.jpg" width="677"/><p>From this they <a href="https://web.archive.org/web/20190202134807/https://design-system.service.gov.uk/patterns/task-list-pages/" rel="noreferrer">created a page (snapshot on archive.org)</a></p><img alt="" class="kg-image" height="489" loading="lazy" src="../images/6d3447a6ed71e3.jpg" width="921"/><p>Interestingly, experimentation was still happening independently. <a href="https://www.tempertemper.net/portfolio/a-minimal-task-list-pattern-for-govuk?ref=vickyteinaki.com" rel="noreferrer">One early example got stripped back by Martin Underhill</a> to align with the published, then both more states added and the task styling stripped back more to have less visual attention.</p><p>Meanwhile, <a href="https://design-system.service.gov.uk/patterns/task-list-pages/?ref=vickyteinaki.com" rel="noreferrer">the general pattern had been updated</a> to have a new 'incomplete state' and is now currently being worked on as a community group. (In fact a session later in the day shows how much the next iteration will change).</p><h3 id="when-emergent-practice-ends-up-in-design-systems">When emergent practice ends up in design systems</h3><p>Look for where the  alternative patterns get tended and documented. For example, in the early days of the GOV.UK Design System (which in fact started on a <a href="https://govuk-elements.herokuapp.com/?ref=vickyteinaki.com" rel="noreferrer">heroku app called GOV.UK Elements</a>) there was also an <a href="https://web.archive.org/web/20160322171227/https://designpatterns.hackpad.com/" rel="noreferrer">open wiki called Hackpad</a>. This got decommissioned for an official <a href="https://github.com/alphagov/govuk-design-system/issues?ref=vickyteinaki.com" rel="noreferrer">Github issue queue</a>, with some <a href="https://github.com/ctdesign/gov-design-systems-list?ref=vickyteinaki.com" rel="noreferrer">departments also creating their own design systems</a> for either department scoped problems or candidates for the more general GOV.UK Design System.</p><h2 id="good-or-best-practiceaccepting-that-patterns-can-degrade">Good or best practice - accepting that patterns can degrade </h2><p>In the Cynefin model, good practice is where experts can solve problems and best practice is where anyone can do it with a template or recipe. This is where design patterns are supposed to deliver the most value. </p><p>However, exposing ‘best practice’ to new situations could make it merely ‘good practice’ or even ‘emergent’…</p><h3 id="app-iconsassumed-familarity">App icons - assumed familarity</h3><p>One thing from the Verge documentary about the Lisa was a note from the reporter that some of the Lisa's desktop metaphors feel overly literal today. </p><p>However, this is based on the assumption that all users have been on a similar journey of familarity with apps. In comparison, <a href="https://uxaustralia.com.au/conferences/ux-australia-2023/presentation/designing-for-the-overlooked-user-we-will-all-become/?ref=vickyteinaki.com" rel="noreferrer">Eilish Out-O'Reilly found that designing for users with an average age of 80</a> meant that a lot of assumptions were no longer valid.</p><img alt="App icons with &quot;what's an app? what's an android? is it a robot? What's a device?&quot; Design patterns that seem intuitive to internet veterans can be baffling to new users. Google Next Billion Users" class="kg-image" height="508" loading="lazy" src="../images/6d64189404cd69.jpg" width="909"/><figcaption><span style="white-space: pre-wrap;">Example from O'Reilly's talk at UX Australia </span></figcaption><hr/><p>Similarly, ‘good practice’ or ‘best practice’ in one context might not work in another. </p><h3 id="progress-indicatorsonly-good-in-some-contexts">Progress indicators - only good in some contexts</h3><p>Progress indicators (think the Amazon shopping cart indicators) are a standard feature of e-commerce. They have a documented need in this context: shoppers need their expectations managed so that they don't drop out.</p><p>With this in mind the <a href="https://designnotes.blog.gov.uk/2014/05/23/new-guides-gov-uk-elements-and-design-patterns/?ref=vickyteinaki.com" rel="noreferrer">early GOV.UK Design patterns included a progress indicator</a>.</p><img alt="Example of GOV.UK design patterns" class="kg-image" height="508" loading="lazy" src="../images/195bb1f67f7977.jpg" width="591"/><p>However, when <a href="https://designnotes.blog.gov.uk/2014/07/07/do-less-problems-as-shared-spaces/?ref=vickyteinaki.com" rel="noreferrer">Carer's Allowance tested the pattern, they found that it didn't work in a government context</a>.</p><blockquote>… the progress indicator we had designed wasn’t being seen by most users. In fact, those that did notice it were getting confusing about what it did, and others were even feeling intimidated when seeing it.<br/>With this in mind we removed the progress bar as an experiment on the live service. We then measured the difference in our completion rates. We found that without a progress bar, completion rates stayed exactly the same while other key metrics, like time to completion and the total amount of online applications, were also unaffected.</blockquote><p>The <a href="https://design-system.service.gov.uk/patterns/question-pages/?ref=vickyteinaki.com" rel="noreferrer">GOV.UK Design System questions page guidance now tells people not to use progress indicators</a>.</p><img alt="Do not use progress indicators that do all of the following:  show all questions at once allow navigation to previous questions show the current question An example of this looks like: (picture of indicator with it crossed out)" class="kg-image" height="846" loading="lazy" sizes="(min-width: 720px) 720px" src="../images/1f6d837e1ee1dd.png" width="1582"/><hr/><p></p><p>However, some things just look too good not to use…</p><h3 id="govuk-accordions-2018easier-to-use-than-do-the-hard-work-to-make-it-simple">GOV.UK accordions (2018) - easier to use than do the hard work to make it simple?</h3><p>The GOV.UK Design System has an <a href="https://design-system.service.gov.uk/components/accordion/?ref=vickyteinaki.com" rel="noreferrer">accordion component</a> in it.</p><img alt="" class="kg-image" height="531" loading="lazy" src="../images/21d3025d477b3b.jpg" width="700"/><p>It is an experimental pattern and has clear guidance that it should not be used </p><img alt="When not to use this component Accordions hide content from the user. Not all users will notice them or understand how they work. For this reason, you should only use them in specific situations and if user research supports it.  Do not use an accordion for content that all users need to see.  Test your content without an accordion first. Well-written and structured content, as shown in the Content design: writing for GOV.UK guidance, can remove the need to use an accordion.  It’s usually better to:  simplify and reduce the amount of content split the content across multiple pages keep the content on a single page, separated by headings use a list of links at the start of the page (known as ‘anchor links’) to take the user to particular sections of a page Accordions work best for simple content and links. Do not use accordions to split up a series of questions. Use separate pages instead.  Do not put accordions within accordions, as it will make content difficult to find." class="kg-image" height="508" loading="lazy" src="../images/6f02a94bccd2b5.jpg" width="598"/><p>However they keep appearing in services. Part of my job is assuring services against the GOV.UK Design System, and I keep having to put in comments that the accordions should only be used if the team has tried other options first.</p><h3 id="carouselsbad-but-you-have-to-look-for-it">Carousels - bad but you have to look for it</h3><p>If you need a reason to try and encourage someone to not use a carousel (the changing things on some news sites) try <a href="https://shouldiuseacarousel.com/?ref=vickyteinaki.com">shouldiuseacarousel.com</a>. </p><img alt="Should I use a carousel - No you really shouldn't. (styled as a carousel)" class="kg-image" height="547" loading="lazy" src="../images/e25b690bd0043c.jpg" width="731"/><p>However, it's hard to find this information in official design systems. GOV.UK doesn't have any supported one but <a href="https://getbootstrap.com/docs/4.0/components/carousel/?ref=vickyteinaki.com" rel="noreferrer">Bootstrap does</a>.  Hiding on the third line is the comment:</p><blockquote>Please be aware that nested carousels are not supported, and carousels are generally not compliant with accessibility standards.</blockquote><hr/><p>Big changes require both unlearning previous practice and doing rework</p><h3 id="govuk-conditional-reveal-2012-and-one-thing-per-page-2016cascading-a-new-approach">GOV.UK conditional reveal (2012) and one thing per page (2016) - cascading a new approach</h3><p>Early services for GOV.UK were encouraged to use a conditional reveal' approach to questions. This meant that new questions appeared on the page.</p><p>However, this changed from being best practice to not recommended in 2015, with <a href="https://userresearch.blog.gov.uk/2015/08/13/no-more-accordions-how-to-choose-a-form-structure/?ref=vickyteinaki.com" rel="noreferrer">a blog post from Caroline Jarrett about it</a>. It was replaced in 2016 by  'one thing per page'. This approach—to split pages up into 'things' (which could be a question but also could be things that made sense as one separate element, for example, details from your passport)—was designed to be easier for people who struggled with the internet.</p><p>I was on a service that changed this approach.</p><img alt="Example screen with one thing per page with an old progressive reveal version and new with questions" class="kg-image" height="516" loading="lazy" sizes="(min-width: 720px) 720px" src="../images/175bb1b422667b.png" width="1148"/><figcaption><span style="white-space: pre-wrap;">Example screens from a service assessment</span></figcaption><p>It was the right thing too: my user researcher did prototype testing where people with low digital skills would start off nearly shaking at the start of the session at the thought of filling in an online form and end beaming and saying "I'm really proud of myself".</p><p>However, over the years I noticed that people confused 'thing' with 'question' and also felt that they could never deviate from it. In comparison, <a href="https://service-manual.nhs.uk/content/how-to-write-good-questions-for-forms/get-the-questions-into-order?ref=vickyteinaki.com" rel="noreferrer">the NHS Design System manual advises people to 'being prototyping from one thing per page'</a>.</p><hr/><p>Regulation can be a kind of novel or emergent practice that disrupts ‘best practice’.</p><img alt="Typical flow of new designs or technologies: start (policy unconstrained) and end (policy constrained), search for use cases, emergence of harm, internal policy constraints, external policy constraints, policy iterations" class="kg-image" height="294" loading="lazy" src="../images/6cc649c4cfcb95.jpg" width="824"/><figcaption><span style="white-space: pre-wrap;">Example from Alexandra Schmitt's Deliberate Intervention</span></figcaption><p><a href="https://www.amazon.co.uk/Deliberate-Intervention-Policy-Design-Technology/dp/1933820152?ref=vickyteinaki.com" rel="noreferrer">Alexandra Schmitt’s book <em>Deliberate Intervention</em></a> talks about what it means to use regulation. </p><h3 id="public-sector-bodies-accessibility-regulations-2018regulation-means-change">Public Sector Bodies Accessibility Regulations (2018) - regulation means change</h3><h3 id=""></h3><p><a href="https://www.legislation.gov.uk/uksi/2018/852/contents/made?ref=vickyteinaki.com" rel="noreferrer">The Public Sector Bodies (Websites and Mobile Applications) Accessibility Regulations 2018</a> enforced that all UK new public sector websites had to meet WCAG 2.1 AA standard. Because of this, the GOV.UK Design System pushed out some changes to GOV.UK frontend to make it meet the regulations. They <a href="https://designnotes.blog.gov.uk/2019/07/29/weve-made-the-gov-uk-design-system-more-accessible/?ref=vickyteinaki.com" rel="noreferrer">blogged about the changes</a> and showed some of the changes such as colours on focus states.</p><p>However, this change is hard to find documented anywhere as 'evergreen' guidance. (In fact, I had to deal with this change recently when an accessibility consultant found a form that had focus states that didn't meet WCAG 2.1 AA colour contrast guidelines). To this end, I liked how <a href="https://accessibility-manual.dwp.gov.uk/guidance-for-your-job-role/interaction-designer?ref=vickyteinaki.com" rel="noreferrer">the Department for Work and Pensions accessibility manual</a> noted that older frontends might have this particular issue with focus states</p><img alt="Using out of date styles means you might not be meeting the current standards. The GOV.UK styles were updated in GOV.UK Frontend 3.0 to meet the WCAG 2.1 standards. If you’re using the old styles your service will not be compliant.  Example of old GOV.UK focus styles. Old GOV.UK styles Example of new GOV.UK focus styles. New GOV.UK styles You can read more about the updated GOV.UK styles in the following GDS blog post: We’ve made the GDS Design System more accessible ." class="kg-image" height="574" loading="lazy" sizes="(min-width: 720px) 720px" src="../images/a9f82cb8f05c90.png" width="836"/><h3 id="wcag-22more-change">WCAG 2.2 - more change!</h3><p>The <a href="https://www.w3.org/news/2023/web-content-accessibility-guidelines-wcag-2-2-is-a-w3c-recommendation/?ref=vickyteinaki.com" rel="noreferrer">latest version of WCAG was released on 5 October 2023</a>. This means more changes to systems.</p><img alt='3 people on stage with screen saying "timeline - 24 November 2022: published accessibility startegy, start of WCAG 2.2 planning; 5 October 2023: WCAG 2.2 published by the W3C; late 2024 (about 1 year after WCAG 2.2 publishing) CDDO expects to start monitoring for the new WCAG 2.2 criteria)' class="kg-image" height="714" loading="lazy" src="../images/3af38c537517b8.jpg" width="960"/><figcaption><span style="white-space: pre-wrap;">GOV.UK Design system team talking at the Design Systems Day about WCAG 2.2</span></figcaption><h3 id="when-good-or-best-practice-is-in-your-design-system">When good or best practice is in your design system</h3><p>It's only good or best practice for now.</p><p>Thinking about Cynefin and knowledge management, I think it's possible to see changes based on novel or emergent practice 'pushing' good practice to conditional practice, and best practice to outdated practice.</p><img alt="Novel practice pushing best practice to outdated practive, and emergent practice pushing good practice to conditional practivce" class="kg-image" height="582" loading="lazy" sizes="(min-width: 720px) 720px" src="../images/e8f0f8fc86cffa.png" width="930"/><p>It's also worth remembering that even novel practice and emergent practice includes a lot of learning</p><img alt="Cynefin mode: novel practice also has failed practice; and emergent practice also has discarded practice" class="kg-image" height="592" loading="lazy" sizes="(min-width: 720px) 720px" src="../images/5955ac304b7d8c.png" width="1000"/><p>But how to show that things have changed?</p><p>I've been looking at design systems and have found that <a href="https://ux.mailchimp.com/patterns/forms?ref=vickyteinaki.com#select-dijit" rel="noreferrer">Mailchimp's pattern library</a> is thoughtful about showing changed practice. (It could be because the company in general has been responsive to understanding people, the book <a href="https://abookapart.com/products/design-for-real-life?ref=vickyteinaki.com" rel="noreferrer"><em>Design for Real Life</em> by Eric Meyer and Sara Wachter-Boettcher </a> describes how the company moved away from quirky instructional content after realising that people could be using the product while in a terrible emotional state).</p><p>I respect how they how components but make it easy to understand that it's not recommended.</p><img alt='Multi-select: not recommended. Notes: Consider using other select forms before introducing multi select as these should be used sparingly. It is not the most effective way to display large amounts of data.  If you must create a multi select, define a regular select with options. Then, define the data-dojo-type of the element to data-dojo-type="dojox/form/CheckedMultiSelect"  Make sure you add the following attributes: dropDown="true" multiple="true" labelText="Select options"' class="kg-image" height="508" loading="lazy" src="../images/62344f249979d2.jpg" width="888"/><p>Other examples for thought include <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/menuitem?ref=vickyteinaki.com" rel="noreferrer">Mozilla's Web Docs</a> (again, thoughtful company) web documents which make it clear when components are experimental, deprecated or non-standard. (Also honorable mention for <a href="https://polaris.shopify.com/?ref=vickyteinaki.com" rel="noreferrer">Shopify's Polaris</a>).</p><h2 id="final-thoughts-about-design-pattern-histories-and-some-tips">Final thoughts about design pattern histories and some tips</h2><p>I started the talk mentioning Stuart Brand's pace layers. His book <a href="https://www.amazon.co.uk/How-Buildings-Learn-Happens-Theyre/dp/0753800500?ref=vickyteinaki.com" rel="noreferrer"><em>How Buildings Learn: What Happens After They're Built</em></a> is also a reminder of how even something as seemingly fixed as a house will grow and change over time. </p><p>To end, I have some tips for both those using design systems and those managing them.</p><p>For those using design systems:</p><ol><li>Be curious about where a pattern came from: if you’re going to challenge it then  Chesterton's Fence—only take down a fence when you understand why it was taken up—is useful.</li><li>Really try out a pattern. You may need to unlearn past expectations to really understand it.</li><li>Test with a range of people. Even some previous ‘best practice’ may not work in your context.</li><li>Share your processes, especially ‘failed experiments’. It will help others and even your future self.</li></ol><p>For those that manage design systems:</p><ol><li>Cultivate and elevate feedback loops—especially when practice is emergent.</li><li>Help users understand when and why of patterns. They may come across outdated practice and need context.</li><li>Enable sharing and documenting - can it go on your organisation’s blog?</li><li>Remind people that ‘best practice’ is only based on a moment in time and could change.</li></ol><p>And finally, a quote from systems thinking pioneer Donella Meadows (2004)</p><blockquote>we can’t control systems or figure them out. But we can dance with them!</blockquote><p></p><h3 id="-1"></h3>
+</div>
+  </div>
+</main>
+<footer class="site-footer">
+  <p>Archived from <a href="https://www.vickyteinaki.com" target="_blank" rel="noopener">vickyteinaki.com</a>
+  &mdash; all writing by Vicky Teinaki</p>
+</footer>
+<script async src="https://scripts.withcabin.com/hello.js"></script>
+</body>
+</html>
